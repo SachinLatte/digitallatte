@@ -90,7 +90,7 @@ export default function sitemap() {
   Object.entries(services).forEach(([category, items]) => {
     items.forEach((item) => {
       serviceRoutes.push({
-        url: `${SITE_URL}/our-expertise/${category}/${item.slug}`,
+        url: `${SITE_URL}${item.href ?? `/our-expertise/${category}/${item.slug}`}`,
         lastModified: now,
         changeFrequency: "weekly",
         priority: 0.8,

@@ -95,7 +95,7 @@ export default async function CategoryPage({ params }) {
       case "web-development-services":
         return <WebDevelopmentServices data={catData || categoryData} categoryKey={category} />;
       case "production-services":
-        return <ProductionServices data={catData || categoryData} categoryKey={category} />;
+        return <ProductionServices />;
       case "ai-excellence":
         return <AiExcellenceServices data={catData || categoryData} categoryKey={category} />;
       default:

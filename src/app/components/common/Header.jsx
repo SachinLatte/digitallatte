@@ -9,7 +9,7 @@ import MegaMenu from "./MegaMenu";
 import services from "../../../data/services";
 import { FaCaretDown } from "react-icons/fa";
 
-export default function Header() {
+export default function Header({ lightMobileMenu = false, logoImage = "/img/logo.webp" }) {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
   const [menuOpen, setMenuOpen] = useState(false);
   const [expertiseOpen, setExpertiseOpen] = useState(false);
@@ -118,11 +118,14 @@ export default function Header() {
 
   const isDarkHeroPage =
     pathname.startsWith("/what-we-brew") ||
-    pathname.startsWith("/thank-you") ||
-    pathname === "/our-expertise/production-services";
+    pathname.startsWith("/our-expertise/production/") ||
+    pathname.startsWith("/thank-you");
 
   const isDarkHeader = menuOpen || scrolled;
   const isDarkHamburger = !isDarkHeader && !isDarkHeroPage;
+  const hamburgerColor = isDarkHamburger
+    ? `bg-[#16110f] ${lightMobileMenu ? "max-[992px]:bg-white" : ""}`
+    : "bg-white";
 
   return (
     <>
@@ -138,7 +141,7 @@ export default function Header() {
             className="logo-container relative overflow-hidden w-[44px] h-[44px] sm:w-[48px] sm:h-[48px] md:w-[69px] md:h-[69px] block z-[10000]"
           >
             <Image
-              src={`${basePath}/img/logo.webp`}
+              src={getAssetPath(logoImage)}
               alt="Digital Latte Logo"
               width={70}
               height={70}
@@ -236,11 +239,11 @@ export default function Header() {
                                   <ul className="pl-4 border-l border-neutral-850 space-y-3">
                                     {items.map((s) => {
                                       const href =
-                                        cat === "production-services"
+                                        s.href || (cat === "production-services"
                                           ? `/our-expertise/production-services#photography-grid`
-                                          : `/our-expertise/${cat}/${s.slug}`;
+                                          : `/our-expertise/${cat}/${s.slug}`);
                                       const isSubActive =
-                                        normalizedPath === `/our-expertise/${cat}/${s.slug}`;
+                                        normalizedPath === href;
 
                                       return (
                                         <li key={s.slug}>
@@ -323,7 +326,7 @@ export default function Header() {
               block w-[26px] md:w-[40px] h-[2.5px] md:h-[3px] rounded-full absolute transition-all duration-[300ms] ease-in-out
               ${menuOpen
                 ? "bg-white rotate-45 translate-y-0"
-                : `${isDarkHamburger ? "bg-[#16110f]" : "bg-white"} -translate-y-[4px] md:-translate-y-[6px]`
+                : `${hamburgerColor} -translate-y-[4px] md:-translate-y-[6px]`
               }
             `}
           />
@@ -333,7 +336,7 @@ export default function Header() {
               block w-[26px] md:w-[40px] h-[2.5px] md:h-[3px] rounded-full absolute transition-all duration-[300ms] ease-in-out
               ${menuOpen
                 ? "bg-white -rotate-45 translate-y-0"
-                : `${isDarkHamburger ? "bg-[#16110f]" : "bg-white"} translate-y-[4px] md:translate-y-[6px]`
+                : `${hamburgerColor} translate-y-[4px] md:translate-y-[6px]`
               }
             `}
           />

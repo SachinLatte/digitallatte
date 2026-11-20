@@ -1,7 +1,9 @@
 import services from "@/data/services";
+import { servicePages } from "@/services/servicePages";
 import { notFound, redirect } from "next/navigation";
 import { constructMetadata, SITE_URL } from "@/utils/seo";
 import JsonLd from "@/app/components/seo/JsonLd";
+import { productionDetailPages } from "@/data/productionDetailPages";
 
 export async function generateStaticParams() {
   const params = [];
@@ -46,6 +48,7 @@ export default async function Page({ params }) {
     Object.keys(services).find((k) => k.toLowerCase() === category.toLowerCase()) || category;
 
   if (categoryKey === "production-services") {
+    if (Object.hasOwn(productionDetailPages, service)) redirect(`/our-expertise/production/${service}`);
     redirect("/our-expertise/production-services#photography-grid");
   }
 
@@ -61,7 +64,9 @@ export default async function Page({ params }) {
     notFound();
   }
 
-  if (categoryKey === "ai-excellence" && !pageData.component) {
+  const loadComponent = pageData.component && servicePages[pageData.component];
+
+  if (categoryKey === "ai-excellence" && !loadComponent) {
     redirect("/our-expertise/ai-excellence");
   }
 
@@ -122,9 +127,8 @@ export default async function Page({ params }) {
   };
 
   // If a custom page component exists, render it. Otherwise, render a styled fallback template.
-  const Component = pageData.component;
-
-  if (Component) {
+  if (loadComponent) {
+    const { default: Component } = await loadComponent();
     return (
       <>
         <JsonLd data={breadcrumbSchema} />

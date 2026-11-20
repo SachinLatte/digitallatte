@@ -1,0 +1,108 @@
+import Image from "next/image";
+import Link from "next/link";
+import { LuCalendarCheck, LuCamera, LuChevronRight, LuClapperboard, LuClipboardCheck, LuDownload, LuImage, LuShoppingBag, LuSlidersHorizontal, LuVideo } from "react-icons/lu";
+import ContactSection from "@/app/components/common/ContactSection";
+import Button from "@/app/components/ui/Button";
+import RelatedServiceSpotlight from "@/app/components/ui/RelatedServiceSpotlight";
+import { ServiceEditorial, ServiceHero, ServiceProcess } from "@/app/components/ui/ServiceDetailSections";
+import { productionDetailPages, relatedProductionServices } from "@/data/productionDetailPages";
+import { getAssetPath } from "@/utils/assetPath";
+import ProductionBeyondServices from "./ProductionBeyondServices";
+import ProductionFaq from "./ProductionFaq";
+import ProductionVideoGallery from "./ProductionVideoGallery";
+import StartProductionProject from "./StartProductionProject";
+
+const container = "mx-auto w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%]";
+const heading = "font-sans text-[44px] leading-tight w1281:text-[36px] w769:text-[28px]";
+const legacyEndpoint = "/form_process.php";
+const projectButton = "border-white! text-white! hover:border-[#e07f2a]!";
+
+const processIcons = [LuClipboardCheck, LuImage, LuCalendarCheck, LuCamera, LuSlidersHorizontal, LuDownload];
+const relatedIcons = {
+  "concept-shoot": LuCamera,
+  "logo-reveal-videos": LuVideo,
+  "digital-films": LuClapperboard,
+  "product-explainer-videos": LuImage,
+  "2d-animation-video": LuVideo,
+  "ecommerce-photography": LuShoppingBag,
+};
+
+export default function ProductionServiceDetail({ data }) {
+  const related = data.related.map((slug) => {
+    const path = `/our-expertise/production/${slug}`;
+    const Icon = relatedIcons[slug];
+    return {
+      ...relatedProductionServices[slug],
+      href: Object.hasOwn(productionDetailPages, slug) ? path : `https://digitallatte.in${path}`,
+      icon: <Icon aria-hidden="true" className="size-8" />,
+    };
+  });
+
+  return (
+    <main className="w-full bg-white text-[#16110f]">
+      <ServiceHero
+        title={data.title}
+        {...data.hero}
+        mobileShade
+        action={<StartProductionProject {...data.project} sourcePage={data.title} legacyEndpoint={legacyEndpoint} buttonVariant="heroOutline" variant="light" />}
+      />
+
+      <div className={container}>
+        <nav aria-label="Breadcrumb" className="py-6 font-libre text-sm">
+          <ol className="flex flex-wrap items-center gap-2">
+            <li><Link href="/what-we-brew" className="hover:text-[#a85000]"><strong>Our</strong> Expertise</Link></li>
+            <li aria-hidden="true"><LuChevronRight /></li>
+            <li><Link href="/our-expertise/production-services" className="hover:text-[#a85000]">Production</Link></li>
+            <li aria-hidden="true"><LuChevronRight /></li>
+            <li aria-current="page" className="text-[#a85000]">{data.breadcrumb || data.title}</li>
+          </ol>
+        </nav>
+        <section className="pb-14 text-center w769:pb-10">
+          <h2 className="mb-6 text-[36px] font-medium leading-tight w769:text-[28px]">{data.intro.title}</h2>
+          <p className="mx-auto max-w-[950px] font-libre text-base leading-relaxed">{data.intro.description}</p>
+        </section>
+      </div>
+
+      <ServiceEditorial
+        {...data.editorial}
+        heading={data.editorial.lines.map(([text, emphasis]) => (
+          <span key={text} className="block capitalize">{text} <strong className="text-[#ff9000]">{emphasis}</strong>.</span>
+        ))}
+      />
+      <ServiceProcess {...data.process} icons={processIcons} />
+
+      <section className="relative isolate overflow-hidden bg-[#08080a] py-16 text-white w769:py-12">
+        <Image src={getAssetPath(data.direction.image)} alt="" fill sizes="100vw" className="-z-20 object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#08080a]/88 to-[#08080a]/93" />
+        <div className={`${container} grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14`}>
+          <div>
+            <h2 className="mb-2.5 text-[38px] font-bold uppercase leading-tight tracking-[1.5px] w769:text-[26px]">{data.direction.title}</h2>
+            <p className="mb-5 text-[26px] font-bold uppercase leading-tight tracking-[1px] text-[#ff9000] w769:text-[19px]">{data.direction.subtitle}</p>
+            <div aria-hidden="true" className="h-[3px] w-[50px] rounded bg-[#ff9000]" />
+          </div>
+          <div>
+            <p className="mb-6 font-libre text-[19px] font-semibold leading-relaxed w769:text-base">{data.direction.description}</p>
+            <Button href="/contact-us" variant="orangeOutline" className={projectButton}>Start a Project</Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 w769:py-12" aria-labelledby="detail-recent-work">
+        <div className={container}>
+          <h2 id="detail-recent-work" className={`${heading} mb-10 text-center`}><strong>Recent</strong> Work</h2>
+          <ProductionVideoGallery items={data.videos} />
+        </div>
+      </section>
+
+      <RelatedServiceSpotlight title="Production Services" items={related} showCaption={false} />
+      <ProductionFaq items={data.faqs} />
+      <ProductionBeyondServices
+        categories={["web-development-services", "digital-services", "production-services", "design-services"]}
+        title={<><strong>Beyond</strong> AI</>}
+      />
+      <div id="contact-section">
+        <ContactSection title={data.title} legacyEndpoint={legacyEndpoint} />
+      </div>
+    </main>
+  );
+}

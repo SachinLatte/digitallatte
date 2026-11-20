@@ -11,6 +11,8 @@ import { beyondPillars } from "../../../data/beyondPillars";
 
 export default function BeyondServicesCarousel({
   currentCategory,
+  categories,
+  imageOverrides,
   filterCurrent = true,
   titlePrefix = "BEYOND",
   titleHighlight = "AI",
@@ -19,6 +21,9 @@ export default function BeyondServicesCarousel({
 }) {
   // Filter pillars if currentCategory is provided and filterCurrent is true
   const items = React.useMemo(() => {
+    if (categories) {
+      return categories.map((category) => beyondPillars.find((pillar) => pillar.category === category)).filter(Boolean);
+    }
     if (filterCurrent && currentCategory) {
       const filtered = beyondPillars.filter(
         (pillar) =>
@@ -28,7 +33,7 @@ export default function BeyondServicesCarousel({
       return filtered.length > 0 ? filtered : beyondPillars;
     }
     return beyondPillars;
-  }, [currentCategory, filterCurrent]);
+  }, [categories, currentCategory, filterCurrent]);
 
   // Ensure enough slides for seamless Swiper infinite looping
   const slides = items.length < 8 ? [...items, ...items] : items;
@@ -85,7 +90,7 @@ export default function BeyondServicesCarousel({
                 <div className="relative rounded-[16px] overflow-hidden bg-[#ebebeb] w-full group cursor-pointer shadow-sm hover:shadow-md transition-shadow">
                   {/* Background Image */}
                   <Image
-                    src={getAssetPath(pillar.image)}
+                    src={getAssetPath(imageOverrides?.[pillar.category] ?? pillar.image)}
                     alt={pillar.title}
                     width={600}
                     height={800}
@@ -93,7 +98,7 @@ export default function BeyondServicesCarousel({
                   />
 
                   {/* Hover Overlay Container */}
-                  <div className="absolute inset-0 bg-[#16110f]/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center p-8 w1281:p-6 text-white z-10 rounded-[16px] overflow-y-auto">
+                  <div data-carousel-overlay className="absolute inset-0 bg-[#16110f]/90 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 flex flex-col justify-center p-8 w1281:p-6 text-white z-10 rounded-[16px] overflow-y-auto">
                     {/* Category Title */}
                     <h3 className="font-sans text-[42px] w1281:text-[28px] uppercase font-medium tracking-wide text-[#ff9000] mb-4">
                       <Link

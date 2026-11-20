@@ -1,303 +1,115 @@
-"use client";
-
-import { getAssetPath } from "../../../../utils/assetPath";
-import React, { useRef } from "react";
+﻿import Image from "next/image";
 import Link from "next/link";
-import Image from "next/image";
-import { Swiper, SwiperSlide } from "swiper/react";
-import {
-  LuChevronLeft,
-  LuChevronRight,
-  LuArrowUpRight
-} from "react-icons/lu";
-import ContactSection from "../../../components/common/ContactSection";
+import { LuChevronRight } from "react-icons/lu";
+import ContactSection from "@/app/components/common/ContactSection";
+import { productionCards, productionFaqs, productionIntro, productionVideos } from "@/data/productionServices";
+import { getAssetPath } from "@/utils/assetPath";
+import ProductionVideoGallery from "./ProductionVideoGallery";
+import StartProductionProject from "./StartProductionProject";
+import ProductionBeyondServices from "./ProductionBeyondServices";
+import ProductionFaq from "./ProductionFaq";
 
-// Import Swiper styles
-import "swiper/css";
-import { Autoplay } from "swiper/modules";
+const container = "w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto";
+const sectionHeading = "font-sans text-[44px] w1281:text-[36px] w769:text-[28px] leading-tight";
+const legacyEndpoint = "/form_process.php";
 
-const heroPortfolios = [
-  {
-    title: "MMF Group",
-    image: "/img/photography/mmf-group-thumb.webp",
-    description:
-      "We executed a multi-location photography and video production project for Manoj Multifoods (MMF Group), a Super Stockist and Integrated Logistics Partner for FMCG and Food Brands.",
-    link: "/our-expertise/digital-marketing-services/mmfgroup-corporate-warehouse-videoshoot"
-  },
-  {
-    title: "Rentio Tea",
-    image: "/img/photography/rentio-tea-thumb.webp",
-    description:
-      "Rentio Tea is a name synonymous with purity, tradition, and an uncompromising love for tea. Digital Latte is proud to present this beautifully crafted video that pays homage to the brand's legacy. Here's to a collaboration that's steeped in excellence.",
-    link: "/our-expertise/digital-marketing-services/rentio-tea-photography-and-videoshoot"
-  },
-  {
-    title: "Patna Pirates",
-    image: "/img/photography/patna-pirates-thumb.webp",
-    description:
-      "Patna Pirates is one of the most successful kabaddi franchise in Pro Kabaddi League. We conceptualised thematic photoshoot & videography to bring out team's pride and the personality of the athletes.",
-    link: "/our-expertise/digital-marketing-services/patna-pirates-photography-and-videoshoot"
-  },
-  {
-    title: "Goldiee Masale",
-    image: "/img/photography/goldiee-group-thumb.webp",
-    description:
-      "A pinch of tradition, a dash of creativity, and a whole lot of passion, this is how Digital Latte captured the magic of Goldiee Masale. Goldiee Masale is more than just spices it's an experience and we're thrilled to be part of its journey!",
-    link: "/our-expertise/digital-marketing-services/goldiee-masale-photography-and-videoshoot"
-  },
-  {
-    title: "J. Hampstead",
-    image: "/img/photography/j-hampsted-thumb2.webp",
-    description:
-      "J. Hampstead stands for style, elegance, and craftsmanship. Digital Latte had the privilege of creating this captivating visual story that celebrates the brand's iconic legacy, from rich textures to contemporary designs.",
-    link: "/our-expertise/digital-marketing-services/j-hampstead-photography-and-videoshoot"
-  }
-];
-
-const productionServicesList = [
-  {
-    title: "Concept Shoot",
-    icon: "/img/icon2.svg",
-    description:
-      "Capture your brand essence & bring imagination to life through concept photo & video shoot. Every element is personalised to your concept including studio, lighting, styling, hair and makeup, location, models and even poses."
-  },
-  {
-    title: "Logo Reveal Videos",
-    icon: "/img/icon4.svg",
-    description:
-      "Logo reveals are an excellent way to create buzz and awareness around your brand. Having a professional logo reveal will make your brand stand out from the others and stay in your audience's mind."
-  },
-  {
-    title: "Digital Films",
-    icon: "/img/icon3.svg",
-    description:
-      "We craft and create compelling narratives, stunning visuals and unforgettable experiences through high-quality video production services that drive conversions and helps meet goals."
-  },
-  {
-    title: "Product Explainer Videos",
-    icon: "/img/icon6.svg",
-    description:
-      "Captivate, educate & convert your audience. In this digital era, leverage Product explainer videos to simplify complex ideas, engage with your audiences and reinforce brand messaging."
-  },
-  {
-    title: "Ecommerce Photography",
-    icon: "/img/icon1.svg",
-    description:
-      "Boost your online sales with high-definition product photography for your online store and other marketplaces like Amazon, Myntra etc."
-  },
-  {
-    title: "2D Animation Videos",
-    icon: "/img/icon5.svg",
-    description:
-      "2D animated explainer videos are widely used for marketing, advertising, and educational purposes. Bring your concepts & designs to life through captivating 2D Animation videos."
-  }
-];
-
-import ClientsCarousel from "../../../components/case-studies/ClientsCarousel";
-import BeyondServicesCarousel from "../../../components/common/BeyondServicesCarousel";
-
-export default function ProductionServices({ data, categoryKey }) {
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-  const swiperHeroRef = useRef(null);
-
-  const categoryName = data?.name || "Production Services";
-  const clientsTitle = data?.clientsTitle || "OUR CLIENTS";
-  const showClients = data?.showClients !== undefined ? data.showClients : true;
-
-  const currentSlug = data?.slug || categoryKey || "production-services";
-
-  const scrollToContact = (e) => {
-    e.preventDefault();
-    const contactElem = document.getElementById("contact-section");
-    if (contactElem) {
-      contactElem.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
+export default function ProductionServices() {
   return (
-    <main className="flex-grow flex flex-col w-full font-sans bg-white">
-
-      {/* 1. Hero Showcase 100vh Carousel Banner (3-Slide View with Center Heading Overlay) */}
-      <section className="relative w-full h-screen min-h-[600px] bg-[#16110f] overflow-hidden select-none">
-        
-        {/* Swiper 3-Slide Carousel */}
-        <Swiper
-          modules={[Autoplay]}
-          autoplay={{
-            delay: 4500,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true
-          }}
-          onBeforeInit={(swiper) => {
-            swiperHeroRef.current = swiper;
-          }}
-          slidesPerView={1}
-          spaceBetween={0}
-          loop={true}
-          breakpoints={{
-            640: {
-              slidesPerView: 2,
-              spaceBetween: 0
-            },
-            1024: {
-              slidesPerView: 3,
-              spaceBetween: 0
-            }
-          }}
-          className="w-full h-full"
-        >
-          {heroPortfolios.map((item, index) => (
-            <SwiperSlide key={index} className="relative w-full h-full group overflow-hidden border-r border-black/20">
-              <div className="relative w-full h-full overflow-hidden">
-                <Image
-                  src={getAssetPath(item.image)}
-                  alt={item.title}
-                  fill
-                  priority={index < 3}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33.33vw"
-                  className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                />
-
-                {/* Subtle base gradient for title legibility */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none transition-opacity duration-300 group-hover:opacity-0" />
-
-                {/* Default State: Bottom-left title with orange underline */}
-                <div className="absolute bottom-12 left-10 z-10 transition-opacity duration-300 group-hover:opacity-0 pointer-events-none">
-                  <h3 className="text-white text-[32px] w1470:text-[26px] w769:text-[22px] font-sans font-medium mb-2 leading-tight">
-                    {item.title}
-                  </h3>
-                  <div className="w-14 h-[3px] bg-[#fe9000]" />
-                </div>
-
-                {/* Hover State Overlay */}
-                <div className="absolute inset-0 bg-black/80 backdrop-blur-xs p-10 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-15">
-                  <h3 className="text-white text-[32px] w1470:text-[26px] font-sans font-medium mb-2 leading-tight">
-                    {item.title}
-                  </h3>
-                  <div className="w-14 h-[3px] bg-[#fe9000] mb-4" />
-                  <p className="font-libre text-[14px] text-gray-200 leading-relaxed font-light mb-6 line-clamp-4">
-                    {item.description}
-                  </p>
-                  <Link
-                    href={item.link}
-                    className="inline-flex items-center gap-2 self-start px-6 py-2.5 rounded-full border border-[#fe9000] text-white hover:bg-[#fe9000] transition-colors duration-300 uppercase tracking-widest text-xs font-semibold"
-                  >
-                    <span>View Gallery</span>
-                    <LuArrowUpRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-
-        {/* Center Heading Overlay (Photos & Video Production) */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
-          <div className="text-center select-none drop-shadow-2xl">
-            <h1 className="font-sans uppercase tracking-[2px] leading-tight">
-              <span className="text-[#fe9000] font-bold text-[56px] w1470:text-[46px] w1281:text-[38px] w769:text-[30px] block drop-shadow-md">
-                Photos &amp; Video
-              </span>
-              <span className="text-white font-medium text-[56px] w1470:text-[46px] w1281:text-[38px] w769:text-[30px] block -mt-2 drop-shadow-md">
-                Production
-              </span>
-            </h1>
-          </div>
+    <main className="w-full bg-white text-[#16110f]">
+      <section className="relative isolate flex min-h-[773px] flex-col justify-center overflow-hidden bg-[#ececec] pt-20 w1281:min-h-[680px] w1025:min-h-[555px] w769:min-h-0 w769:pb-12">
+        <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-1/2 w769:static w769:mx-auto w769:mb-6 w769:w-[52%]">
+          <Image
+            src={getAssetPath("/img/services/design-bg.webp")}
+            alt=""
+            width={960}
+            height={901}
+            sizes="52vw"
+            preload
+            className="h-full w-full object-contain object-right-bottom w769:h-auto"
+          />
         </div>
-
-        {/* Carousel Navigation Chevrons */}
-        <button
-          onClick={() => swiperHeroRef.current?.slidePrev()}
-          aria-label="Previous portfolio"
-          className="absolute left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/40 hover:bg-[#fe9000] text-white flex items-center justify-center transition-colors duration-300 backdrop-blur-sm cursor-pointer"
-        >
-          <LuChevronLeft className="w-7 h-7" />
-        </button>
-        <button
-          onClick={() => swiperHeroRef.current?.slideNext()}
-          aria-label="Next portfolio"
-          className="absolute right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/40 hover:bg-[#fe9000] text-white flex items-center justify-center transition-colors duration-300 backdrop-blur-sm cursor-pointer"
-        >
-          <LuChevronRight className="w-7 h-7" />
-        </button>
+        <div className={container}>
+          <h1 className="max-w-[65%] font-sans text-[46px] font-normal uppercase leading-[1.5] tracking-[2px] w1281:text-[36px] w1025:text-[28px] w769:mx-auto w769:max-w-full w769:text-center w769:text-[24px]">
+            We&apos;re passionate about <br className="w769:hidden" />
+            <strong>building brands</strong> through <br className="w769:hidden" />
+            <strong>meaningful design</strong>
+          </h1>
+        </div>
       </section>
 
-      {/* 2. Breadcrumbs */}
-      <div className="w-full bg-white py-6 select-none border-b border-neutral-100">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] text-[#000] tracking-[1.5px] flex items-center gap-1 select-none">
-          <Link href="/" className="hover:text-[#fe9000] transition-colors">
-            Home
-          </Link>
-          <Image
-            src={`${basePath}/img/right_arrow_new.webp`}
-            alt="arrow"
-            width={10}
-            height={10}
-            className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
-          />
-          <Link href="/what-we-brew" className="hover:text-[#fe9000] transition-colors">
-            Our Expertise
-          </Link>
-          <Image
-            src={`${basePath}/img/right_arrow_new.webp`}
-            alt="arrow"
-            width={10}
-            height={10}
-            className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
-          />
-          <span className="text-[#fe9000] font-medium">{categoryName}</span>
-        </div>
+      <div className={container}>
+        <nav aria-label="Breadcrumb" className="py-6 font-libre text-sm">
+          <ol className="flex flex-wrap items-center gap-2">
+            <li><Link href="/what-we-brew" className="font-semibold hover:text-[#a85000]">Our Expertise</Link></li>
+            <li aria-hidden="true"><LuChevronRight /></li>
+            <li aria-current="page" className="text-[#a85000]">Photos &amp; Video Production</li>
+          </ol>
+        </nav>
+        <section className="py-10 text-center md:py-16">
+          <h2 className="mb-6 font-sans text-[36px] font-medium leading-tight w769:text-[28px]">
+            We connect brands to customers <br className="w769:hidden" /> through robust web &amp; mobile products
+          </h2>
+          <div className="mx-auto max-w-4xl space-y-4 font-libre text-base leading-relaxed">
+            {productionIntro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+        </section>
       </div>
 
-      {/* 3. Production Services 6-Card Grid */}
-      <section className="w-full bg-white py-24 w769:py-16 select-none" id="photography-grid">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto">
-          <div className="grid grid-cols-3 w1101:grid-cols-2 w769:grid-cols-1 gap-10 w769:gap-8">
-            {productionServicesList.map((item, index) => (
-              <div
-                key={index}
-                className="flex flex-col items-center text-center p-8 rounded-2xl bg-neutral-50 hover:bg-neutral-100/80 border border-neutral-100 transition-all duration-300 hover:shadow-lg group"
-              >
-                <div className="w-20 h-20 mb-6 flex items-center justify-center p-4 rounded-2xl bg-white shadow-sm group-hover:scale-110 transition-transform duration-300">
-                  <Image
-                    src={getAssetPath(item.icon)}
-                    alt={item.title}
-                    width={48}
-                    height={48}
-                    className="w-12 h-12 object-contain"
-                  />
-                </div>
-                <h3 className="font-sans font-bold text-[22px] w769:text-[20px] text-[#16110f] uppercase tracking-wide mb-4 group-hover:text-[#fe9000] transition-colors">
-                  {item.title}
-                </h3>
-                <p className="font-libre text-[15px] w769:text-[14px] text-neutral-600 leading-relaxed font-light mb-8 flex-grow">
-                  {item.description}
-                </p>
-                <button
-                  onClick={scrollToContact}
-                  className="px-6 py-2.5 rounded-full border border-[#16110f] text-[#16110f] group-hover:border-[#fe9000] group-hover:bg-[#fe9000] group-hover:text-white transition-all duration-300 uppercase tracking-widest text-xs font-semibold cursor-pointer"
-                >
-                  Request a quote
-                </button>
-              </div>
+      <section id="photography-grid" className="scroll-mt-16 bg-[#ececec] py-20 w769:py-12">
+        <div className={container}>
+          <h2 className={sectionHeading}>Where Ideas Meet <strong>Intelligence</strong></h2>
+          <p className="mt-4 mb-10 font-libre text-base leading-relaxed text-neutral-700">
+            From visual storytelling to characters, products and sound, we use AI to push creative possibilities further.
+          </p>
+          <div className="grid gap-6 max-[767px]:gap-4 min-[768px]:grid-cols-2 min-[992px]:grid-cols-3">
+            {productionCards.map(({ title, href, image, description }) => (
+              <Link key={title} href={href} prefetch={false} className="group relative isolate flex min-h-[400px] flex-col justify-end overflow-hidden rounded-2xl bg-neutral-950 p-6 text-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a85000] min-[768px]:min-h-[450px] min-[992px]:min-h-[580px] xl:p-8">
+                <Image
+                  src={getAssetPath(image)}
+                  alt=""
+                  fill
+                  sizes="(max-width: 767px) 92vw, (max-width: 991px) 45vw, 30vw"
+                  className="-z-20 object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+                />
+                <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/95 via-black/65 to-transparent" />
+                <h3 className="mb-2 font-sans text-2xl font-semibold leading-tight xl:text-3xl">{title}</h3>
+                <p className="font-libre text-base leading-relaxed text-white/90">{description}</p>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. Beyond Production Section */}
-      <BeyondServicesCarousel currentCategory="production-services" titleHighlight="PRODUCTION" />
+      <section className="py-20 w769:py-12" aria-labelledby="production-recent-work">
+        <div className={container}>
+          <h2 id="production-recent-work" className={sectionHeading + " mb-10 text-center"}><strong>Recent</strong> Work</h2>
+          <ProductionVideoGallery items={productionVideos} />
+        </div>
+      </section>
 
-      {/* 5. Clients Carousel */}
-      {showClients && <ClientsCarousel title={clientsTitle} />}
+      <section className="relative isolate overflow-hidden bg-[#08080a] py-16 text-white">
+        <Image src={getAssetPath(productionCards[0].image)} alt="" fill sizes="100vw" className="-z-20 object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#08080a]/90" />
+        <div className={container + " grid items-center gap-10 lg:grid-cols-2 lg:gap-16"}>
+          <div>
+            <h2 className={sectionHeading + " font-bold uppercase"}>AI can generate frames.</h2>
+            <p className="mt-2 text-xl text-white/80 md:text-2xl">Direction makes them a film.</p>
+            <div aria-hidden="true" className="mt-6 h-[3px] w-12 bg-[#ff9000]" />
+          </div>
+          <div className="space-y-4 font-libre text-base leading-relaxed text-white/80">
+            <p className="text-lg font-medium text-white">The value isn&apos;t in generating more footage.</p>
+            <p>It&apos;s knowing which frame works. Which movement feels right. Which expression belongs. Which shot needs another iteration.</p>
+            <p className="font-semibold text-white">That&apos;s where human creative direction makes the difference.</p>
+            <StartProductionProject legacyEndpoint={legacyEndpoint} />
+          </div>
+        </div>
+      </section>
 
-      {/* 6. CTA Let's Talk */}
+      <ProductionFaq items={productionFaqs} />
+
+      <ProductionBeyondServices />
       <div id="contact-section">
-        <ContactSection
-          title="Let's Talk Production"
-          subtitle="Ready to bring your brand essence to life with high-impact photoshoot & video production? Let's connect over coffee."
-          theme="dark"
-        />
+        <ContactSection title="Photos & Video Production" legacyEndpoint={legacyEndpoint} />
       </div>
     </main>
   );

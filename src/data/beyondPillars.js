@@ -6,7 +6,7 @@ export const beyondPillars = [
     image: "/img/ai-excellence/production-service-carousel.webp",
     desc: "Capture your brand essence & bring imagination to life through concept photo & video...",
     linksCol1: [
-      { name: "Concept Shoot", href: "/our-expertise/production-services/concept-shoot" },
+      { name: "Concept Shoot", href: "/our-expertise/production/concept-shoot" },
       { name: "Logo Reveal Videos", href: "/our-expertise/production-services/logo-reveal-videos" },
       { name: "Digital Films", href: "/our-expertise/production-services/digital-films" },
     ],

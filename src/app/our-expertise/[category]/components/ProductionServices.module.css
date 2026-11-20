@@ -1,0 +1,22 @@
+@media (prefers-reduced-motion: no-preference) {
+  .faqItem::details-content {
+    overflow: clip;
+    opacity: 0;
+    transition:
+      opacity 220ms ease-out,
+      content-visibility 220ms allow-discrete;
+  }
+
+  .faqItem > p {
+    transform: translateY(-6px);
+    transition: transform 220ms ease-out;
+  }
+
+  .faqItem[open]::details-content {
+    opacity: 1;
+  }
+
+  .faqItem[open] > p {
+    transform: none;
+  }
+}

@@ -1,37 +1,20 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
+import ContactForm from "./ContactForm";
 import {
   FaFacebookF,
   FaTwitter,
   FaLinkedinIn,
   FaInstagram,
-  FaRegUser,
-  FaPhone,
-  FaRegEnvelope,
-  FaRegComments,
 } from "react-icons/fa6";
 
 const WORDS = ["Digital", "Strategy", "Business", "Creative", "Ideas", "AI"];
 
-export default function ContactSection({ title, subtitle, theme = "dark" }) {
-  const router = useRouter();
-  const pathname = usePathname();
+export default function ContactSection({ title, legacyEndpoint, className = "" }) {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
   const [wordIndex, setWordIndex] = useState(0);
   const [visible, setVisible] = useState(true);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
-  const [formData, setFormData] = useState({
-    name: "",
-    contact: "",
-    email: "",
-    message: "",
-  });
-  const [errors, setErrors] = useState({});
 
   // Text changing typing animation
   useEffect(() => {
@@ -45,90 +28,10 @@ export default function ContactSection({ title, subtitle, theme = "dark" }) {
     return () => clearInterval(interval);
   }, []);
 
-  const handleInputChange = (e) => {
-    let { name, value } = e.target;
-    if (name === "name") {
-      value = value.replace(/[^a-zA-Z\s.-]/g, "");
-    } else if (name === "contact") {
-      value = value.replace(/\D/g, "").slice(0, 10);
-    }
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
-  };
-
-  const handlePhoneKeyPress = (e) => {
-    // Restrict to digits only
-    if (!/[0-9]/.test(e.key)) {
-      e.preventDefault();
-    }
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setSubmitError("");
-
-    // Frontend validations
-    const newErrors = {};
-    if (!formData.name.trim()) {
-      newErrors.name = "Name is required";
-    } else if (/[0-9]/.test(formData.name) || !/^[a-zA-Z\s.-]{2,50}$/.test(formData.name.trim())) {
-      newErrors.name = "Numbers are not allowed in name";
-    }
-
-    if (!formData.contact.trim()) {
-      newErrors.contact = "Contact number is required";
-    } else if (formData.contact.length !== 10 || !/^[0-9]{10}$/.test(formData.contact)) {
-      newErrors.contact = "Mobile number must be exactly 10 digits";
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Email must be a valid email address";
-    }
-    if (!formData.message.trim()) newErrors.message = "Message is required";
-
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          sourcePage: title || "Contact Us",
-        }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok || !data.success) {
-        setSubmitError(data.message || "Failed to submit. Please try again.");
-      } else {
-        setFormData({ name: "", contact: "", email: "", message: "" });
-        setErrors({});
-        if (typeof window !== "undefined") {
-          sessionStorage.setItem("thank_you_from", pathname || "/contact-us");
-        }
-        router.push("/thank-you");
-      }
-    } catch (err) {
-      console.error("Submission error:", err);
-      setSubmitError("Network error. Please check your connection and try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
     <section
       id="say_hello"
-      className="w-full bg-[#16110f] text-white py-20 md:py-28 w992:py-15 w769:py-10 w501:py-5 px-24 w1101:px-13 w501:px-5"
+      className={`w-full bg-[#16110f] text-white py-20 md:py-28 w992:py-15 w769:py-10 w501:py-5 px-24 w1101:px-13 w501:px-5 ${className}`}
     >
       <div className="max-w-[1700px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 w1281:gap-5">
@@ -203,166 +106,7 @@ export default function ContactSection({ title, subtitle, theme = "dark" }) {
 
           {/* Right Box */}
           <div className="say_hello_main_right w-full flex flex-col justify-center">
-            {isSubmitted ? (
-              <div className="thank_msg_body bg-neutral-950/40 border border-neutral-900 p-8 sm:p-10 rounded-2xl w-full text-left">
-                <h2 className="text-2xl sm:text-3xl font-black text-[#ff9000] mb-4 uppercase tracking-wider">
-                  Thank you for getting in touch!
-                </h2>
-                <p className="text-neutral-400 text-sm sm:text-base leading-relaxed font-libre">
-                  We will get back to you soon. In the meantime,
-                  <br />
-                  you can explore our{" "}
-                  <Link
-                    href="/case-studies"
-                    className="text-[#ff9000] underline font-medium hover:text-[#e07f2a] transition-colors duration-300"
-                  >
-                    Digital Marketing case studies
-                  </Link>{" "}
-                  <br />
-                  or update yourself with the latest from the world of <br />
-                  digital through our{" "}
-                  <Link
-                    href="/digital-marketing-blog"
-                    className="text-[#ff9000] underline font-medium hover:text-[#e07f2a] transition-colors duration-300"
-                  >
-                    blog.
-                  </Link>
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="w-full">
-                <div className="text-left w-full pl-8 pr-2 py-4 md:pb-8 md:pl-12 w991:pl-6 md:pr-0 relative">
-                  {/* Name Field */}
-                  <div className="relative mb-10">
-                    <label
-                      htmlFor="name-input"
-                      className="absolute -left-6 top-5 text-white"
-                    >
-                      <FaRegUser className="text-lg text-white" />
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      id="name-input"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      placeholder="Name*"
-                      required
-                      className="w-full bg-transparent border-b border-white text-[#ff9000] placeholder-[#ff9000] placeholder-opacity-100 text-[16px] w1367:text-[15px] pt-[15px] pb-[6px] px-0 mt-[2px] outline-none focus:outline-none font-sans"
-                    />
-                    {errors.name && (
-                      <span className="text-red-500 text-xs mt-1 block">
-                        {errors.name}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Contact & Email Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
-                    {/* Phone Field */}
-                    <div className="relative mb-10">
-                      <label
-                        htmlFor="contact-input"
-                        className="absolute -left-6 top-5 text-white"
-                      >
-                        <FaPhone className="text-lg text-white" />
-                      </label>
-                      <input
-                        type="text"
-                        name="contact"
-                        id="contact-input"
-                        value={formData.contact}
-                        onKeyPress={handlePhoneKeyPress}
-                        onChange={handleInputChange}
-                        maxLength={10}
-                        placeholder="Contact*"
-                        required
-                        className="w-full bg-transparent  border-b border-white text-[#ff9000] placeholder-[#ff9000] placeholder-opacity-100 text-[16px] w1367:text-[15px] pt-[15px] pb-[6px] px-0 mt-[2px] outline-none focus:outline-none font-sans"
-                      />
-                      {errors.contact && (
-                        <span className="text-red-500 text-xs mt-1 block">
-                          {errors.contact}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Email Field */}
-                    <div className="relative mb-10">
-                      <label
-                        htmlFor="email-input"
-                        className="absolute -left-6 top-5 text-white"
-                      >
-                        <FaRegEnvelope className="text-lg text-white" />
-                      </label>
-                      <input
-                        type="email"
-                        name="email"
-                        id="email-input"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        placeholder="Email*"
-                        required
-                        className="w-full bg-transparent border-b border-white text-[#ff9000] placeholder-[#ff9000] placeholder-opacity-100 text-base pt-[15px] pb-[6px] px-0 mt-[2px] outline-none focus:outline-none font-sans"
-                      />
-                      {errors.email && (
-                        <span className="text-red-500 text-xs mt-1 block">
-                          {errors.email}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Message Field */}
-                  <div className="relative mb-10">
-                    <label
-                      htmlFor="message-input"
-                      className="absolute -left-6 top-5 text-white"
-                    >
-                      <FaRegComments className="text-lg text-white" />
-                    </label>
-                    <input
-                      type="text"
-                      name="message"
-                      id="message-input"
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      placeholder="Message*"
-                      required
-                      className="w-full bg-transparent  border-b border-white text-[#ff9000] placeholder-[#ff9000] placeholder-opacity-100 text-base pt-[15px] pb-[6px] px-0 mt-[2px] outline-none focus:outline-none font-sans"
-                    />
-                    {errors.message && (
-                      <span className="text-red-500 text-xs mt-1 block">
-                        {errors.message}
-                      </span>
-                    )}
-                  </div>
-
-                  {submitError && (
-                    <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs text-left">
-                      ⚠️ {submitError}
-                    </div>
-                  )}
-
-                  {/* Submit Section */}
-                  <div className="send-button text-right w992:text-left mt-6">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="cursor-pointer font-sans py-2.5 px-[30px] text-[#16110f] text-[15px] border-none outline-none focus:outline-none uppercase tracking-[1px] bg-white transition-all duration-300 rounded-[35px] font-bold hover:bg-[#e07f2a] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-2"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <span className="inline-block w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
-                          <span>Sending...</span>
-                        </>
-                      ) : (
-                        <span>Send Message</span>
-                      )}
-                    </button>
-                  </div>
-                </div>
-              </form>
-            )}
+            <ContactForm sourcePage={title} legacyEndpoint={legacyEndpoint} />
           </div>
         </div>
       </div>

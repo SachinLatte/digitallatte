@@ -3,20 +3,19 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-export default function Footer() {
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+export default function Footer({ className = "", logoImage = "/img/footer_logo.webp" }) {
   const year = new Date().getFullYear();
 
   return (
     <div className="w-full flex flex-col font-sans">
       {/* 2. Main Footer Section */}
-      <footer className="w-full bg-white text-[#181414] py-8 px-24 w1101:px-13 w769:px-10">
+      <footer className={`w-full bg-white text-[#181414] py-8 px-24 w1101:px-13 w769:px-10 ${className}`}>
         <div className="max-w-[1700px] mx-auto flex flex-col md:flex-row items-center gap-30 w1601:gap-10">
           {/* Footer Logo */}
           <div className="footer_logo flex-shrink-0">
             <Link href="/">
               <Image
-                src={`${basePath}/img/footer_logo.webp`}
+                src={getAssetPath(logoImage)}
                 alt="Digital Latte Logo"
                 width={200}
                 height={64}
