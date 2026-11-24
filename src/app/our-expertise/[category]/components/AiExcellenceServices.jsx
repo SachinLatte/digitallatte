@@ -1,12 +1,14 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 
 import { getAssetPath } from "../../../../utils/assetPath";
 import ContactSection from "../../../components/common/ContactSection";
-import BeyondServicesCarousel from "../../../components/common/BeyondServicesCarousel";
+
+const BeyondServicesCarousel = dynamic(() => import("../../../components/common/BeyondServicesCarousel"));
 
 const caseStudiesData = [
   {
@@ -117,7 +119,7 @@ const aiServicesData = [
 
 const uspData = [
   {
-    title: "STRATEGY BEFORE PROMPTS",
+    title: ["STRATEGY BEFORE", "PROMPTS"],
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
@@ -131,7 +133,7 @@ const uspData = [
     ],
   },
   {
-    title: "BUILT AROUND YOUR BRAND",
+    title: ["BUILT AROUND", "YOUR BRAND"],
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <polygon points="12 2 2 7 12 12 22 7 12 2" />
@@ -144,7 +146,7 @@ const uspData = [
     ],
   },
   {
-    title: "HUMAN + AI",
+    title: ["HUMAN +", "AI"],
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <line x1="12" y1="20" x2="12" y2="12" />
@@ -162,7 +164,7 @@ const uspData = [
     ],
   },
   {
-    title: "BUILT TO SCALE",
+    title: ["BUILT TO", "SCALE"],
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <polygon points="13 19 22 12 13 5 13 19" />
@@ -184,10 +186,16 @@ const clientLogos = [
   { name: "Suhana", src: "/img/clientele/top_brands/suhana.webp" },
   { name: "Parrys", src: "/img/clientele/fmcg/parrys-logo.webp" },
   { name: "Goldiee", src: "/img/clientele/top_brands/goldiee_logo.webp" },
-  { name: "Puneri Paltan", src: "/img/clientele/top_brands/puneripaltan_logo.webp" },
+  { name: "Puneri Paltan", src: "/img/clientele/sports/puneripaltan_logo.webp" },
   { name: "EPL Global", src: "/img/clientele/B2B/essel.webp" },
   { name: "Revae Beaute", src: "/img/clientele/beauty/revae_logo.webp" },
 ];
+
+const sectionWidth = "mx-auto w-3/4 max-[1441px]:w-[85%]";
+const sectionHeading = "font-sans text-[44px]/[1.2] font-semibold text-[#111] capitalize max-[1601px]:text-[35px]";
+const sectionCopy = "text-[16px]/[1.65] font-normal text-[#2c2c2c] max-[992px]:text-[14.5px]/[22px]";
+const contactButton = "mt-[30px] cursor-pointer rounded-full border border-white px-[25px] py-3 font-libre text-[14px] text-white uppercase transition-colors hover:bg-[#ff9000] max-[992px]:mt-5";
+const beyondCategories = ["web-development-services", "digital-services", "production-services", "design-services", "ai-excellence"];
 
 const faqCol1 = [
   {
@@ -248,12 +256,11 @@ const faqCol2 = [
   },
 ];
 
-export default function AiExcellenceServices({ data, categoryKey }) {
+export default function AiExcellenceServices() {
   const sectionRef = useRef(null);
   const mobileContainerRef = useRef(null);
   const [activeSlide, setActiveSlide] = useState(0);
-  const [openFaqCol1, setOpenFaqCol1] = useState(null);
-  const [openFaqCol2, setOpenFaqCol2] = useState(null);
+  const [openFaqs, setOpenFaqs] = useState([null, null]);
 
   const scrollToContact = (e) => {
     e?.preventDefault?.();
@@ -264,13 +271,13 @@ export default function AiExcellenceServices({ data, categoryKey }) {
   };
 
   const scrollToSlide = (index) => {
-    const isMobile = typeof window !== "undefined" && window.innerWidth <= 991;
+    const isMobile = window.innerWidth < 992;
     if (isMobile && mobileContainerRef.current) {
       const container = mobileContainerRef.current;
       const target = container.children[index];
       if (target) {
         container.scrollTo({
-          left: target.offsetLeft - container.offsetLeft,
+          left: target.offsetLeft,
           behavior: "smooth",
         });
       }
@@ -308,8 +315,9 @@ export default function AiExcellenceServices({ data, categoryKey }) {
     let currentActive = -1;
 
     function update() {
-      const isMobile = window.innerWidth <= 991;
+      const isMobile = window.innerWidth < 992;
       if (isMobile) {
+        currentActive = -1;
         steps.forEach(function (step) {
           step.classList.remove("past", "future");
           step.classList.add("active");
@@ -383,15 +391,13 @@ export default function AiExcellenceServices({ data, categoryKey }) {
       }
     }
 
-    let ticking = false;
+    let animationFrame = null;
     function onScroll() {
-      if (!ticking) {
-        requestAnimationFrame(function () {
-          update();
-          ticking = false;
-        });
-        ticking = true;
-      }
+      if (animationFrame !== null) return;
+      animationFrame = requestAnimationFrame(() => {
+        animationFrame = null;
+        update();
+      });
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -402,6 +408,7 @@ export default function AiExcellenceServices({ data, categoryKey }) {
     update();
 
     return () => {
+      if (animationFrame !== null) cancelAnimationFrame(animationFrame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (window.lenis) {
@@ -412,97 +419,67 @@ export default function AiExcellenceServices({ data, categoryKey }) {
 
   // Mobile Autoplay Carousel
   useEffect(() => {
-    let autoplayTimer = null;
-    let isInteracting = false;
-    let resumeTimeout = null;
-
-    const handleMobileAutoplay = () => {
-      if (window.innerWidth > 991 || isInteracting || !mobileContainerRef.current) return;
-      setActiveSlide((prev) => {
-        const next = (prev + 1) % caseStudiesData.length;
-        if (mobileContainerRef.current) {
-          const target = mobileContainerRef.current.children[next];
-          if (target) {
-            mobileContainerRef.current.scrollTo({
-              left: target.offsetLeft - mobileContainerRef.current.offsetLeft,
-              behavior: "smooth",
-            });
-          }
-        }
-        return next;
-      });
-    };
-
-    const startTimer = () => {
-      if (autoplayTimer) clearInterval(autoplayTimer);
-      autoplayTimer = setInterval(handleMobileAutoplay, 4000);
-    };
-
-    if (typeof window !== "undefined" && window.innerWidth <= 991) {
-      startTimer();
-    }
-
     const container = mobileContainerRef.current;
+    if (!container) return;
+
+    let currentSlide = 0;
+    let resumeAfter = 0;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     const pauseAutoplay = () => {
-      isInteracting = true;
-      if (autoplayTimer) clearInterval(autoplayTimer);
-      if (resumeTimeout) clearTimeout(resumeTimeout);
-      resumeTimeout = setTimeout(() => {
-        isInteracting = false;
-        startTimer();
-      }, 5000);
+      resumeAfter = Date.now() + 5000;
     };
 
     const handleScroll = () => {
-      if (!container || window.innerWidth > 991) return;
-      const scrollLeft = container.scrollLeft;
-      const slideWidth = container.offsetWidth;
-      if (slideWidth > 0) {
-        const idx = Math.round(scrollLeft / slideWidth);
-        setActiveSlide(Math.min(caseStudiesData.length - 1, Math.max(0, idx)));
-      }
+      if (window.innerWidth >= 992) return;
+      const step = container.children[1]?.offsetLeft;
+      if (!step) return;
+      currentSlide = Math.min(caseStudiesData.length - 1, Math.round(container.scrollLeft / step));
+      setActiveSlide(currentSlide);
     };
 
-    if (container) {
-      container.addEventListener("touchstart", pauseAutoplay, { passive: true });
-      container.addEventListener("scroll", handleScroll, { passive: true });
-    }
+    const autoplayTimer = setInterval(() => {
+      if (window.innerWidth >= 992 || reducedMotion.matches || Date.now() < resumeAfter) return;
+      const target = container.children[(currentSlide + 1) % caseStudiesData.length];
+      container.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+    }, 4000);
 
+    container.addEventListener("pointerdown", pauseAutoplay, { passive: true });
+    container.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
-      if (autoplayTimer) clearInterval(autoplayTimer);
-      if (resumeTimeout) clearTimeout(resumeTimeout);
-      if (container) {
-        container.removeEventListener("touchstart", pauseAutoplay);
-        container.removeEventListener("scroll", handleScroll);
-      }
+      clearInterval(autoplayTimer);
+      container.removeEventListener("pointerdown", pauseAutoplay);
+      container.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
   return (
-    <main className="flex-grow flex flex-col w-full font-sans bg-white">
+    <main className="flex w-full grow flex-col bg-white [&>section:not([data-beyond-services])]:font-libre [&>section:not([data-beyond-services])_p]:font-libre!">
       {/* 1. HERO BANNER */}
-      <section className="home_banner ai-excellence-bg-big w-full bg-[#ececec] relative overflow-hidden flex flex-row w992:flex-col items-center justify-between min-h-[700px] w1281:min-h-[600px] w992:min-h-0 pt-24 pb-12 w992:py-16 px-[13%] w1470:px-[10%] w1281:px-[6%] w992:px-6 w501:px-4 select-none">
-        <div className="home_banner_content relative z-10 max-w-[58%] w1281:max-w-[55%] w992:max-w-full w992:text-center select-none shrink-0">
-          <h1 className="font-sans text-[44px] w1601:text-[40px] w1470:text-[35px] w1281:text-[29px] w1025:text-[24px] w769:text-[20px] w501:text-[16px] text-[#181414] leading-[1.5] tracking-[1.5px] uppercase select-none">
-            <span className="block whitespace-nowrap">
+      <section className="relative flex h-[773px] w-full items-center overflow-hidden bg-[#ebebeb] pl-[13%] max-[1441px]:h-[680px] max-[1201px]:h-[580px] max-[1201px]:pl-[8%] max-[992px]:h-auto max-[992px]:flex-col max-[992px]:px-[15px] max-[992px]:pt-[70px] max-[992px]:pb-[25px] max-[481px]:px-3 max-[481px]:pt-[65px] max-[481px]:pb-5">
+        <div className="relative z-10 max-[992px]:order-2 max-[992px]:text-center">
+          <h1 className="font-sans text-[46px]/[70px] font-normal text-[#181414] uppercase max-[1441px]:text-[42px]/[60px] max-[1201px]:text-[36px]/[50px] max-[992px]:text-[28px]/[38px] max-[768px]:text-[24px]/[34px] max-[481px]:text-[clamp(17px,5.38vw,21px)]/[29px]">
+            <span className="block">
               TURNING <strong className="font-bold">IMAGINATION</strong> INTO
             </span>
-            <span className="block whitespace-nowrap">
+            <span className="block">
               EXTRAORDINARY <strong className="font-bold">POSSIBILITIES</strong>,
             </span>
-            <span className="block whitespace-nowrap">
+            <span className="block">
               POWERED BY <strong className="font-bold">AI</strong>.
             </span>
           </h1>
         </div>
-        <div className="ai-excellence-banner-video w-[40%] w1281:w-[42%] w992:w-full max-w-[620px] flex items-center justify-end w992:justify-center mt-0 w992:mt-8">
+        <div className="pointer-events-none absolute top-1/2 right-[7.3%] flex h-[92%] w-1/2 -translate-y-1/2 items-center max-[1681px]:h-4/5 max-[1441px]:top-[52.5%] max-[1441px]:right-20 max-[1441px]:w-[48%] max-[1201px]:right-10 max-[1201px]:w-[45%] max-[992px]:static max-[992px]:order-1 max-[992px]:mb-4 max-[992px]:h-auto max-[992px]:w-full max-[992px]:max-w-[340px] max-[992px]:translate-y-0 max-[768px]:max-w-[250px] max-[481px]:mb-3">
           <video
             autoPlay
             muted
             loop
             playsInline
             preload="metadata"
-            className="w-full h-auto max-h-[620px] w1470:max-h-[560px] w1281:max-h-[490px] w769:max-h-[380px] w501:max-h-[280px] object-contain rounded-2xl"
+            width={368}
+            height={368}
+            className="block size-full max-h-[750px] object-contain object-right max-[992px]:aspect-square max-[992px]:h-auto max-[992px]:object-center"
           >
             <source src={getAssetPath("/img/ai-excellence/ai-excellence-right-video.mp4")} type="video/mp4" />
           </video>
@@ -510,34 +487,34 @@ export default function AiExcellenceServices({ data, categoryKey }) {
       </section>
 
       {/* 2. BREADCRUMBS & BIO */}
-      <div className="service-bio w-full bg-white pt-8 pb-16 select-none">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto">
-          <div className="bread-crumb mb-10 font-libre font-bold text-[14px] text-[#000] tracking-[1.5px] flex items-center gap-1 flex-wrap">
+      <div className="w-full bg-white pt-8 pb-[50px] font-libre max-[992px]:pt-10 max-[992px]:pb-5 [&_p]:font-libre!">
+        <div className={`${sectionWidth} max-[992px]:w-[79%]`}>
+          <nav aria-label="Breadcrumb" className="mb-10 flex flex-wrap items-center gap-1 text-[14px] font-semibold text-black max-[992px]:mb-6 max-[501px]:text-[12px]">
             <Link href="/what-we-brew" className="hover:text-[#ff9000] transition-colors">
               Our Expertise
             </Link>
             <Image
               src={getAssetPath("/img/right_arrow_new.webp")}
-              alt="arrow"
+              alt=""
               width={10}
               height={10}
               className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1 shrink-0"
             />
-            <span className="text-[#ff9000] font-medium">AI Excellence</span>
-          </div>
+            <span aria-current="page" className="font-normal text-[#ff9000]">AI Excellence</span>
+          </nav>
 
-          <h2 className="service-main-head font-sans text-[36px] w769:text-[28px] text-[#16110f] tracking-normal mb-8 text-center font-semibold">
+          <h2 className="mb-5 text-center text-[38px]/[46px] font-normal tracking-[1px] text-[#181414] capitalize max-[1441px]:text-[46px]/[58px] max-[1201px]:text-[38px]/[50px] max-[992px]:text-[28px]/[38px] max-[768px]:mb-[14px] max-[768px]:text-[24px]/[33px] max-[481px]:text-[20px]/[28px]">
             AI can generate <br /> almost anything.
           </h2>
-          <div className="service-bio-copy font-libre text-center mx-auto text-[#000] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 select-none max-w-[950px]">
-            <p className="font-light text-[#16110f] text-[16px] w769:text-[15px] leading-[1.6]">
+          <div className="flex flex-col gap-[15px] text-center text-[16px]/[28px] font-normal text-[#16110f] max-[1201px]:text-[15.5px]/[27px] max-[992px]:text-[14.5px]/[24px] max-[768px]:gap-3 max-[768px]:text-[14px]/[23px] max-[481px]:text-[13px]/[20px]">
+            <p>
               The difference is knowing what&apos;s worth generating.
             </p>
-            <p className="font-light text-[#16110f] text-[16px] w769:text-[15px] leading-[1.6]">
+            <p>
               We combine human imagination, strategic thinking and creative craft with the possibilities of{" "}
-              <span className="text-[#ff9000] font-medium">Generative AI</span> to create content that moves faster, goes further and still feels unmistakably yours.
+              <span className="text-[#ff9000]">Generative AI</span> to create content that moves faster, goes further and still feels unmistakably yours.
             </p>
-            <p className="font-light text-[#16110f] text-[16px] w769:text-[15px] leading-[1.6]">
+            <p>
               From AI films and campaign visuals to product worlds, characters, avatars and content at scale. We turn prompts into possibilities and possibilities into brand-ready creative.
             </p>
           </div>
@@ -545,25 +522,26 @@ export default function AiExcellenceServices({ data, categoryKey }) {
       </div>
 
       {/* 3. INTERACTIVE CASE STUDIES STICKY STACK */}
-      <section className="ai-case-studies-section relative w-full bg-white h-[360vh] w992:h-auto w992:py-16 clear-both" id="ai-case-studies" ref={sectionRef}>
+      <section className="ai-case-studies-section relative h-[360vh] w-full bg-white max-[992px]:h-auto max-[992px]:bg-[#f7f7f7] max-[992px]:pt-[35px] max-[992px]:pb-10" id="ai-case-studies" ref={sectionRef}>
         {/* Desktop Sticky Viewport */}
-        <div className="ai-sticky-track relative w-full h-full w992:hidden">
-          <div className="ai-sticky-viewport sticky top-0 left-0 w-full h-screen flex items-center bg-white overflow-hidden">
-            <div className="custom_container w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] mx-auto relative flex items-center">
+        <div className="ai-sticky-track relative w-full h-full max-[992px]:hidden">
+          <div className="ai-sticky-viewport sticky top-0 left-0 flex h-screen w-full items-center overflow-hidden bg-[#ececec]">
+            <div className={`${sectionWidth} relative flex items-center`}>
               {/* Left Side Dot Progress Indicators (Desktop) */}
-              <div className="ai-case-nav absolute -left-[48px] top-1/2 -translate-y-1/2 flex flex-col gap-[12px] z-50">
+              <div className="ai-case-nav absolute -left-12 top-1/2 z-50 flex -translate-y-1/2 flex-col gap-3 max-[1201px]:-left-6">
                 {caseStudiesData.map((_, dotIdx) => (
                   <button
                     key={dotIdx}
                     type="button"
                     onClick={() => scrollToSlide(dotIdx)}
-                    className={`ai-case-dot cursor-pointer transition-all duration-[350ms] border-none p-0 outline-none ${
+                    className={`ai-case-dot cursor-pointer transition-colors duration-[350ms] border-none p-0 ${
                       activeSlide === dotIdx
                         ? "active w-[7px] h-[22px] bg-[#ffad43] rounded-[10px] shadow-[0_0_10px_rgba(0,0,0,0.25)]"
                         : "w-[7px] h-[7px] rounded-full bg-black/22 hover:bg-black/60 hover:scale-125"
                     }`}
                     data-slide={dotIdx}
                     aria-label={`Slide ${dotIdx + 1}`}
+                    aria-current={activeSlide === dotIdx ? "true" : undefined}
                   />
                 ))}
               </div>
@@ -572,17 +550,18 @@ export default function AiExcellenceServices({ data, categoryKey }) {
                 {caseStudiesData.map((item, idx) => (
                   <div
                     key={idx}
-                    className={`ai-case-step absolute top-1/2 left-0 w-full -translate-y-1/2 flex items-center justify-between gap-[60px] pointer-events-none ${
-                      activeSlide === idx ? "active pointer-events-auto" : ""
+                    aria-hidden={activeSlide !== idx}
+                    className={`ai-case-step absolute top-1/2 left-0 grid w-full -translate-y-1/2 grid-cols-[minmax(0,46fr)_minmax(0,50fr)] items-center gap-[60px] max-[1201px]:gap-8 ${
+                      activeSlide === idx ? "active pointer-events-auto" : "pointer-events-none"
                     }`}
                     data-index={idx}
                   >
                     {/* Left Content */}
-                    <div className="ai-case-step-content flex-[0_0_46%] max-w-[46%] relative text-left">
-                      <h2 className="ai-case-heading font-sans text-[50px] w1470:text-[44px] w1281:text-[38px] font-extrabold leading-[65px] w1470:leading-[56px] text-[#111111] mb-[45px] tracking-[1px] uppercase">
+                    <div className={`ai-case-step-content relative text-left ${idx === 0 ? "" : "opacity-0"}`}>
+                      <h2 className="mb-[45px] font-sans text-[50px]/[65px] font-extrabold tracking-[1px] text-[#111] uppercase max-[1601px]:text-[45px] max-[1201px]:mb-[25px] max-[1201px]:text-[38px]/[48px]">
                         {item.heading}
                       </h2>
-                      <h3 className="ai-case-lead font-libre text-[22px] w1281:text-[20px] font-medium leading-[32px] w1281:leading-[28px] text-[#111111] mb-[45px] max-w-[535px] normal-case">
+                      <h3 className="mb-[45px] max-w-[535px] text-[22px]/[32px] font-medium text-[#111] max-[1601px]:text-[20px] max-[1201px]:mb-[25px] max-[1201px]:text-[18px]/[26px]">
                         {item.lead}
                       </h3>
                       <ul className="ai-case-checklist flex flex-col gap-[16px] list-none p-0 m-0">
@@ -593,7 +572,7 @@ export default function AiExcellenceServices({ data, categoryKey }) {
                                 <polyline points="20 6 9 17 4 12" />
                               </svg>
                             </span>
-                            <span className="font-libre text-[16px] leading-[1.5] text-[#2b2b2b] font-medium">
+                            <span className="text-[16px]/[1.5] font-medium text-[#2b2b2b] max-[1201px]:text-[15px]">
                               {point}
                             </span>
                           </li>
@@ -603,7 +582,7 @@ export default function AiExcellenceServices({ data, categoryKey }) {
 
                     {/* Right 3D Media Card */}
                     <div
-                      className="ai-case-step-media flex-[0_0_50%] max-w-[50%] relative flex items-center justify-center"
+                      className={`ai-case-step-media relative flex items-center justify-center ${idx === 0 ? "" : "opacity-0"}`}
                       style={{ willChange: "transform, opacity" }}
                     >
                       <div className="ai-case-img-holder w-full max-w-[550px] rounded-[20px] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.22)] bg-[#f0f0f0] border border-black/8 relative">
@@ -612,8 +591,8 @@ export default function AiExcellenceServices({ data, categoryKey }) {
                           alt={item.alt}
                           width={550}
                           height={550}
-                          priority={idx === 0}
-                          className="w-full h-[550px] object-cover block"
+                          sizes="(max-width: 992px) 0px, (max-width: 1200px) 38vw, 550px"
+                          className="block h-[min(550px,68svh)] w-full object-cover max-[1201px]:h-[min(420px,65svh)]"
                         />
                       </div>
                     </div>
@@ -625,31 +604,31 @@ export default function AiExcellenceServices({ data, categoryKey }) {
         </div>
 
         {/* Mobile Horizontal Carousel */}
-        <div className="hidden w992:block w-full px-6 w501:px-4">
+        <div className="hidden w-full px-[15px] max-[992px]:block">
           <div
             ref={mobileContainerRef}
-            className="flex flex-row overflow-x-auto snap-x snap-mandatory scroll-smooth gap-6 pb-6 no-scrollbar"
+            className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2.5"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {caseStudiesData.map((item, idx) => (
               <div
                 key={idx}
-                className="w-full min-w-[85vw] max-w-[420px] snap-center shrink-0 flex flex-col gap-6 bg-[#fbfbfb] p-6 rounded-2xl border border-neutral-200 shadow-sm"
+                className="flex w-[88%] shrink-0 snap-start flex-col gap-[18px] rounded-[14px] border border-[#e0e0e0] bg-white px-[18px] py-6 shadow-sm last:mr-[12%]"
               >
-                <div className="w-full h-[260px] relative rounded-xl overflow-hidden bg-neutral-900">
+                <div className="relative h-[250px] w-full overflow-hidden rounded-xl bg-neutral-900 max-[481px]:h-[210px]">
                   <Image
                     src={getAssetPath(item.image)}
                     alt={item.alt}
-                    width={420}
-                    height={260}
-                    className="w-full h-full object-cover"
+                    fill
+                    sizes="(max-width: 992px) 82vw, 0px"
+                    className="object-cover"
                   />
                 </div>
                 <div>
-                  <h2 className="font-sans text-[24px] font-bold text-[#111111] leading-tight mb-3 uppercase">
+                  <h2 className="mb-2.5 font-sans text-[24px]/[32px] font-bold tracking-[1px] text-[#111] uppercase max-[481px]:text-[21px]/[28px]">
                     {item.heading}
                   </h2>
-                  <h3 className="font-libre text-[14.5px] font-medium text-[#444444] leading-relaxed mb-4">
+                  <h3 className="mb-3.5 text-[14.5px]/[21px] font-medium text-[#111]">
                     {item.lead}
                   </h3>
                   <ul className="flex flex-col gap-2.5 list-none p-0 m-0">
@@ -660,7 +639,7 @@ export default function AiExcellenceServices({ data, categoryKey }) {
                             <polyline points="20 6 9 17 4 12" />
                           </svg>
                         </span>
-                        <span className="font-libre text-[14px] leading-snug text-[#333333]">
+                        <span className="text-[14px]/[20px] font-medium text-[#2b2b2b]">
                           {point}
                         </span>
                       </li>
@@ -678,11 +657,12 @@ export default function AiExcellenceServices({ data, categoryKey }) {
                 key={dotIdx}
                 type="button"
                 onClick={() => scrollToSlide(dotIdx)}
-                className={`transition-all duration-300 ${activeSlide === dotIdx
+                className={`transition-colors duration-300 ${activeSlide === dotIdx
                   ? "w-6 h-2 bg-[#ff9000] rounded-full"
                   : "w-2 h-2 bg-neutral-300 rounded-full"
                   }`}
                 aria-label={`Slide ${dotIdx + 1}`}
+                aria-current={activeSlide === dotIdx ? "true" : undefined}
               />
             ))}
           </div>
@@ -690,35 +670,37 @@ export default function AiExcellenceServices({ data, categoryKey }) {
       </section>
 
       {/* 4. AI SERVICES MOSAIC GRID */}
-      <section className="ai-services-section w-full bg-white py-24 select-none">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto">
-          <div className="ai-services-header mb-12">
-            <h2 className="ai-services-main-heading font-sans text-[44px] w1470:text-[38px] w769:text-[28px] font-semibold leading-[1.2] text-[#111111] mb-[18px] capitalize">
-              Where Ideas Meet Intelligence
+      <section className="w-full bg-white py-[100px] max-[1201px]:py-20 max-[992px]:pt-[35px] max-[992px]:pb-10">
+        <div className={sectionWidth}>
+          <div className="mb-[50px] max-[992px]:mb-5">
+            <h2 className={`${sectionHeading} mb-6 max-[1601px]:mb-5 max-[992px]:mb-2 max-[992px]:text-[26px]/[34px] max-[481px]:text-[23px]/[30px]`}>
+              Where Ideas Meet <strong>Intelligence</strong>
             </h2>
-            <p className="font-libre text-[16px] w769:text-[14px] text-[#555555] leading-relaxed max-w-[850px]">
+            <p className={sectionCopy}>
               From visual storytelling to characters, products and sound, we use AI to push creative possibilities further.
             </p>
           </div>
 
-          <div className="grid grid-cols-6 w1101:grid-cols-2 w769:grid-cols-1 gap-6">
+          <div className="grid grid-cols-6 gap-6 max-[1201px]:gap-5 max-[992px]:grid-cols-1 max-[992px]:gap-4">
             {aiServicesData.map((item, idx) => (
               <Link
                 key={idx}
                 href={`/our-expertise/ai-excellence/${item.slug}`}
-                className={`${item.featured ? "col-span-3 w1101:col-span-1 min-h-[540px] w769:min-h-[400px]" : "col-span-2 w1101:col-span-1 min-h-[580px] w769:min-h-[380px]"
-                  } relative rounded-[16px] overflow-hidden bg-[#121212] flex flex-col justify-end p-8 w769:p-6 shadow-md hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 cursor-pointer group block`}
+                className={`group relative flex min-h-[650px] flex-col justify-end overflow-hidden rounded-2xl bg-[#121212] px-7 py-8 shadow-[0_10px_30px_#00000014] transition-[transform,box-shadow] duration-400 hover:-translate-y-1.5 hover:shadow-xl max-[1681px]:min-h-[530px] max-[1441px]:min-h-[560px] max-[1201px]:min-h-[500px] max-[1201px]:p-7 max-[992px]:col-span-1 max-[992px]:min-h-[400px] max-[992px]:rounded-[14px] max-[992px]:px-[22px] max-[481px]:min-h-[350px] max-[481px]:px-4 ${item.featured ? "col-span-3" : "col-span-2"}`}
               >
-                <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                  style={{ backgroundImage: `url(${getAssetPath(item.image)})` }}
+                <Image
+                  src={getAssetPath(item.image)}
+                  alt=""
+                  fill
+                  sizes={item.featured ? "(max-width: 991px) 85vw, 42vw" : "(max-width: 991px) 85vw, 28vw"}
+                  className="object-cover transition-transform duration-600 group-hover:scale-[1.06]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent pointer-events-none transition-colors duration-300 group-hover:via-black/75" />
+                <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_0%,rgba(0,0,0,.05)_30%,rgba(0,0,0,.75)_60%,rgba(0,0,0,.95)_100%)]" />
                 <div className="relative z-10 text-left">
-                  <h3 className="font-sans text-[28px] w1281:text-[23px] font-medium text-white mb-2.5 drop-shadow">
+                  <h3 className="mb-2.5 text-[32px]/[1.25] font-medium text-white drop-shadow max-[1601px]:text-[28px] max-[1441px]:text-[31px] max-[1201px]:text-[26px] max-[992px]:text-[22px]/[28px] max-[481px]:text-[20px]/[26px]">
                     {item.title}
                   </h3>
-                  <p className="font-libre text-[14.5px] w1281:text-[13.5px] text-white/90 leading-relaxed drop-shadow-sm line-clamp-2">
+                  <p className="line-clamp-3 text-[16px]/[1.55] text-white/92 drop-shadow-sm max-[1201px]:text-[15px] max-[992px]:line-clamp-4 max-[992px]:text-[14px]/[21px] max-[481px]:leading-5">
                     {item.desc}
                   </p>
                 </div>
@@ -729,22 +711,26 @@ export default function AiExcellenceServices({ data, categoryKey }) {
       </section>
 
       {/* 5. MID-PAGE BANNER / QUOTE */}
-      <section
-        className="home_banner service-bg ai-excellence-bg w-full min-h-[660px] w769:min-h-[420px] bg-cover bg-center flex items-center py-20 select-none bg-black relative"
-        style={{ backgroundImage: `url('${getAssetPath("/img/ai-excellence/ai-excellence-bg.webp")}')` }}
-      >
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto">
-          <div className="max-w-[850px]">
-            <h2 className="font-sans text-[4em] w1470:text-[4em] w1281:text-[3.2em] w769:text-[2.2em] w501:text-[1.8em] text-[#ffffff] font-medium uppercase tracking-[3px] w769:tracking-[1.5px] leading-[85px] w1470:leading-[1.15] mb-[20px]">
+      <section className="relative isolate flex min-h-[560px] w-full items-center bg-[#16110f] py-20 max-[1201px]:min-h-[480px] max-[992px]:min-h-0 max-[992px]:pt-[85px] max-[992px]:pb-[35px] max-[992px]:text-center">
+        <Image
+          src={getAssetPath("/img/ai-excellence/ai-excellence-bg.webp")}
+          alt=""
+          fill
+          sizes="100vw"
+          className="-z-10 object-cover"
+        />
+        <div className={sectionWidth}>
+          <div className="max-w-[850px] max-[992px]:mx-auto">
+            <h2 className="mb-2.5 font-sans text-[56px]/[75px] font-bold tracking-[3px] text-white uppercase max-[1601px]:text-[53px]/[68px] max-[1201px]:text-[39px]/[50px] max-[992px]:text-[24px]/[33px] max-[992px]:tracking-[1px]">
               THE BEST AI DOESN&apos;T <br /> LOOK LIKE AI.
             </h2>
-            <p className="font-libre text-[20px] w769:text-[16px] text-[#ffffff] leading-[1.5] mb-8">
+            <p className="text-[20px]/[1.5] text-white max-[1201px]:text-[18px] max-[992px]:text-[14.5px]/[22px]">
               It doesn&apos;t ask for attention. It gives the idea more room to earn it.
             </p>
             <button
               type="button"
               onClick={scrollToContact}
-              className="px-8 py-3 rounded-full border border-white text-white hover:bg-white hover:text-[#16110f] font-libre text-[12px] font-semibold tracking-[1.5px] uppercase transition-colors duration-300 cursor-pointer"
+              className={contactButton}
             >
               Contact Us
             </button>
@@ -753,28 +739,28 @@ export default function AiExcellenceServices({ data, categoryKey }) {
       </section>
 
       {/* 6. AI USP SECTION */}
-      <section className="ai-usp-section w-full bg-white py-24 select-none">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="ai-usp-main-heading font-sans text-[44px] w1470:text-[38px] w769:text-[28px] font-semibold leading-[1.2] text-[#111111] text-center mb-[24px] capitalize">
+      <section className="w-full bg-white py-[100px] max-[1201px]:py-20 max-[992px]:py-[35px]">
+        <div className={sectionWidth}>
+          <div className="mb-[55px] text-center max-[992px]:mb-6">
+            <h2 className={`${sectionHeading} mb-6 max-[1601px]:mb-5 max-[992px]:mb-2.5 max-[992px]:text-[26px]/[34px]`}>
               Because AI can generate. <br /> Taste still needs humans
             </h2>
-            <p className="font-libre text-[16px] w769:text-[14px] text-[#555555] text-center max-w-[850px] mx-auto leading-relaxed">
+            <p className={sectionCopy}>
               Everyone has access to AI tools. What matters is the thinking, taste and creative judgment behind them. We bring years of brand, digital, design and content experience into AI-powered production, so the technology serves the idea, rather than becoming the idea.
             </p>
           </div>
 
-          <div className="grid grid-cols-4 w1101:grid-cols-2 w769:grid-cols-1 gap-8">
+          <div className="grid grid-cols-4 items-start gap-[30px] max-[1201px]:grid-cols-2 max-[1201px]:gap-5 max-[992px]:grid-cols-1 max-[992px]:gap-4">
             {uspData.map((usp, idx) => (
-              <div key={idx} className="flex flex-col items-center text-center group hover:-translate-y-1 transition-transform">
-                <div className="w-[54px] h-[54px] rounded-[10px] bg-[#ff9000] group-hover:bg-[#16110f] text-white flex items-center justify-center mb-5 transition-colors duration-300 shadow-sm">
+              <div key={idx} className="group flex flex-col items-center text-center max-[992px]:rounded-[14px] max-[992px]:border max-[992px]:border-[#eee] max-[992px]:bg-[#fafafa] max-[992px]:px-[18px] max-[992px]:py-[22px]">
+                <div aria-hidden="true" className="mb-6 flex size-[65px] items-center justify-center rounded-lg bg-[#ff9000] text-white transition-[background-color,transform] group-hover:-translate-y-0.5 group-hover:bg-[#d6c6af] max-[992px]:mb-3.5 max-[992px]:size-[50px] max-[992px]:rounded-[10px]">
                   {usp.icon}
                 </div>
-                <h3 className="font-libre text-[20px] w1281:text-[18px] w769:text-[16px] leading-[30px] text-[#111111] mb-[12px] font-bold capitalize text-center">
-                  {usp.title}
+                <h3 className="mb-3 text-[22px]/[30px] font-medium text-[#111] max-[1201px]:text-[19px]/[26px] max-[992px]:text-[17px]/[23px] max-[992px]:font-bold">
+                  {usp.title.map((line) => <span key={line} className="block">{line}</span>)}
                 </h3>
                 {usp.paragraphs.map((p, pIdx) => (
-                  <p key={pIdx} className="font-libre text-[16px] w769:text-[14px] leading-[26px] text-[#4a4a4a] text-center mb-2 last:mb-0">
+                  <p key={pIdx} className="text-[16px]/[26px] text-[#4a4a4a] max-[1201px]:text-[15px]/[24px] max-[992px]:text-[13.5px]/[20px]">
                     {p}
                   </p>
                 ))}
@@ -785,36 +771,36 @@ export default function AiExcellenceServices({ data, categoryKey }) {
       </section>
 
       {/* 7. AI CLIENTS / CREATIVE ADVANTAGE */}
-      <section className="ai-clients-section w-full bg-white pb-24 select-none">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto">
-          <div className="flex flex-row w992:flex-col gap-12 items-stretch">
+      <section className="w-full bg-white pb-[100px] max-[1201px]:pb-20 max-[992px]:pt-[35px] max-[992px]:pb-10">
+        <div className={sectionWidth}>
+          <div className="grid grid-cols-[minmax(0,38fr)_minmax(0,58fr)] items-stretch gap-[60px] max-[1201px]:gap-10 max-[992px]:grid-cols-1 max-[992px]:gap-5">
             {/* Left Astronaut Image */}
-            <div className="w-[38%] w992:w-full min-h-[480px] w992:min-h-[360px] w501:min-h-[260px] rounded-[20px] overflow-hidden shadow-xl relative bg-black flex">
+            <div className="relative overflow-hidden rounded-[20px] bg-[#111] shadow-[0_20px_45px_#0000001f] max-[992px]:aspect-[896/1200] max-[992px]:rounded-[14px]">
               <Image
                 src={getAssetPath("/img/ai-excellence/ai_clients_astronaut.webp")}
                 alt="Creative Advantage"
                 fill
-                sizes="(max-width: 991px) 100vw, 40vw"
+                sizes="(max-width: 992px) 96vw, 32vw"
                 className="w-full h-full object-cover rounded-[20px] transition-transform duration-700 hover:scale-105"
               />
             </div>
 
             {/* Right Copy & 9-Logo Grid */}
-            <div className="w-[58%] w992:w-full flex flex-col justify-between">
+            <div className="flex flex-col justify-between">
               <div>
-                <h2 className="ai-clients-heading font-sans text-[44px] w1470:text-[38px] w769:text-[28px] font-semibold leading-[1.2] text-[#111111] mb-[24px] capitalize">
+                <h2 className={`${sectionHeading} mb-6 max-[1601px]:mb-5 max-[992px]:mb-2.5 max-[992px]:text-[24px]/[32px]`}>
                   Fresh Ideas. Now with infinite possibilities
                 </h2>
-                <p className="font-libre text-[16px] text-[#4a4a4a] leading-relaxed mb-8">
+                <p className="mb-10 text-[16px]/[1.6] text-[#3a3a3a] max-[1201px]:mb-[30px] max-[1201px]:text-[15px] max-[992px]:mb-[18px] max-[992px]:text-[14px]/[21px]">
                   Built for brands that need to move at the speed of culture. Strategy. Content. Design. Digital. Production. And now AI. Different capabilities, one integrated creative partner.
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 w501:grid-cols-3 gap-4 w769:gap-3 w501:gap-2">
+              <div className="grid grid-cols-3 gap-4 max-[992px]:grid-cols-2 max-[992px]:gap-3.5">
                 {clientLogos.map((logo, idx) => (
                   <div
                     key={idx}
-                    className="relative bg-[#f8f9fa] border border-[#e9ecef] hover:border-[#ff9000] rounded-[14px] h-[125px] w769:h-[90px] w501:h-[70px] flex items-center justify-center px-[22px] w501:px-[8px] shadow-[0_2px_6px_rgba(0,0,0,0.02)] hover:shadow-md hover:-translate-y-1 transition-all duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer group"
+                    className="group flex h-[130px] items-center justify-center rounded-[14px] border border-[#e9ecef] bg-[#f8f9fa] px-[22px] shadow-[0_2px_6px_#00000005] transition-[background-color,border-color,box-shadow,transform] duration-350 hover:-translate-y-1 hover:border-[#ff9000] hover:bg-white hover:shadow-md max-[1201px]:h-[95px] max-[992px]:h-[92px] max-[992px]:rounded-xl max-[992px]:px-3.5"
                     title={logo.name}
                   >
                     <Image
@@ -822,7 +808,8 @@ export default function AiExcellenceServices({ data, categoryKey }) {
                       alt={logo.name}
                       width={120}
                       height={60}
-                      className="w-[70%] object-contain opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                      sizes="(max-width: 992px) 38vw, 14vw"
+                      className="h-auto max-h-[80px] w-auto max-w-[65%] object-contain opacity-90 transition-[transform,opacity] duration-350 group-hover:scale-[1.08] group-hover:opacity-100 max-[1681px]:max-w-[90%] max-[992px]:max-h-12 max-[992px]:max-w-[75%]"
                     />
                   </div>
                 ))}
@@ -833,19 +820,19 @@ export default function AiExcellenceServices({ data, categoryKey }) {
       </section>
 
       {/* 8. AI CTA CARD */}
-      <section className="ai-cta-section w-full bg-[#16110f] py-20 select-none">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto">
-          <div className="max-w-[700px]">
-            <h2 className="ai-cta-title font-sans text-[42px] w1470:text-[36px] w769:text-[28px] text-white font-medium leading-tight mb-4 tracking-[0.8px] capitalize">
+      <section className="w-full bg-[#16110f] py-20 max-[1201px]:py-[70px] max-[992px]:py-[45px] max-[992px]:text-center">
+        <div className={sectionWidth}>
+          <div className="max-w-[700px] max-[992px]:mx-auto">
+            <h2 className="mb-[18px] font-sans text-[42px]/[58px] font-semibold tracking-[1.5px] text-white capitalize max-[1601px]:text-[40px] max-[1201px]:text-[36px]/[48px] max-[992px]:mb-3 max-[992px]:text-[22px]/[30px]">
               Ready to put AI to work <br /> for your brand?
             </h2>
-            <p className="font-libre text-[17px] text-neutral-300 leading-relaxed mb-8 max-w-[650px]">
+            <p className="max-w-[600px] text-[17px]/[1.55] text-white/88 max-[1601px]:text-[16px]/[1.65] max-[992px]:mx-auto max-[992px]:text-[13.5px]/[20px]">
               Just sharper ideas, faster experimentation, smarter production and more ways to bring great creative to life. Tell us what you want to create. We&apos;ll explore how far we can take it.
             </p>
             <button
               type="button"
               onClick={scrollToContact}
-              className="px-8 py-3 rounded-full bg-white text-[#16110f] hover:bg-[#ff9000] hover:text-white font-libre text-[13px] font-semibold tracking-[1.5px] uppercase transition-colors duration-300 cursor-pointer"
+              className={contactButton}
             >
               LET&apos;S TALK AI
             </button>
@@ -854,96 +841,56 @@ export default function AiExcellenceServices({ data, categoryKey }) {
       </section>
 
       {/* 9. FREQUENTLY ASKED QUESTIONS ACCORDION */}
-      <section className="questions-accordion-section w-full bg-white py-24 select-none">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto">
-          <h2 className="font-sans text-[44px] w1470:text-[38px] w769:text-[28px] font-semibold leading-[1.2] text-[#111111] mb-12 text-center capitalize">
+      <section className="w-full bg-[#ececec] pt-[85px] pb-[95px] max-[992px]:pt-[55px] max-[992px]:pb-[65px]">
+        <div className={sectionWidth}>
+          <h2 className={`${sectionHeading} text-center max-[1441px]:text-[32px]/[1.4] max-[992px]:text-[26px]/[34px] max-[481px]:text-[22px]/[30px]`}>
             Frequently Asked Questions
           </h2>
 
-          <div className="grid grid-cols-2 w992:grid-cols-1 gap-6 items-start">
-            {/* Column 1 */}
-            <div className="flex flex-col gap-4">
-              {faqCol1.map((faq, idx) => {
-                const isOpen = openFaqCol1 === idx;
-                return (
-                  <div
-                    key={idx}
-                    className={`bg-[#fbfbfb] border rounded-xl overflow-hidden transition-all duration-300 ${isOpen ? "border-[#ff9000] shadow-md" : "border-[#ebebeb]"
-                      }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaqCol1(isOpen ? null : idx)}
-                      className="w-full text-left p-6 w769:p-4 flex items-center justify-between gap-4 cursor-pointer select-none"
-                    >
-                      <h3 className="font-sans text-[18px] w769:text-[16px] font-semibold text-[#111111] leading-snug">
-                        {faq.question}
+          <div className="mt-[60px] grid grid-cols-2 items-start gap-6 max-[992px]:grid-cols-1 max-[992px]:gap-3.5">
+            {[faqCol1, faqCol2].map((column, colIndex) => (
+              <div key={column[0].question} className="flex min-w-0 flex-col gap-[18px] max-[992px]:gap-3.5">
+                {column.map((faq, index) => {
+                  const isOpen = openFaqs[colIndex] === index;
+                  const answerId = `ai-faq-answer-${colIndex}-${index}`;
+                  return (
+                    <div key={faq.question} className="overflow-hidden rounded-[14px] border border-transparent bg-[#ddd] transition-colors hover:bg-[#e3e7e4]">
+                      <h3>
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={answerId}
+                          onClick={() => setOpenFaqs((current) => current.map((value, columnIndex) =>
+                            columnIndex === colIndex ? (value === index ? null : index) : value,
+                          ))}
+                          className="flex w-full cursor-pointer items-center justify-between gap-5 px-5 pt-[15px] pb-2.5 text-left text-[17px]/[1.4] font-semibold text-[#1a1a1a] capitalize focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#c26b00] max-[992px]:gap-3.5 max-[992px]:py-[18px] max-[992px]:text-[15.5px]/[22px] max-[481px]:px-[17px] max-[481px]:py-[15px] max-[481px]:text-[14px]/5"
+                        >
+                          {faq.question}
+                          <span aria-hidden="true" className={`flex size-[30px] shrink-0 items-center justify-center text-[#ff9000] transition-transform ${isOpen ? "rotate-180" : ""}`}>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                              <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                          </span>
+                        </button>
                       </h3>
-                      <span
-                        className={`w-7 h-7 flex-shrink-0 flex items-center justify-center transition-transform duration-300 ${isOpen ? "rotate-180 text-[#ff9000]" : "text-[#111111]"
-                          }`}
-                      >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <polyline points="6 9 12 15 18 9" />
-                        </svg>
-                      </span>
-                    </button>
-                    {isOpen && (
-                      <div className="px-6 pb-6 w769:px-4 w769:pb-4 pt-0">
-                        <div className="font-libre text-[15px] w769:text-[14px] text-[#555555] leading-relaxed">
-                          {faq.answer}
-                        </div>
+                      <div id={answerId} hidden={!isOpen} className="pr-7 pb-[26px] pl-5 text-[15.5px]/[1.65] text-[#444] max-[992px]:px-5 max-[992px]:pb-5 max-[481px]:px-[14px]">
+                        {faq.answer}
                       </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Column 2 */}
-            <div className="flex flex-col gap-4">
-              {faqCol2.map((faq, idx) => {
-                const isOpen = openFaqCol2 === idx;
-                return (
-                  <div
-                    key={idx}
-                    className={`bg-[#fbfbfb] border rounded-xl overflow-hidden transition-all duration-300 ${isOpen ? "border-[#ff9000] shadow-md" : "border-[#ebebeb]"
-                      }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaqCol2(isOpen ? null : idx)}
-                      className="w-full text-left p-6 w769:p-4 flex items-center justify-between gap-4 cursor-pointer select-none"
-                    >
-                      <h3 className="font-sans text-[18px] w769:text-[16px] font-semibold text-[#111111] leading-snug">
-                        {faq.question}
-                      </h3>
-                      <span
-                        className={`w-7 h-7 flex-shrink-0 flex items-center justify-center transition-transform duration-300 ${isOpen ? "rotate-180 text-[#ff9000]" : "text-[#111111]"
-                          }`}
-                      >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <polyline points="6 9 12 15 18 9" />
-                        </svg>
-                      </span>
-                    </button>
-                    {isOpen && (
-                      <div className="px-6 pb-6 w769:px-4 w769:pb-4 pt-0">
-                        <div className="font-libre text-[15px] w769:text-[14px] text-[#555555] leading-relaxed">
-                          {faq.answer}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* 10. BEYOND AI SERVICES CAROUSEL */}
-      <BeyondServicesCarousel currentCategory="ai-excellence" titleHighlight="AI" />
+      <BeyondServicesCarousel
+        categories={beyondCategories}
+        title={<><strong>Beyond</strong> AI</>}
+        className="pt-0! [&>h2]:mb-0! [&>h2]:py-[50px] max-[992px]:[&>h2]:py-5"
+      />
 
       {/* 11. CONTACT SECTION */}
       <div id="contact-us">

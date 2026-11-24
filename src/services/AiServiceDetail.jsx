@@ -71,17 +71,6 @@ const faqType = [
   "[&_p]:font-libre! [&_p]:text-[15.5px]/[1.65]",
 ].join(" ");
 
-const beyondType = [
-  "max-[767px]:py-12 max-[767px]:[&_h2]:mb-8 max-[992px]:pointer-coarse:[&_[data-carousel-overlay]]:opacity-100",
-  "[&_h2]:text-[38px]/[46px] [&_h2]:tracking-normal max-[992px]:[&_h2]:text-[24px]/8",
-  "[&_h3]:font-medium [&_h3]:text-[40px]/[56px] [&_h3]:tracking-normal max-[1537px]:[&_h3]:text-[35px]/[56px] max-[1367px]:[&_h3]:text-[30px]/[56px] max-[1201px]:[&_h3]:text-[28px]/[38px] max-[992px]:[&_h3]:text-[22px]/7",
-  "[&_h3_a]:text-[#e07f2a] [&_h3_a:hover]:text-[#ff9000]",
-  "[&_p]:font-libre! [&_p]:font-normal [&_p]:text-[17px]/7 [&_p_a:hover]:text-white max-[1441px]:[&_p]:text-[16px]/[26px] max-[1201px]:[&_p]:text-[15px]/6 max-[992px]:[&_p]:text-sm/5",
-  "[&_li_a]:font-libre [&_li_a]:text-[17px]/[30px] [&_li_a]:tracking-[0.5px] max-[1537px]:[&_li_a]:text-[15px]/[30px]",
-  "max-[1441px]:[&_li_a]:font-sans max-[1441px]:[&_li_a]:font-extrabold max-[1441px]:[&_li_a]:text-[16px]/[25px] max-[1367px]:[&_li_a]:text-[14px]/[18px] max-[1281px]:[&_li_a]:text-[14px]/[23px]",
-  "max-[1102px]:[&_li_a]:text-[13px]/[23px] max-[1025px]:[&_li_a]:text-[13px]/[18px] max-[992px]:[&_li_a]:min-h-6 max-[992px]:[&_li_a]:font-libre! max-[992px]:[&_li_a]:font-normal max-[992px]:[&_li_a]:text-[13px]/5",
-].join(" ");
-
 const contactType = [
   "[&_h4]:font-sans [&_h4]:text-[92px]/[102px] [&_h4]:font-black [&_h4]:tracking-[4px] max-[1441px]:[&_h4]:text-[69px]/[72px]",
   "max-[768px]:[&_h4]:text-[43px]/[43px] max-[481px]:[&_h4]:text-[33px]/[37px] max-[361px]:[&_h4]:text-[30px]/[34px]",
@@ -235,7 +224,7 @@ export default function AiServiceDetail({
         categories={beyondCategories}
         imageOverrides={beyondImages}
         title={<><strong>Beyond</strong> AI</>}
-        className={beyondType}
+        className="max-[767px]:py-12 max-[767px]:[&>h2]:mb-8 max-[992px]:pointer-coarse:[&_[data-carousel-overlay]]:opacity-100"
         wrapperClassName="max-[767px]:min-h-[calc(135.42vw+10rem)]!"
       />
       <ContactSection title={contactSource} legacyEndpoint={contactEndpoint} className={contactType} />

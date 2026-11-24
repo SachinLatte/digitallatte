@@ -39,18 +39,15 @@ export default function BeyondServicesCarousel({
   const slides = items.length < 8 ? [...items, ...items] : items;
 
   return (
-    <section className={`w-full bg-white pt-20 pb-24 select-none overflow-hidden ${className}`}>
-      {/* Section Heading */}
-      {title ? (
-        <h2 className="font-sans text-[42px] w769:text-[30px] uppercase tracking-[3px] text-center text-[#16110f] select-none mb-16">
-          {title}
-        </h2>
-      ) : (
-        <h2 className="font-sans text-[42px] w769:text-[30px] uppercase tracking-[3px] text-center text-[#16110f] select-none mb-16">
-          <span className="font-light mr-2">{titlePrefix}</span>
-          <span className="font-medium">{titleHighlight}</span>
-        </h2>
-      )}
+    <section data-beyond-services className={`w-full bg-white pt-20 pb-24 font-sans font-normal select-none overflow-hidden ${className}`}>
+      <h2 className="mb-16 text-center text-[42px]/[1.5] tracking-[3px] text-[#16110f] uppercase w769:text-[30px]/[1.5]">
+        {title || (
+          <>
+            <span className="font-light mr-2">{titlePrefix}</span>
+            <span className="font-medium">{titleHighlight}</span>
+          </>
+        )}
+      </h2>
 
       {/* Carousel Container */}
       <div className="w-full overflow-hidden select-none">
@@ -100,7 +97,7 @@ export default function BeyondServicesCarousel({
                   {/* Hover Overlay Container */}
                   <div data-carousel-overlay className="absolute inset-0 bg-[#16110f]/90 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 flex flex-col justify-center p-8 w1281:p-6 text-white z-10 rounded-[16px] overflow-y-auto">
                     {/* Category Title */}
-                    <h3 className="font-sans text-[42px] w1281:text-[28px] uppercase font-medium tracking-wide text-[#ff9000] mb-4">
+                    <h3 className="mb-4 text-[42px]/[1.5] font-medium tracking-wide text-[#ff9000] uppercase w1281:text-[28px]/[1.5]">
                       <Link
                         href={pillar.href}
                         className="text-[#ff9000] hover:text-white transition-colors duration-300"
@@ -110,7 +107,7 @@ export default function BeyondServicesCarousel({
                     </h3>
 
                     {/* Description Copy */}
-                    <p className="font-libre text-[16px] w1281:text-[16px] text-white leading-relaxed mb-8">
+                    <p className="mb-8 font-sans text-[16px]/[26px] text-white">
                       <Link
                         href={pillar.href}
                         className="text-white hover:text-neutral-200 transition-colors"
@@ -121,36 +118,23 @@ export default function BeyondServicesCarousel({
 
                     {/* Subservice List links */}
                     <div className="flex flex-row gap-6 w-full text-left">
-                      <ul className="w-1/2 flex flex-col gap-3.5 list-none p-0 m-0">
-                        {pillar.linksCol1?.map((item, lIdx) => (
-                          <li
-                            key={lIdx}
-                            className="relative pl-3.5 before:content-[''] before:absolute before:left-0 before:top-[11px] before:w-1 before:h-1 before:bg-white before:rounded-none"
-                          >
-                            <Link
-                              href={item.href}
-                              className="font-sans text-[16px] w1281:text-[13px] text-[#ff9000] hover:text-white transition-colors duration-200 block leading-[26px] font-normal"
+                      {[pillar.linksCol1, pillar.linksCol2].map((links, column) => (
+                        <ul key={column} className="w-1/2 flex flex-col gap-3.5 list-none p-0 m-0">
+                          {links?.map((item) => (
+                            <li
+                              key={item.href}
+                              className="relative pl-3.5 before:content-[''] before:absolute before:left-0 before:top-[11px] before:w-1 before:h-1 before:bg-white before:rounded-none"
                             >
-                              {item.name}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                      <ul className="w-1/2 flex flex-col gap-3.5 list-none p-0 m-0">
-                        {pillar.linksCol2?.map((item, lIdx) => (
-                          <li
-                            key={lIdx}
-                            className="relative pl-3.5 before:content-[''] before:absolute before:left-0 before:top-[11px] before:w-1 before:h-1 before:bg-white before:rounded-none"
-                          >
-                            <Link
-                              href={item.href}
-                              className="font-sans text-[16px] w1281:text-[13px] text-[#ff9000] hover:text-white transition-colors duration-200 block leading-[26px] font-normal"
-                            >
-                              {item.name}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
+                              <Link
+                                href={item.href}
+                                className="block text-[16px]/[26px] text-[#ff9000] transition-colors duration-200 hover:text-white w1281:text-[13px]/[26px]"
+                              >
+                                {item.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      ))}
                     </div>
                   </div>
                 </div>
