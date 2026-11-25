@@ -12,7 +12,7 @@ const INITIAL_SERVICE_CATEGORIES = [
     description: "Explore our Digital Marketing Services & embrace the Digital First approach to transform your brand.",
     heroHeading: "<span class='font-bold'>WE BREW IDEAS</span> THAT CONNECT <br class='hidden md:block' /> BRANDS TO THE PEOPLE WHO <br class='hidden md:block' /> MATTER MOST TO THEM.",
     heroImage: "/img/services/brain-bg.webp",
-    bioTitle: "We Craft Digital Experiences That's What We Do!",
+    bioTitle: "We Craft Digital Experiences. That's What We Do!",
     bioParagraphs: [
       "Many firms can build you a website, Mobile App, Digital and Social media presence. But what about crafting a great Digital Experience?",
       "With expertise across every platform, every device, and every manner to communicate and connect with audiences online, We'll help you understand the complexity of our ever-changing digital world and simplify it for optimal impact. We create engaging content, use consumer insights to connect with your customers, build your brand, drive commerce and craft digital first experiences to help you create sustainable influence for engaging your audience and energising your organisation to thrive and grow.",

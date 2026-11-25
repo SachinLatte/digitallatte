@@ -89,7 +89,7 @@ const services = {
     },
     {
       slug: "logo-designing",
-      title: "Logo Designing",
+      title: "Logo Design",
       component: "LogoDesigning",
       metaTitle: "Best Logo Design Company | Creative Digital Agency Mumbai",
       metaDescription: "Leading Logo Design Company & a Creative Digital Marketing Agency in Mumbai, we specialize in Custom Logo Design & Branding services for your business.",
@@ -127,7 +127,7 @@ const services = {
     },
     {
       slug: "ecommerce-solutions-dev",
-      title: "Ecommerce Solutions",
+      title: "E-commerce Solutions",
       component: "EcommerceSolutionsDev",
       metaTitle: "Ecommerce Design Development Solutions | Website Development",
       metaDescription: "We offer eCommerce design & development solutions to optimize user interface, sales & over all experience of your eCommerce website & Mobile Apps.",
@@ -166,7 +166,7 @@ const services = {
     },
     {
       slug: "ecommerce-photography",
-      title: "Ecommerce Photography",
+      title: "E-commerce Photography",
       component: null,
       metaTitle: "Product Photography for Amazon, Flipkart & Shopify",
       metaDescription: "High-quality white background product shoots, lifestyle catalog photography, and marketplace compliance visual assets.",

@@ -22,7 +22,11 @@ export default function HomeTopBrands({ initialClients = defaultClients }) {
       try {
         const res = await fetch("/api/clientele?showOnHome=true");
         const data = await res.json();
-        if (data.success && Array.isArray(data.clients) && data.clients.length > 0) {
+        if (
+          data.success &&
+          Array.isArray(data.clients) &&
+          data.clients.length > 0
+        ) {
           const uniqueBrands = [];
           const seen = new Set();
           for (const item of data.clients) {
@@ -66,7 +70,7 @@ export default function HomeTopBrands({ initialClients = defaultClients }) {
           href="/clientele"
           className="px-7 py-3 mt-5 w501:mt-0 border border-white text-white rounded-full text-[13px] font-semibold uppercase tracking-[2px] hover:bg-white hover:text-[#16110f] transition-all duration-300 inline-block text-center cursor-pointer hover:scale-105 active:scale-95 shadow-md hover:shadow-lg"
         >
-          Load More
+          Explore Our Clientele
         </Link>
       </div>
     </div>

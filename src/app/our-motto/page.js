@@ -32,9 +32,9 @@ export default function MottoPage() {
       <section className="w-full bg-[#16110f] text-[#868382] py-24 w769:py-16 w501:py-12">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto text-center">
           <p className="font-libre font-light text-[16px] w501:text-[15px] leading-[32px] w501:leading-[26px] tracking-wide select-none">
-            Ideas excite us, they shape the future, add value, and signal change. Through fresh ideas, we blend together beautiful designs, functional digital strategies, and engaging experiences.
+            Ideas excite us. They shape the future, add value and inspire change. Through fresh ideas, we blend beautiful designs, functional digital strategies, and engaging experiences.
             <br />
-            Here are values that define us, principles that guide us, and words that we live by.
+            Here are the values that define us, principles that guide us, and words we live by.
           </p>
         </div>
       </section>
@@ -66,9 +66,9 @@ export default function MottoPage() {
           {/* Bottom CTA Paragraph */}
           <p className="text-center text-[#222222] font-libre font-light text-[16px] leading-[26px] mt-16 w769:mt-8 px-4">
             <span className="font-bold text-[#16110f] text-[20px] block mb-2 font-sans select-none">
-              Like what you see?
+              Like what you see? Let our experts
             </span>
-            Let our experts take care of your{' '}
+             take care of your{' '}
             <Link
               href="/our-expertise/digital-services"
               className="text-[#ff9000] font-semibold hover:underline transition-colors duration-300"

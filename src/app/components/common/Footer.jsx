@@ -3,14 +3,19 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-export default function Footer({ className = "", logoImage = "/img/footer_logo.webp" }) {
+export default function Footer({
+  className = "",
+  logoImage = "/img/footer_logo.webp",
+}) {
   const year = new Date().getFullYear();
 
   return (
     <div className="w-full flex flex-col font-sans">
       {/* 2. Main Footer Section */}
-      <footer className={`w-full bg-white text-[#181414] py-8 px-24 w1101:px-13 w769:px-10 ${className}`}>
-        <div className="max-w-[1700px] mx-auto flex flex-col md:flex-row items-center gap-30 w1601:gap-10">
+      <footer
+        className={`w-full bg-white text-[#181414] py-8 px-24 w1101:px-13 w769:px-10 ${className}`}
+      >
+        <div className="max-w-[1700px] mx-auto flex flex-col md:flex-row items-center gap-30 w1601:gap-10 justify-between">
           {/* Footer Logo */}
           <div className="footer_logo flex-shrink-0">
             <Link href="/">
@@ -27,11 +32,11 @@ export default function Footer({ className = "", logoImage = "/img/footer_logo.w
 
           {/* Footer Nav links */}
           <div className="w-full md:w-auto">
-            <ul className="flex flex-col sm:flex-row flex-wrap justify-start    items-center gap-4 w1536:gap-3">
+            <ul className="flex flex-col sm:flex-row flex-wrap justify-start items-center gap-13 w1536:gap-10">
               <li>
                 <Link
                   href="/our-expertise/digital-services"
-                  className="text-[#181414] hover:text-[#e07f2a] transition-all duration-300 ease-in-out text-[14px] w1470:text-[12px] font-bold tracking-[1px] uppercase"
+                  className="text-[#181414] hover:text-[#e07f2a] transition-all duration-300 ease-in-out text-[15px] w1470:text-[12px] font-semibold tracking-[1px] uppercase"
                 >
                   Digital Marketing Services
                 </Link>
@@ -39,7 +44,7 @@ export default function Footer({ className = "", logoImage = "/img/footer_logo.w
               <li>
                 <Link
                   href="/our-expertise/design-services"
-                  className="text-[#181414] hover:text-[#e07f2a] transition-all duration-300 ease-in-out text-[14px] w1470:text-[12px] font-bold tracking-[1px] uppercase"
+                  className="text-[#181414] hover:text-[#e07f2a] transition-all duration-300 ease-in-out text-[15px] w1470:text-[12px] font-semibold tracking-[1px] uppercase"
                 >
                   Design Services
                 </Link>
@@ -47,25 +52,25 @@ export default function Footer({ className = "", logoImage = "/img/footer_logo.w
               <li>
                 <Link
                   href="/our-expertise/web-development-services"
-                  className="text-[#181414] hover:text-[#e07f2a] transition-all duration-300 ease-in-out text-[14px] w1470:text-[12px] font-bold tracking-[1px] uppercase"
+                  className="text-[#181414] hover:text-[#e07f2a] transition-all duration-300 ease-in-out text-[15px] w1470:text-[12px] font-semibold tracking-[1px] uppercase"
                 >
                   Web Development Services
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/our-expertise/production-services"
-                  className="text-[#181414] hover:text-[#e07f2a] transition-all duration-300 ease-in-out text-[14px] w1470:text-[12px] font-bold tracking-[1px] uppercase"
+                  href="/our-expertise/ai-excellence"
+                  className="text-[#181414] hover:text-[#e07f2a] transition-all duration-300 ease-in-out text-[15px] w1470:text-[12px] font-semibold tracking-[1px] uppercase"
                 >
-                  Production Services
+                  AI Excellence
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/our-expertise/ai-excellence"
-                  className="text-[#181414] hover:text-[#e07f2a] transition-all duration-300 ease-in-out text-[14px] w1470:text-[12px] font-bold tracking-[1px] uppercase"
+                  href="/our-expertise/production-services"
+                  className="text-[#181414] hover:text-[#e07f2a] transition-all duration-300 ease-in-out text-[15px] w1470:text-[12px] font-semibold tracking-[1px] uppercase"
                 >
-                  AI Services
+                  Production
                 </Link>
               </li>
             </ul>
@@ -82,7 +87,7 @@ export default function Footer({ className = "", logoImage = "/img/footer_logo.w
             >
               Best Digital Agency Mumbai, India
             </Link>
-            . All rights are reserved.{" "}
+            . All rights reserved.{" "}
             <Link
               href="/privacy-policy"
               className="hover:text-[#e07f2a] text-neutral-500 font-medium ml-1 transition-colors duration-300"

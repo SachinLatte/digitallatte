@@ -16,11 +16,11 @@ export const metadata = constructMetadata({
 });
 
 const categoryDescriptions = {
-  "digital-services": "Many firms can build you a website, Mobile App, Digital and Social media presence. But what about crafting a great Digital Experience...",
-  "design-services": "Design, in every sense, has always been at the heart of what we do; Design that isn't just about what it looks like, but about how it works and the experience it creates...",
-  "web-development-services": "We're a curious bunch of problem solvers helping clients grow through new digital products, platforms, and experiences. With scrupulous attention to quality...",
-  "production-services": "Capture your brand essence & bring imagination to life through concept photo & video shoot. Every element is...",
-  "ai-excellence": "Harness next-generation AI workflows, generative media engines, character development, and synthetic audio production to revolutionize your brand...",
+  "digital-services": "Many firms can build you a website, mobile app or social media presence. But what about crafting a great digital experience...",
+  "design-services": "Design has always been at the heart of what we do. It's not just about how something looks, but how it works and the experience it creates...",
+  "web-development-services": "We're a curious bunch of problem-solvers helping clients grow through new digital products, platforms, and experiences. With scrupulous attention to quality...",
+  "production-services": "Capture your brand essence & bring imagination to life through conceptual photography and video production. Every element is...",
+  "ai-excellence": "Harness next-generation AI workflows, generative media engines, character development, and synthetic audio production to revolutionise your brand...",
 };
 
 const categoryTitles = {
@@ -67,7 +67,7 @@ export default function WhatWeBrewPage() {
             <strong className="font-bold">Our</strong> <span className="font-sans font-light text-neutral-800">Expertise</span>
           </h1>
           <p className="font-libre text-[22px] w1281:text-[18px] w1025:text-[16px] w501:text-[14px] text-[#222] font-light leading-[1.6] max-w-[650px] mt-8 w769:mx-auto">
-            A digital-first agency that combines data insights with design thinking to build strategies and experiences that transform businesses
+            A digital-first agency that combines data insights with design thinking to build strategies and experiences that transform businesses.
           </p>
         </div>
       </section>

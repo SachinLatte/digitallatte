@@ -70,7 +70,7 @@ export default function Home() {
       <section className="home-who-we-are w-full bg-[#16110f] text-white overflow-hidden">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] mx-auto">
           <div className="py-14 sm:py-20 md:py-24 lg:py-28 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 lg:gap-16 items-center">
-            
+
             {/* Left Column: Description Content */}
             <div className="md:col-span-6 flex flex-col items-start text-left order-1">
               <SectionHeading
@@ -78,10 +78,10 @@ export default function Home() {
                 theme="dark"
               />
               <p className="text-[#868382] font-libre text-[14px] sm:text-[15px] md:text-[16px] leading-[1.8] text-left sm:text-justify max-w-xl mt-6 md:mt-8 mb-4 md:mb-6 font-light">
-                Digital Latte is a full-service creative digital agency with core expertise in Digital, Design & Development. We emerged from our love for a good cuppa coffee and everything digital. Ever since we&apos;ve made sure to never run out of coffee or fresh ideas.
+                Digital Latte is a full-service creative digital agency with expertise across Digital, Design, Development, AI Excellence and Production. We emerged from our love for a good cuppa coffee and everything digital. Ever since, we've made sure to never run out of coffee or fresh ideas.
               </p>
               <p className="text-[#868382] font-libre text-[14px] sm:text-[15px] md:text-[16px] leading-[1.8] text-left sm:text-justify max-w-xl mb-6 md:mb-8 font-light">
-                A team of creative young souls who are passionate about their work and fuelled by our drive to come up with extraordinary ideas, we innovate to brew beyond the ordinary and have the courage to execute these innovative ideas...
+                We're a team of curious, creative minds, passionate about what we do and driven by the desire to brew ideas that go beyond the ordinary.
               </p>
               <Link
                 href="/who-we-are"
@@ -93,22 +93,22 @@ export default function Home() {
 
             {/* Right Column: Two Vertical Cards */}
             <div className="md:col-span-6 grid grid-cols-2 gap-3.5 sm:gap-6 lg:gap-8 order-2 w-full max-w-[480px] md:max-w-none mx-auto items-stretch">
-              <div className="relative w-full overflow-hidden rounded-xl sm:rounded-2xl bg-[#ececec] shadow-md hover:scale-[1.02] transition-transform duration-500 pt-4 sm:pt-6 flex items-center justify-center">
+              <div className="relative w-full overflow-hidden  bg-[#ececec] shadow-md hover:scale-[1.02] transition-transform duration-500 pt-4 sm:pt-6 flex items-center justify-center">
                 <Image
                   src={`${basePath}/img/home/who-we-are-1.webp`}
                   alt="Digital Latte Coffee Character Caricature"
                   width={299}
                   height={486}
-                  className="w-full h-auto max-h-[360px] sm:max-h-[460px] object-contain mx-auto"
+                  className="w-full h-auto object-contain mx-auto"
                 />
               </div>
-              <div className="relative w-full overflow-hidden rounded-xl sm:rounded-2xl bg-[#ececec] shadow-md hover:scale-[1.02] transition-transform duration-500 flex items-center justify-center">
+              <div className="relative w-full overflow-hidden  bg-[#ececec] shadow-md hover:scale-[1.02] transition-transform duration-500 flex items-center justify-center">
                 <Image
                   src={`${basePath}/img/home/who-we-are-2.webp`}
                   alt="Digital Latte Creative Brain Lightbulb"
                   width={300}
                   height={515}
-                  className="w-full h-auto max-h-[360px] sm:max-h-[460px] object-contain mx-auto"
+                  className="w-full h-auto  object-contain mx-auto"
                 />
               </div>
             </div>
@@ -119,7 +119,7 @@ export default function Home() {
 
       {/* 3. Our Expertise Section */}
       <section className="w-full py-32 w1367:py-15 w769:py-10 bg-white text-[#16110f] font-sans">
-        <div className="w-[90%] w1470:w-[100%] mx-auto flex flex-col items-center">
+        <div className="w-[100%] w1470:w-[100%] mx-auto flex flex-col items-center">
 
           {/* Header */}
           <div className="text-center mb-10 w1367:mb-5 w1025:mb-0 w-full">
@@ -161,17 +161,18 @@ export default function Home() {
                   bgClass: "bg-[#16110f]"
                 },
                 {
-                  key: "production-services",
-                  title: "Production",
-                  icon: `${basePath}/img/home/production_icon.webp`,
-                  bgClass: "bg-[#221d1b]"
-                },
-                {
                   key: "ai-excellence",
                   title: "AI Excellence",
                   icon: `${basePath}/img/home/ai_icon.svg`,
+                  bgClass: "bg-[#221d1b]"
+                },
+                {
+                  key: "production-services",
+                  title: "Production",
+                  icon: `${basePath}/img/home/production_icon.webp`,
                   bgClass: "bg-[#16110f]"
                 }
+
               ].map((cat) => {
                 const items = services[cat.key] || [];
                 return (
@@ -216,7 +217,7 @@ export default function Home() {
                 <span className="font-extrabold">Top</span> Brands
               </h2>
               <p className="text-neutral-400 font-sans mt-8 text-sm sm:text-base leading-relaxed tracking-[0.5px] max-w-5xl mx-auto font-medium">
-                Here&apos;s a look at the clients we&apos;ve worked with. If you&apos;d like to work with the best digital agency too, we&apos;d love to hear from you. Drop us a line and we&apos;ll look forward to brewing something fresh for you!
+                Here's a look at the clients we've worked with. If you'd like to work with the best digital agency too, we'd love to hear from you. Drop us a line and we'll look forward to brewing something fresh for you!
               </p>
             </div>
             <HomeTopBrands initialClients={clients} />
@@ -228,18 +229,22 @@ export default function Home() {
       <StatsCounter />
       {/* 5. Case Studies Section */}
       <section className="w-full py-28 w1367:py-20 w769:py-12 bg-[#ececec] text-[#16110f] font-sans">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] mx-auto">
+        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] mx-auto ">
           {/* Mobile-only Heading */}
           <h2 className="block md:hidden w1367:text-[34px] text-[45px] font-light uppercase tracking-[4px] leading-tight text-[#16110f] mb-8 text-left">
             <span className="font-extrabold">case</span> studies
           </h2>
 
-          <div className="flex flex-col md:flex-row md:justify-between items-start gap-12 lg:gap-16 w-full">
+          <div className="flex flex-col md:flex-row md:justify-between items-start gap-12 lg:gap-60 w-full">
 
             {/* Left Column (Kaziranga University) */}
             <div className="w-full md:w-[46%] flex flex-col order-2 md:order-1">
               <div className="relative overflow-hidden rounded-2xl mb-8 group shadow-md bg-black">
-                <Link href="/case-studies/digital-marketing-case-study-kaziranga-university-branding" className="block relative h-[420px] md:h-[480px] w-full overflow-hidden">
+                <Link
+                  href="/case-studies/digital-marketing-case-study-kaziranga-university-branding"
+                  className="block relative w-full overflow-hidden aspect-[598/800]"
+                  style={{ aspectRatio: "660 / 800" }}
+                >
                   <Image
                     src={`${basePath}/img/case-studies/kaziranga-university/kaziranga-case-study-thumb.webp`}
                     alt="It all starts at Kaziranga University"
@@ -292,12 +297,16 @@ export default function Home() {
             {/* Right Column (Tim Hortons) */}
             <div className="w-full md:w-[46%] flex flex-col order-1 md:order-2">
               {/* Desktop-only Heading */}
-              <h2 className="hidden md:block w1367:text-[34px] text-[45px] font-light uppercase tracking-[4px] leading-tight text-[#16110f] mb-8 text-left">
+              <h2 className="hidden md:block w1367:text-[34px] text-[45px] font-light uppercase tracking-[4px] leading-tight text-[#16110f] mb-8 mt-[100px] text-left">
                 <span className="font-extrabold">case</span> studies
               </h2>
 
-              <div className="relative overflow-hidden rounded-2xl group shadow-md bg-black">
-                <Link href="/case-studies/digital-marketing-case-study-tim-hortons-branding" className="block relative h-[420px] md:h-[480px] w-full overflow-hidden">
+              <div className="relative overflow-hidden rounded-2xl group shadow-md bg-black mt-[20px]">
+                <Link
+                  href="/case-studies/digital-marketing-case-study-tim-hortons-branding"
+                  className="block relative w-full overflow-hidden aspect-[598/800]"
+                  style={{ aspectRatio: "660 / 800" }}
+                >
                   <Image
                     src={`${basePath}/img/case-studies/tim-hortons/tim-hortons-case-study-thumb.webp`}
                     alt="Tim Hortons"

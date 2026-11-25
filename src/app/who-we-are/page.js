@@ -64,19 +64,22 @@ export default function Page() {
                 <li className="flex flex-col items-center sm:items-start text-center sm:text-left">
                   <LuTablet className="w-14 h-14 md:w-16 md:h-16 text-white stroke-[1.2] transition-transform duration-300 hover:scale-105" />
                   <p className="text-[#868382] font-libre text-[15px] md:text-[16px] leading-relaxed mt-4 font-medium">
-                    Data <br className="hidden sm:block" />Driven Experiences
+                    {/* Data <br className="hidden sm:block" />Driven Experiences */}
+                    Data-Driven <br className="hidden sm:block" /> Experiences
                   </p>
                 </li>
                 <li className="flex flex-col items-center sm:items-start text-center sm:text-left">
                   <LuTarget className="w-14 h-14 md:w-16 md:h-16 text-white stroke-[1.2] transition-transform duration-300 hover:scale-105" />
                   <p className="text-[#868382] font-libre text-[15px] md:text-[16px] leading-relaxed mt-4 font-medium">
-                    ROI <br className="hidden sm:block" />based Strategies
+                    {/* ROI <br className="hidden sm:block" />based Strategies */}
+                    ROI-Driven <br className="hidden sm:block" /> Strategies
                   </p>
                 </li>
                 <li className="flex flex-col items-center sm:items-start text-center sm:text-left">
                   <LuUser className="w-14 h-14 md:w-16 md:h-16 text-white stroke-[1.2] transition-transform duration-300 hover:scale-105" />
                   <p className="text-[#868382] font-libre text-[15px] md:text-[16px] leading-relaxed mt-4 font-medium">
-                    Engagement <br className="hidden sm:block" />worthy communication
+                    {/* Engagement <br className="hidden sm:block" />worthy communication */}
+                    Engagement-Worthy <br className="hidden sm:block" /> Communication
                   </p>
                 </li>
               </ul>
@@ -85,16 +88,16 @@ export default function Page() {
             {/* Right Box: Paragraphs */}
             <div className="col-span-5 w769:col-span-12 text-[#868382] font-libre text-[16px] leading-[30px] w769:leading-[25px] w480:text-[14px] font-light text-justify w769:text-left">
               <p className="mb-6">
-                Digital Latte is a 12-year-old full-service creative digital agency based out of Mumbai, India. With core expertise in Digital, Design & Development, we brew fresh ideas for ambitious start-ups as well as multi-national companies across India, USA, Middle East, and UK.
+                Digital Latte is a Founded in 2011 full-service creative digital agency based in Mumbai, India. With core expertise in Digital, Design & Development, we brew fresh ideas for ambitious startups as well as multinational companies companies across India, the US, the Middle East and the UK
               </p>
               <p className="mb-6">
-                We emerged from our love for a good cuppa coffee and everything digital. Ever since we&apos;ve made sure to never run out of coffee or fresh ideas.
+                We emerged from our love for a good cuppa coffee and everything digital. Ever since we've made sure to never run out of coffee or fresh ideas.
               </p>
               <p className="mb-6">
                 A team of creative young souls who are passionate about their work and fuelled by our drive to come up with extraordinary ideas, we innovate to brew beyond the ordinary and have the courage to execute these innovative ideas. We create engaging content, use consumer insights to connect with your customers, build your brand & drive commerce.
               </p>
               <p className="font-medium  w769:text-center">
-                Check out the video that encapsulates us
+               Get to know the people and ideas behind Digital Latte.
               </p>
             </div>
 
