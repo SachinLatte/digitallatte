@@ -6,7 +6,7 @@ export const productionIntro = [
 
 export const productionCards = [
   {
-    title: "Concept Photoshoot",
+    title: "Concept Photoshoots",
     description: "Turn an idea into a visual world. From campaign imagery and product stories to social-first content, we plan and produce concept-led shoots built around one clear creative thought.",
     image: "/img/production/concept-photoshoot.webp",
     href: "/our-expertise/production/concept-shoot"
@@ -30,14 +30,14 @@ export const productionCards = [
     href: "/our-expertise/ai-excellence/ai-product-visualisation"
   },
   {
-    title: "2D Animation Video",
+    title: "2D Animation Videos",
     description: "When the idea needs its own world. We create 2D animation and motion graphics for explainers, campaigns, product stories and branded content - built around a visual language that belongs to the brand.",
     image: "/img/production/animation-and-ecommerce.webp",
     href: "/our-expertise/ai-excellence/ai-audio-production"
   },
   {
-    title: "Ecommerce Photography",
-    description: "Show the product. Remove the doubt. We create accurate, consistent product imagery for ecommerce websites and marketplaces - from clean catalogue frames and detail views to lifestyle and conversion-support content.",
+    title: "E-commerce Photography",
+    description: "Show the product. Remove the doubt. We create accurate, consistent product imagery for e-commerce websites and marketplaces - from clean catalogue frames and detail views to lifestyle and conversion-support content.",
     image: "/img/production/animation-and-ecommerce.webp",
     href: "/our-expertise/ai-excellence/ai-audio-production"
   }

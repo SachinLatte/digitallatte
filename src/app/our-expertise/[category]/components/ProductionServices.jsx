@@ -40,9 +40,9 @@ export default function ProductionServices() {
       <div className={container}>
         <nav aria-label="Breadcrumb" className="py-6 font-libre text-sm">
           <ol className="flex flex-wrap items-center gap-2">
-            <li><Link href="/what-we-brew" className="font-semibold hover:text-[#a85000]">Our Expertise</Link></li>
+            <li><Link href="/what-we-brew" className="font-semibold">Our Expertise</Link></li>
             <li aria-hidden="true"><LuChevronRight /></li>
-            <li aria-current="page" className="text-[#a85000]">Photos &amp; Video Production</li>
+            <li aria-current="page">Photos &amp; Video Production</li>
           </ol>
         </nav>
         <section className="py-10 text-center md:py-16">

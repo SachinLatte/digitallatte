@@ -88,9 +88,9 @@ const services = {
       metaDescription: "We are a leading Creative Digital Agency specializing in Digital Design. We focus on Social Media, Emailers, Infographics, Web Banners & Newsletters Designs.",
     },
     {
-      slug: "logo-designing",
+      slug: "logo-design",
       title: "Logo Design",
-      component: "LogoDesigning",
+      component: "LogoDesing",
       metaTitle: "Best Logo Design Company | Creative Digital Agency Mumbai",
       metaDescription: "Leading Logo Design Company & a Creative Digital Marketing Agency in Mumbai, we specialize in Custom Logo Design & Branding services for your business.",
     },
@@ -102,7 +102,7 @@ const services = {
       title: "Website & Microsite Development",
       component: "WebsiteMicrosite",
       metaTitle: "Website Development Company | Web Design Agency | Mumbai",
-      metaDescription: "A professional web design, website development and digital marketing agency in India. We develop responsive website, microsites, Corporate & Ecommerce websites.",
+      metaDescription: "A professional web design, website development and digital marketing agency in India. We develop responsive websites, microsites, Corporate & Ecommerce websites.",
     },
     {
       slug: "mobile-applications",

@@ -12,7 +12,7 @@ import {
   LuPrinter,
   LuShapes,
   LuChevronLeft,
-  LuChevronRight
+  LuChevronRight,
 } from "react-icons/lu";
 import ContactSection from "../app/components/common/ContactSection";
 import WorkShowcaseCarousel from "../app/components/ui/WorkShowcaseCarousel";
@@ -25,44 +25,48 @@ import { Autoplay } from "swiper/modules";
 const recentBrandWork = [
   {
     title: "Tim Hortons Branding",
-    src: "/img/digital/social-meida-creatives/full-size/tim-hortons-branding-thumb.webp"
+    src: "/img/digital/social-meida-creatives/full-size/tim-hortons-branding-thumb.webp",
   },
   {
     title: "Kaziranga University Branding",
-    src: "/img/digital/social-meida-creatives/full-size/kaziranga-branding-thumb.webp"
+    src: "/img/digital/social-meida-creatives/full-size/kaziranga-branding-thumb.webp",
   },
   {
     title: "Puneri Paltan Branding",
-    src: "/img/digital/social-meida-creatives/full-size/puneri-paltan-branding-thumb.webp"
+    src: "/img/digital/social-meida-creatives/full-size/puneri-paltan-branding-thumb.webp",
   },
   {
     title: "PINC",
-    src: "/img/digital/social-meida-creatives/full-size/pinc2.webp"
+    src: "/img/digital/social-meida-creatives/full-size/pinc2.webp",
   },
   {
     title: "Bengal Warriors",
-    src: "/img/digital/social-meida-creatives/full-size/bengal-warriors1.webp"
+    src: "/img/digital/social-meida-creatives/full-size/bengal-warriors1.webp",
   },
   {
     title: "DCB Bank",
-    src: "/img/digital/social-meida-creatives/full-size/dcb1.webp"
+    src: "/img/digital/social-meida-creatives/full-size/dcb1.webp",
   },
   {
     title: "Goldiee Masale",
-    src: "/img/digital/social-meida-creatives/full-size/goldiee1.webp"
+    src: "/img/digital/social-meida-creatives/full-size/goldiee1.webp",
   },
   {
     title: "Hockey Campaign",
-    src: "/img/digital/social-meida-creatives/full-size/hocky1.webp"
-  }
+    src: "/img/digital/social-meida-creatives/full-size/hocky1.webp",
+  },
 ];
 
 const otherDesignServices = [
-  { slug: "user-experience", title: "User Experience Design", icon: LuLayoutGrid },
+  {
+    slug: "user-experience",
+    title: "User Experience Design",
+    icon: LuLayoutGrid,
+  },
   { slug: "digital-designs", title: "Digital Design", icon: LuMonitor },
   { slug: "print-designs", title: "Print Design", icon: LuPrinter },
-  { slug: "logo-designing", title: "Logo Designing", icon: LuShapes },
-  { slug: "brand-identity", title: "Brand Identity", icon: LuPenTool }
+  { slug: "logo-design", title: "Logo Design", icon: LuShapes },
+  { slug: "brand-identity", title: "Brand Identity", icon: LuPenTool },
 ];
 
 export default function BrandIdentity() {
@@ -71,7 +75,6 @@ export default function BrandIdentity() {
 
   return (
     <main className="flex-grow flex flex-col w-full font-sans bg-white">
-
       {/* 1. Header Banner */}
       <section className="w-full bg-[#ececec] pt-32 pb-16 flex items-center justify-center min-h-[350px]">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto flex flex-row items-center gap-8 w769:gap-4 select-none">
@@ -83,16 +86,23 @@ export default function BrandIdentity() {
             className="w-[85px] h-[85px] object-contain flex-shrink-0 w769:w-[60px] w769:h-[60px]"
           />
           <h1 className="text-left leading-[1.5] uppercase tracking-[1px]">
-            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-bold">Brand</span>
-            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-medium">Identity</span>
+            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-bold">
+              Brand
+            </span>
+            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-medium">
+              Identity
+            </span>
           </h1>
         </div>
       </section>
 
       {/* 2. Breadcrumbs */}
       <div className="w-full bg-white py-6 select-none border-b border-neutral-100">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] text-[#000] tracking-[1.5px] flex items-center gap-1 select-none">
-          <Link href="/what-we-brew" className="hover:text-[#ff9000] transition-colors">
+        <nav aria-label="Breadcrumb" className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] tracking-[1.5px] flex items-center gap-1 select-none">
+          <Link
+            href="/what-we-brew"
+            className="transition-colors"
+          >
             Our Expertise
           </Link>
           <Image
@@ -102,7 +112,10 @@ export default function BrandIdentity() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <Link href="/our-expertise/design-services" className="hover:text-[#ff9000] transition-colors">
+          <Link
+            href="/our-expertise/design-services"
+            className="transition-colors"
+          >
             Design Services
           </Link>
           <Image
@@ -112,8 +125,8 @@ export default function BrandIdentity() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <span className="text-[#ff9000] font-medium">Brand Identity</span>
-        </div>
+          <span aria-current="page" className="font-medium">Brand Identity</span>
+        </nav>
       </div>
 
       {/* 3. Bio Description Section */}
@@ -126,13 +139,21 @@ export default function BrandIdentity() {
           </h2>
           <div className="font-libre text-[#16110f] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 font-light mx-auto text-justify md:text-center">
             <p>
-              A good brand strategy connects your business to your market. It drives every aspect of your business and marketing strategy. It&apos;s the starting point for every business discussion and decision, from what new product developments it should focus on to what communications channels it should use.
+              A good brand strategy connects your business to your market. It
+              drives every aspect of your business and marketing strategy.
+              It&apos;s the starting point for every business discussion and
+              decision, from what new product developments it should focus on to
+              what communication channels it should use.
             </p>
             <p>
-              Consultation, strategy, design and delivery of full brand packages from identity design, through to print collaterals and website development, we bring your brand strategy to life with creativity and consistency.
+              Consultation, strategy, design and delivery of full brand packages
+              from identity design, through to print collateral and website
+              development, we bring your brand strategy to life with creativity
+              and consistency.
             </p>
             <p>
-              Whether you&apos;re looking at creating your new brand, or rejuvenating an existing one, connect with us to see what we can do for you.
+              Whether you're looking to create a new brand, or rejuvenating an
+              existing one, connect with us to see what we can do for you.
             </p>
           </div>
         </div>
@@ -145,8 +166,12 @@ export default function BrandIdentity() {
 
         <div className="mx-auto relative z-10">
           <p className="font-sans text-[35px] w1281:text-[24px] w769:text-[18px] leading-relaxed tracking-wide text-gray-300 uppercase">
-            <span className="font-sans font-bold text-white">Strong, strategic</span>{" "}
-            <span className="text-[#ff9000] font-sans font-bold">branding builds</span>
+            <span className="font-sans font-bold text-white">
+              Strong, strategic
+            </span>{" "}
+            <span className="text-[#ff9000] font-sans font-bold">
+              branding builds
+            </span>
             <br />
             <span>momentum and</span>{" "}
             <span className="text-[#ff9000] font-sans font-bold">growth.</span>
@@ -215,28 +240,30 @@ export default function BrandIdentity() {
                 1025: {
                   slidesPerView: 5,
                   spaceBetween: 40,
-                }
+                },
               }}
               className="w-full"
             >
-              {otherDesignServices.concat(otherDesignServices).map((service, index) => {
-                const IconComp = service.icon;
-                return (
-                  <SwiperSlide key={index}>
-                    <Link
-                      href={`/our-expertise/design-services/${service.slug}`}
-                      className="flex flex-col items-center justify-center text-center group cursor-pointer"
-                    >
-                      <div className="flex items-center justify-center text-[#ff9000] group-hover:text-white transition-colors duration-300 p-4 rounded-full border border-neutral-800 bg-neutral-900/40 w-[80px] h-[80px] mb-4">
-                        <IconComp className="w-[32px] h-[32px]" />
-                      </div>
-                      <span className="font-sans font-medium text-[17px] text-white group-hover:text-[#ff9000] tracking-wide leading-snug transition-colors duration-300 block max-w-[150px]">
-                        {service.title}
-                      </span>
-                    </Link>
-                  </SwiperSlide>
-                );
-              })}
+              {otherDesignServices
+                .concat(otherDesignServices)
+                .map((service, index) => {
+                  const IconComp = service.icon;
+                  return (
+                    <SwiperSlide key={index}>
+                      <Link
+                        href={`/our-expertise/design-services/${service.slug}`}
+                        className="flex flex-col items-center justify-center text-center group cursor-pointer"
+                      >
+                        <div className="flex items-center justify-center text-[#ff9000] group-hover:text-white transition-colors duration-300 p-4 rounded-full border border-neutral-800 bg-neutral-900/40 w-[80px] h-[80px] mb-4">
+                          <IconComp className="w-[32px] h-[32px]" />
+                        </div>
+                        <span className="font-sans font-medium text-[17px] text-white group-hover:text-[#ff9000] tracking-wide leading-snug transition-colors duration-300 block max-w-[150px]">
+                          {service.title}
+                        </span>
+                      </Link>
+                    </SwiperSlide>
+                  );
+                })}
             </Swiper>
 
             {/* Right Button */}
@@ -252,7 +279,10 @@ export default function BrandIdentity() {
       </section>
 
       {/* 7. Beyond Design Section */}
-      <BeyondServicesCarousel currentCategory="design-services" titleHighlight="DESIGN" />
+      <BeyondServicesCarousel
+        currentCategory="design-services"
+        titleHighlight="DESIGN"
+      />
 
       {/* 8. CTA Let's Talk */}
       <ContactSection

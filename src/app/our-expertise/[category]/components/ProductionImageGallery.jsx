@@ -7,7 +7,7 @@ import Button from "@/app/components/ui/Button";
 import { getAssetPath } from "@/utils/assetPath";
 import ProductionWorkGrid from "./ProductionWorkGrid";
 
-export default function ProductionImageGallery({ items, additionalItems, showCaptions = true }) {
+export default function ProductionImageGallery({ items, additionalItems = [], showCaptions = true }) {
   const dialogRef = useRef(null);
   const moreRef = useRef(null);
   const [showMore, setShowMore] = useState(false);

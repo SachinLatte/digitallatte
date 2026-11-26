@@ -43,7 +43,7 @@ export default async function CaseStudiesPage() {
               <span className="font-medium">CASE</span> STUDIES
             </h1>
             <p className="text-[22px] w1440:text-[18px] w1025:text-[16px] w480:text-[14px] text-[#222222] font-light leading-[1.65] mt-6 w480:mt-3 max-w-[50%] w1281:max-w-[55%] w1025:max-w-[60%] w769:max-w-none">
-              We&apos;re an ideas company that builds awesome digital experiences. <br className="hidden md:block" /> Don&apos;t take our word for it, take a peek at what we&apos;ve been upto.
+              We're an ideas company that builds awesome digital experiences. <br className="hidden md:block" /> Don't take our word for it, take a peek at what we've been up to.
             </p>
           </div>
         </div>

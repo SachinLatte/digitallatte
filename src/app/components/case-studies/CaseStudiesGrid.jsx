@@ -4,7 +4,10 @@ import { getAssetPath } from "../../../utils/assetPath";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { leftColumnProjects, rightColumnProjects } from "../../../data/caseStudies";
+import {
+  leftColumnProjects,
+  rightColumnProjects,
+} from "../../../data/caseStudies";
 
 export default function CaseStudiesGrid({ projects }) {
   const [visibleCount, setVisibleCount] = useState(3);
@@ -15,18 +18,36 @@ export default function CaseStudiesGrid({ projects }) {
   let effectiveRight = rightColumnProjects;
 
   if (projects && Array.isArray(projects) && projects.length > 0) {
-    effectiveLeft = projects.filter((_, idx) => idx % 2 === 0).map((p) => ({
-      slug: p.slug,
-      image: p.image || p.topBannerImg || p.brandInfoImg || (p.creativeGrid?.[0]?.images?.[0]?.src) || "/img/case-study-bg.webp",
-      title: p.title || p.client,
-      description: Array.isArray(p.description) ? p.description[0] : (p.description || ""),
-    }));
-    effectiveRight = projects.filter((_, idx) => idx % 2 === 1).map((p) => ({
-      slug: p.slug,
-      image: p.image || p.topBannerImg || p.brandInfoImg || (p.creativeGrid?.[0]?.images?.[0]?.src) || "/img/case-study-bg.webp",
-      title: p.title || p.client,
-      description: Array.isArray(p.description) ? p.description[0] : (p.description || ""),
-    }));
+    effectiveLeft = projects
+      .filter((_, idx) => idx % 2 === 0)
+      .map((p) => ({
+        slug: p.slug,
+        image:
+          p.image ||
+          p.topBannerImg ||
+          p.brandInfoImg ||
+          p.creativeGrid?.[0]?.images?.[0]?.src ||
+          "/img/case-study-bg.webp",
+        title: p.title || p.client,
+        description: Array.isArray(p.description)
+          ? p.description[0]
+          : p.description || "",
+      }));
+    effectiveRight = projects
+      .filter((_, idx) => idx % 2 === 1)
+      .map((p) => ({
+        slug: p.slug,
+        image:
+          p.image ||
+          p.topBannerImg ||
+          p.brandInfoImg ||
+          p.creativeGrid?.[0]?.images?.[0]?.src ||
+          "/img/case-study-bg.webp",
+        title: p.title || p.client,
+        description: Array.isArray(p.description)
+          ? p.description[0]
+          : p.description || "",
+      }));
   }
 
   // Slice visible items for each column
@@ -34,7 +55,8 @@ export default function CaseStudiesGrid({ projects }) {
   const visibleRight = effectiveRight.slice(0, visibleCount);
 
   // Check if we have more items to load
-  const hasMore = visibleCount < Math.max(effectiveLeft.length, effectiveRight.length);
+  const hasMore =
+    visibleCount < Math.max(effectiveLeft.length, effectiveRight.length);
 
   const handleLoadMore = () => {
     setVisibleCount(Math.max(effectiveLeft.length, effectiveRight.length));
@@ -67,7 +89,10 @@ export default function CaseStudiesGrid({ projects }) {
       key={project.slug}
       className="relative w-full overflow-hidden cursor-pointer group mb-12 select-none border border-neutral-100 shadow-sm"
     >
-      <Link href={`/case-studies/${project.slug}`} className="block relative w-full h-full overflow-hidden">
+      <Link
+        href={`/case-studies/${project.slug}`}
+        className="block relative w-full h-full overflow-hidden"
+      >
         {/* Main image */}
         <Image
           src={`${basePath}${project.image}`}
@@ -95,10 +120,8 @@ export default function CaseStudiesGrid({ projects }) {
 
   return (
     <div className="w-full flex flex-col items-center">
-
       {/* 2-Column Split Grid */}
       <div className="w-full flex flex-row w769:flex-col justify-between items-start gap-[250px]">
-
         {/* Left Column (flips to right column values based on HTML order: displayed on left on desktop) */}
         <div className="w-[46%] w769:w-full flex flex-col">
           {visibleLeft.map(renderCard)}
@@ -109,12 +132,12 @@ export default function CaseStudiesGrid({ projects }) {
           {/* Header Card (sitting at the top of Right Column) */}
           <div className="mb-12 mt-4 text-left pr-4 w769:pr-0 select-none">
             <h4 className="text-[40px] w1025:text-[28px] w769:text-[26px] font-sans font-light uppercase text-[#211a0f] leading-[60px] w1025:leading-[36px] select-none tracking-wide">
-              <strong className="font-bold">Explore</strong> the best <br className="hidden md:block" /> Digital Marketing Case Studies
+              <strong className="font-bold">Explore</strong> Our{" "}
+              <br className="hidden md:block" /> Digital Marketing Case Studies
             </h4>
           </div>
           {visibleRight.map(renderCard)}
         </div>
-
       </div>
 
       {/* Load More Pagination Button */}
@@ -128,7 +151,6 @@ export default function CaseStudiesGrid({ projects }) {
           </button>
         </div>
       )}
-
     </div>
   );
 }

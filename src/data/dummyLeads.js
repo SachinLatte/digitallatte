@@ -143,7 +143,7 @@ export const DUMMY_RESUMES = [
     resumeName: "Tanvi_Account_Executive_CV.pdf",
     resumeData: VALID_SAMPLE_PDF,
     coverNote:
-      "Experienced Client Servicing & Brand Account Manager with 3 years in agency management, pitching, and client relationship handling.",
+      "Experienced Client Servicing & Brand Account Manager with 3 years in agency management, pitching, and client relationship management handling.",
     status: "Reviewed",
     createdAt: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(),
   },

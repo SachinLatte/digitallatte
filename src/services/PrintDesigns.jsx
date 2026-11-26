@@ -12,7 +12,7 @@ import {
   LuPrinter,
   LuShapes,
   LuChevronLeft,
-  LuChevronRight
+  LuChevronRight,
 } from "react-icons/lu";
 import ContactSection from "../app/components/common/ContactSection";
 import WorkShowcaseCarousel from "../app/components/ui/WorkShowcaseCarousel";
@@ -25,56 +25,60 @@ import { Autoplay } from "swiper/modules";
 const recentPrintWork = [
   {
     title: "Print Creative 8",
-    src: "/img/design/print/small-8.webp"
+    src: "/img/design/print/small-8.webp",
   },
   {
     title: "Print Creative 10",
-    src: "/img/design/print/small-10.webp"
+    src: "/img/design/print/small-10.webp",
   },
   {
     title: "Print Creative 7",
-    src: "/img/design/print/small-7.webp"
+    src: "/img/design/print/small-7.webp",
   },
   {
     title: "Print Creative 9",
-    src: "/img/design/print/small-9.webp"
+    src: "/img/design/print/small-9.webp",
   },
   {
     title: "Print Creative 11",
-    src: "/img/design/print/small-11.webp"
+    src: "/img/design/print/small-11.webp",
   },
   {
     title: "Print Creative 6",
-    src: "/img/design/print/small-6.webp"
+    src: "/img/design/print/small-6.webp",
   },
   {
     title: "Print Creative 1",
-    src: "/img/design/print/small-1.webp"
+    src: "/img/design/print/small-1.webp",
   },
   {
     title: "Print Creative 2",
-    src: "/img/design/print/small-2.webp"
+    src: "/img/design/print/small-2.webp",
   },
   {
     title: "Print Creative 3",
-    src: "/img/design/print/small-3.webp"
+    src: "/img/design/print/small-3.webp",
   },
   {
     title: "Print Creative 4",
-    src: "/img/design/print/small-4.webp"
+    src: "/img/design/print/small-4.webp",
   },
   {
     title: "Print Creative 5",
-    src: "/img/design/print/small-5.webp"
-  }
+    src: "/img/design/print/small-5.webp",
+  },
 ];
 
 const otherDesignServices = [
-  { slug: "user-experience", title: "User Experience Design", icon: LuLayoutGrid },
+  {
+    slug: "user-experience",
+    title: "User Experience Design",
+    icon: LuLayoutGrid,
+  },
   { slug: "brand-identity", title: "Brand Identity", icon: LuPenTool },
   { slug: "digital-designs", title: "Digital Design", icon: LuMonitor },
-  { slug: "logo-designing", title: "Logo Designing", icon: LuShapes },
-  { slug: "print-designs", title: "Print Design", icon: LuPrinter }
+  { slug: "logo-design", title: "Logo Design", icon: LuShapes },
+  { slug: "print-designs", title: "Print Design", icon: LuPrinter },
 ];
 
 export default function PrintDesigns() {
@@ -83,7 +87,6 @@ export default function PrintDesigns() {
 
   return (
     <main className="flex-grow flex flex-col w-full font-sans bg-white">
-
       {/* 1. Header Banner */}
       <section className="w-full bg-[#ececec] pt-32 pb-16 flex items-center justify-center min-h-[350px]">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto flex flex-row items-center gap-8 w769:gap-4 select-none">
@@ -95,16 +98,23 @@ export default function PrintDesigns() {
             className="w-[85px] h-[85px] object-contain flex-shrink-0 w769:w-[60px] w769:h-[60px]"
           />
           <h1 className="text-left leading-[1.5] uppercase tracking-[1px]">
-            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-bold">Print</span>
-            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-medium">Design</span>
+            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-bold">
+              Print
+            </span>
+            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-medium">
+              Design
+            </span>
           </h1>
         </div>
       </section>
 
       {/* 2. Breadcrumbs */}
       <div className="w-full bg-white py-6 select-none border-b border-neutral-100">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] text-[#000] tracking-[1.5px] flex items-center gap-1 select-none">
-          <Link href="/what-we-brew" className="hover:text-[#ff9000] transition-colors">
+        <nav aria-label="Breadcrumb" className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] tracking-[1.5px] flex items-center gap-1 select-none">
+          <Link
+            href="/what-we-brew"
+            className="transition-colors"
+          >
             Our Expertise
           </Link>
           <Image
@@ -114,7 +124,10 @@ export default function PrintDesigns() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <Link href="/our-expertise/design-services" className="hover:text-[#ff9000] transition-colors">
+          <Link
+            href="/our-expertise/design-services"
+            className="transition-colors"
+          >
             Design Services
           </Link>
           <Image
@@ -124,27 +137,35 @@ export default function PrintDesigns() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <span className="text-[#ff9000] font-medium">Print Design</span>
-        </div>
+          <span aria-current="page" className="font-medium">Print Design</span>
+        </nav>
       </div>
 
       {/* 3. Bio Description Section */}
       <section className="w-full bg-white py-20 select-none">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-4 flex flex-col text-center">
           <h2 className="font-sans text-[36px] w769:text-[24px] text-[#16110f] tracking-normal mb-8 leading-snug font-medium">
-            <span>Don&apos;t design for brands, Design</span>
+            <span>Don't just design for brands.</span>
             <br className="hidden sm:inline" />
-            <span> for people interacting with brands.</span>
+            <span> Design for the people who interact with them.</span>
           </h2>
           <div className="font-libre text-[#16110f] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 font-light mx-auto text-justify md:text-center">
             <p>
-              Print Designs are not just a piece of art that need appreciation, but they are astutely crafted to evoke a strong response from the target audience. Creating design solutions that are both aesthetically beautiful and strategic, with clear, consistent messaging, results in higher success of a marketing campaign.
+              Print Designs are not just a piece of art that need appreciation,
+              but they are astutely crafted to evoke a strong response from the
+              target audience. Creating design solutions that are both
+              aesthetically beautiful and strategic, with clear, consistent
+              messaging, results in more effective marketing campaigns.
             </p>
             <p>
-              We have been consistently delivering high quality designs across mediums like - (Out Of Home) Billboards, Standees, Tent Cards, Company Stationery &amp; Brochures, Packaging Designs, Backdrops, etc.
+              We have been consistently delivering high-quality designs across
+              formats such as - (Out Of Home) Billboards, Standees, Tent Cards,
+              Company Stationery &amp; Brochures, Packaging Designs, Backdrops,
+              etc.
             </p>
             <p>
-              If you&apos;re looking for quality design, you can be assured you will get the very best of us, each and every time.
+              If you&apos;re looking for quality design, you can be assured you
+              will get the very best of us, each and every time.
             </p>
           </div>
         </div>
@@ -157,11 +178,17 @@ export default function PrintDesigns() {
 
         <div className="mx-auto relative z-10">
           <p className="font-sans text-[35px] w1281:text-[24px] w769:text-[18px] leading-relaxed tracking-wide text-gray-300 uppercase">
-            <span className="font-sans font-bold text-white">Good Design is beyond</span>{" "}
-            <span className="text-[#ff9000] font-sans font-bold">colours &amp; pixels,</span>
+            <span className="font-sans font-bold text-white">
+              Good design goes beyond
+            </span>{" "}
+            <span className="text-[#ff9000] font-sans font-bold">
+              colours and pixels,
+            </span>
             <br />
             <span>it is</span>{" "}
-            <span className="text-[#ff9000] font-sans font-bold">visual identity.</span>
+            <span className="text-[#ff9000] font-sans font-bold">
+              visual identity.
+            </span>
           </p>
         </div>
       </section>
@@ -227,28 +254,30 @@ export default function PrintDesigns() {
                 1025: {
                   slidesPerView: 5,
                   spaceBetween: 40,
-                }
+                },
               }}
               className="w-full"
             >
-              {otherDesignServices.concat(otherDesignServices).map((service, index) => {
-                const IconComp = service.icon;
-                return (
-                  <SwiperSlide key={index}>
-                    <Link
-                      href={`/our-expertise/design-services/${service.slug}`}
-                      className="flex flex-col items-center justify-center text-center group cursor-pointer"
-                    >
-                      <div className="flex items-center justify-center text-[#ff9000] group-hover:text-white transition-colors duration-300 p-4 rounded-full border border-neutral-800 bg-neutral-900/40 w-[80px] h-[80px] mb-4">
-                        <IconComp className="w-[32px] h-[32px]" />
-                      </div>
-                      <span className="font-sans font-medium text-[17px] text-white group-hover:text-[#ff9000] tracking-wide leading-snug transition-colors duration-300 block max-w-[150px]">
-                        {service.title}
-                      </span>
-                    </Link>
-                  </SwiperSlide>
-                );
-              })}
+              {otherDesignServices
+                .concat(otherDesignServices)
+                .map((service, index) => {
+                  const IconComp = service.icon;
+                  return (
+                    <SwiperSlide key={index}>
+                      <Link
+                        href={`/our-expertise/design-services/${service.slug}`}
+                        className="flex flex-col items-center justify-center text-center group cursor-pointer"
+                      >
+                        <div className="flex items-center justify-center text-[#ff9000] group-hover:text-white transition-colors duration-300 p-4 rounded-full border border-neutral-800 bg-neutral-900/40 w-[80px] h-[80px] mb-4">
+                          <IconComp className="w-[32px] h-[32px]" />
+                        </div>
+                        <span className="font-sans font-medium text-[17px] text-white group-hover:text-[#ff9000] tracking-wide leading-snug transition-colors duration-300 block max-w-[150px]">
+                          {service.title}
+                        </span>
+                      </Link>
+                    </SwiperSlide>
+                  );
+                })}
             </Swiper>
 
             {/* Right Button */}
@@ -264,7 +293,10 @@ export default function PrintDesigns() {
       </section>
 
       {/* 7. Beyond Design Section */}
-      <BeyondServicesCarousel currentCategory="design-services" titleHighlight="DESIGN" />
+      <BeyondServicesCarousel
+        currentCategory="design-services"
+        titleHighlight="DESIGN"
+      />
 
       {/* 8. CTA Let's Talk */}
       <ContactSection

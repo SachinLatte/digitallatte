@@ -1,5 +1,5 @@
 import services from "../../../data/services";
-import Link from "next/link";
+import { serviceCategories } from "@/data/serviceCategories";
 import { notFound } from "next/navigation";
 import DigitalServices from "./components/DigitalServices";
 import DesignServices from "./components/DesignServices";
@@ -12,7 +12,21 @@ import { getServiceCategoryBySlug, getServiceCategories } from "@/lib/services";
 
 export const dynamicParams = true;
 
+const useFileContent =
+  process.env.NODE_ENV === "development" && process.env.SERVICE_CONTENT_SOURCE !== "admin";
+
+function getPublicCategory(slug) {
+  if (useFileContent) {
+    return serviceCategories.find((category) => category.slug === slug.toLowerCase());
+  }
+  return getServiceCategoryBySlug(slug);
+}
+
 export async function generateStaticParams() {
+  if (useFileContent) {
+    return serviceCategories.map(({ slug }) => ({ category: slug }));
+  }
+
   const result = await getServiceCategories();
   if (result.success && Array.isArray(result.data) && result.data.length > 0) {
     return result.data.map((cat) => ({
@@ -27,7 +41,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { category } = await params;
   const normalizedCategory = (category || "").toLowerCase();
-  const catData = await getServiceCategoryBySlug(category);
+  const catData = await getPublicCategory(category);
   const categoryData = services[category] || services[normalizedCategory];
 
   if (!catData && !categoryData) return {};
@@ -50,7 +64,7 @@ export async function generateMetadata({ params }) {
 export default async function CategoryPage({ params }) {
   const { category } = await params;
   const normalizedCategory = (category || "").toLowerCase();
-  const catData = await getServiceCategoryBySlug(category);
+  const catData = await getPublicCategory(category);
   const categoryData = services[category] || services[normalizedCategory];
 
   if (!catData && !categoryData) {

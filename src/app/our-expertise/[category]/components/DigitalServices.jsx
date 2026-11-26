@@ -187,10 +187,10 @@ export default function DigitalServices({ data, categoryKey }) {
 
       {/* 2. Breadcrumbs */}
       <div className="w-full bg-white py-6 select-none">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-bold text-[14px] text-[#000] tracking-[1.5px] flex items-center gap-1 select-none">
+        <nav aria-label="Breadcrumb" className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-bold text-[14px] tracking-[1.5px] flex items-center gap-1 select-none">
           <Link
             href="/what-we-brew"
-            className="hover:text-[#ff9000] transition-colors"
+            className="transition-colors"
           >
             Our Expertise
           </Link>
@@ -201,8 +201,8 @@ export default function DigitalServices({ data, categoryKey }) {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <span className="text-[#ff9000] font-medium">{categoryName}</span>
-        </div>
+          <span aria-current="page" className="font-medium">{categoryName}</span>
+        </nav>
       </div>
 
       {/* 3. Bio Description Section */}

@@ -33,16 +33,16 @@ export default function SubmitResumePage() {
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto">
           {/* Breadcrumb Navigation */}
           <div className="mb-12">
-            <div className="flex items-center gap-2 text-sm font-libre font-light text-neutral-500">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm font-libre font-light">
               <Link
                 href="/careers"
-                className="hover:text-[#ff9000] font-bold text-neutral-800 transition"
+                className="font-bold transition"
               >
                 Careers
               </Link>
-              <span className="text-neutral-400">&gt;</span>
-              <span className="text-[#ff9000] font-medium">Application Form</span>
-            </div>
+              <span aria-hidden="true">&gt;</span>
+              <span aria-current="page" className="font-medium">Application Form</span>
+            </nav>
           </div>
 
           {/* Application Form Grid */}

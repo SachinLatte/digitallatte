@@ -13,7 +13,7 @@ import {
   LuCoins,
   LuTarget,
   LuChevronLeft,
-  LuChevronRight
+  LuChevronRight,
 } from "react-icons/lu";
 import ContactSection from "../app/components/common/ContactSection";
 import WorkShowcaseCarousel from "../app/components/ui/WorkShowcaseCarousel";
@@ -24,29 +24,87 @@ import "swiper/css";
 import { Autoplay } from "swiper/modules";
 
 const recentWork = [
-  { src: "/img/digital/social-meida-creatives/full-size/pinc2.webp", alt: "PINC" },
-  { src: "/img/digital/social-meida-creatives/full-size/bengal-warriors1.webp", alt: "Bengal Warriors" },
-  { src: "/img/digital/social-meida-creatives/full-size/dcb1.webp", alt: "DCB Bank" },
-  { src: "/img/digital/social-meida-creatives/full-size/goldiee1.webp", alt: "Goldiee Masale" },
-  { src: "/img/digital/social-meida-creatives/full-size/hocky1.webp", alt: "Hockey Campaign" },
-  { src: "/img/digital/social-meida-creatives/full-size/ku-1.webp", alt: "Kaziranga University" },
-  { src: "/img/digital/social-meida-creatives/full-size/puneripaltan1.webp", alt: "Puneri Paltan" },
-  { src: "/img/digital/social-meida-creatives/full-size/patna2.webp", alt: "Patna Pirates" },
-  { src: "/img/digital/social-meida-creatives/full-size/suhana.webp", alt: "Suhana Masale" },
-  { src: "/img/digital/social-meida-creatives/full-size/1-big.webp", alt: "Creative 1" },
-  { src: "/img/digital/social-meida-creatives/full-size/3-big.webp", alt: "Creative 2" },
-  { src: "/img/digital/social-meida-creatives/full-size/4-big.webp", alt: "Creative 3" },
-  { src: "/img/digital/social-meida-creatives/full-size/5-big.webp", alt: "Creative 4" },
-  { src: "/img/digital/social-meida-creatives/full-size/6-big.webp", alt: "Creative 5" }
+  {
+    src: "/img/digital/social-meida-creatives/full-size/pinc2.webp",
+    alt: "PINC",
+  },
+  {
+    src: "/img/digital/social-meida-creatives/full-size/bengal-warriors1.webp",
+    alt: "Bengal Warriors",
+  },
+  {
+    src: "/img/digital/social-meida-creatives/full-size/dcb1.webp",
+    alt: "DCB Bank",
+  },
+  {
+    src: "/img/digital/social-meida-creatives/full-size/goldiee1.webp",
+    alt: "Goldiee Masale",
+  },
+  {
+    src: "/img/digital/social-meida-creatives/full-size/hocky1.webp",
+    alt: "Hockey Campaign",
+  },
+  {
+    src: "/img/digital/social-meida-creatives/full-size/ku-1.webp",
+    alt: "Kaziranga University",
+  },
+  {
+    src: "/img/digital/social-meida-creatives/full-size/puneripaltan1.webp",
+    alt: "Puneri Paltan",
+  },
+  {
+    src: "/img/digital/social-meida-creatives/full-size/patna2.webp",
+    alt: "Patna Pirates",
+  },
+  {
+    src: "/img/digital/social-meida-creatives/full-size/suhana.webp",
+    alt: "Suhana Masale",
+  },
+  {
+    src: "/img/digital/social-meida-creatives/full-size/1-big.webp",
+    alt: "Creative 1",
+  },
+  {
+    src: "/img/digital/social-meida-creatives/full-size/3-big.webp",
+    alt: "Creative 2",
+  },
+  {
+    src: "/img/digital/social-meida-creatives/full-size/4-big.webp",
+    alt: "Creative 3",
+  },
+  {
+    src: "/img/digital/social-meida-creatives/full-size/5-big.webp",
+    alt: "Creative 4",
+  },
+  {
+    src: "/img/digital/social-meida-creatives/full-size/6-big.webp",
+    alt: "Creative 5",
+  },
 ];
 
 const otherServices = [
-  { slug: "social-media-marketing", title: "Social Media Marketing", icon: LuThumbsUp },
+  {
+    slug: "social-media-marketing",
+    title: "Social Media Marketing",
+    icon: LuThumbsUp,
+  },
   { slug: "content-marketing", title: "Content Marketing", icon: LuFileText },
   { slug: "seo", title: "Search Engine Optimization", icon: LuSearch },
-  { slug: "google-analytics", title: "Google Analytics & Reporting", icon: LuTrendingUp },
-  { slug: "digital-media-planning", title: "Digital Media Planning", icon: LuCoins },
-  { slug: "digital-strategy-consulting", title: "Digital Strategy Consulting", icon: LuTarget }
+  {
+    slug: "google-analytics",
+    title: "Google Analytics & Reporting",
+    icon: LuTrendingUp,
+  },
+  {
+    slug: "digital-media-planning",
+    title: "Digital Media Planning",
+    icon: LuCoins,
+  },
+  {
+    slug: "digital-strategy-consulting",
+    title: "Digital Strategy Consulting",
+    icon: LuTarget,
+  },
 ];
 
 export default function SocialMediaMarketing() {
@@ -55,7 +113,6 @@ export default function SocialMediaMarketing() {
 
   return (
     <main className="flex-grow flex flex-col w-full font-sans bg-white">
-
       {/* 1. Header Banner */}
       <section className="w-full bg-[#ececec] pt-32 pb-16  flex items-center justify-center min-h-[350px]">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto flex flex-row items-center gap-8 w769:gap-4 select-none">
@@ -67,16 +124,24 @@ export default function SocialMediaMarketing() {
             className="w-[85px] h-[85px] object-contain flex-shrink-0 w769:w-[60px] w769:h-[60px]"
           />
           <h1 className="text-left leading-[1.5] uppercase tracking-[1px]">
-            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-medium">Social Media</span>
-            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-bold"> Marketing</span>
+            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-medium">
+              Social Media
+            </span>
+            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-bold">
+              {" "}
+              Marketing
+            </span>
           </h1>
         </div>
       </section>
 
       {/* 2. Breadcrumbs */}
       <div className="w-full bg-white py-6 select-none border-b border-neutral-100">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-bold text-[14px] text-[#000] tracking-[1.5px] flex items-center gap-1 select-none">
-          <Link href="/what-we-brew" className="hover:text-[#ff9000] transition-colors">
+        <nav aria-label="Breadcrumb" className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-bold text-[14px] tracking-[1.5px] flex items-center gap-1 select-none">
+          <Link
+            href="/what-we-brew"
+            className="transition-colors"
+          >
             Our Expertise
           </Link>
           <Image
@@ -86,7 +151,10 @@ export default function SocialMediaMarketing() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <Link href="/our-expertise/digital-services" className="hover:text-[#ff9000] transition-colors">
+          <Link
+            href="/our-expertise/digital-services"
+            className="transition-colors"
+          >
             Digital Services
           </Link>
           <Image
@@ -96,34 +164,44 @@ export default function SocialMediaMarketing() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <span className="text-[#ff9000] font-medium">Social Media Marketing</span>
-        </div>
+          <span aria-current="page" className="font-medium">
+            Social Media Marketing
+          </span>
+        </nav>
       </div>
 
       {/* 3. Bio Description Section */}
       <section className="w-full bg-white py-20 select-none">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-4 flex flex-col text-center">
           <h2 className="font-sans text-[36px] w769:text-[24px] text-[#16110f] tracking-normal mb-8 leading-snug font-medium">
-            Don&apos;t Just Connect With People, Connect With The Right People.
+            Don't just connect with people. Connect with the right people.
           </h2>
           <div className="font-libre text-[#16110f] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 font-light mx-auto">
             <p>
-              Customers today are more engaged than ever before, thanks to the Social Media that gives them direct access to businesses.
-              But the story isn&apos;t the same for the brands. Not only is it difficult for brands to find the right Social Media Strategy,
-              but cutting through the noise is overwhelming.
+              Customers today are more engaged than ever before, thanks to the
+              Social Media that gives them direct access to businesses. But the
+              story isn&apos;t the same for the brands. Not only is it difficult
+              for brands to find the right Social Media Strategy, but cutting
+              through the noise is overwhelming.
             </p>
             <p>
-              Social media can be the cornerstone of your online content mix, supporting aspects like website traffic driving, PR outreach,
-              remarketing via paid adverts, and provide a genuine input to your CRM. We isolate key Social Media Marketing platforms that
-              present opportunities for your brand and outline strategies to develop, manage, and grow those platforms.
+              Social media can be the cornerstone of your online content mix,
+              supporting aspects like driving website traffic, PR outreach,
+              remarketing via paid adverts, and providing valuable insights for
+              your CRM. We isolate key Social Media Marketing platforms that
+              present opportunities for your brand and outline strategies to
+              develop, manage, and grow those platforms.
             </p>
             <p>
-              Our Social Media Marketing team can help your brand engage with your audience through compelling designs, unique applications,
-              meaningful interactions, and relevant content primed to entice participation and feedback.
+              Our Social Media Marketing team can help your brand engage with
+              your audience through compelling designs, unique applications,
+              meaningful interactions, and relevant content primed to entice
+              participation and feedback.
             </p>
             <p>
-              If you&apos;re looking for creative &amp; fresh ways to leverage Social Media Marketing &amp; build an online community, we can help you
-              realise your social media marketing goals.
+              If you&apos;re looking for creative &amp; fresh ways to leverage
+              Social Media Marketing &amp; build an online community, we can
+              help you realise your social media marketing goals.
             </p>
           </div>
         </div>
@@ -136,8 +214,15 @@ export default function SocialMediaMarketing() {
 
         <div className="mx-auto relative z-10">
           <p className="font-sans text-[35px] w1281:text-[24px] w769:text-[18px] leading-relaxed tracking-wide text-gray-300 uppercase">
-            <span className="font-sans font-bold text-white">Social Media</span> <span className="text-[#ff9000] font-sans font-bold">is not a marketing tool,</span> it’s a <br />
-            conversation – and it’s <span className="text-[#ff9000] font-sans font-bold">happening with or without you.</span>
+            <span className="font-sans font-bold text-white">Social media</span>{" "}
+            <span className="text-[#ff9000] font-sans font-bold">
+              isn't just a marketing tool,
+            </span>{" "}
+            It's a <br />
+            conversation. - and it's{" "}
+            <span className="text-[#ff9000] font-sans font-bold">
+              happening with or without you.
+            </span>
           </p>
         </div>
       </section>
@@ -205,7 +290,7 @@ export default function SocialMediaMarketing() {
                 1025: {
                   slidesPerView: 6,
                   spaceBetween: 40,
-                }
+                },
               }}
               className="w-full"
             >
@@ -241,7 +326,10 @@ export default function SocialMediaMarketing() {
       </section>
 
       {/* 7. Beyond Digital Section */}
-      <BeyondServicesCarousel currentCategory="digital-services" titleHighlight="DIGITAL" />
+      <BeyondServicesCarousel
+        currentCategory="digital-services"
+        titleHighlight="DIGITAL"
+      />
 
       {/* 8. CTA Let's Talk */}
       <ContactSection

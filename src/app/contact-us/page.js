@@ -78,7 +78,7 @@ export default function ContactUsPage() {
               <strong className="font-bold">Say</strong> Hello
             </h1>
             <p className="text-[22px] w1440:text-[18px] w1025:text-[16px] w480:text-[14px] text-[#222222] font-light leading-[1.65] mt-6 w480:mt-3 w769:max-w-none">
-              Tell us your business goals and we&apos;ll see how we can create something  amazing together. Be it Social Media Marketing, Website Development,  Search Engine Optimization, or Digital Design Services,  fresh ideas are sure-fire.
+              Tell us about your business goals. Let's see what we can create together. Be it Social Media Marketing, Website Development,  Search Engine Optimization, or Digital Design Services,  there's always a fresh idea brewing.
             </p>
           </div>
         </div>
@@ -139,10 +139,10 @@ export default function ContactUsPage() {
                 Address
               </h4>
               <p className="text-[16px] leading-[22px] text-[#16110f] font-libre font-light max-w-md text-left">
-                Office No. 601/602, 6th floor,<br />
+                Office No. 601/602, 6th Floor,<br />
                 Skyline Epitome, Next to Jolly Gymkhana,<br />
                 Opp. Fatima School, Vidyavihar West,<br />
-                Mumbai-400086.
+                Mumbai - 400086.
               </p>
             </div>
 

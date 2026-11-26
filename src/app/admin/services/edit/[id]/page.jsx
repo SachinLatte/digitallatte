@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { getPublicServiceSlug } from "@/utils/serviceSlug";
 import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import {
@@ -1032,7 +1033,7 @@ export default function AdminEditMainServicePage() {
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
                     <Link
-                      href={`/our-expertise/${slug}/${sub.slug}`}
+                      href={`/our-expertise/${slug}/${getPublicServiceSlug(slug, sub.slug)}`}
                       target="_blank"
                       className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white text-xs transition"
                       title="View public sub-service"

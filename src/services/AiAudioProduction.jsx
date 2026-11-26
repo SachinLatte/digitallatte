@@ -11,6 +11,7 @@ import {
   LuWand,
 } from "react-icons/lu";
 import ProductionVideoGallery from "@/app/our-expertise/[category]/components/ProductionVideoGallery";
+import { productionDetailPages } from "@/data/productionDetailPages";
 import AiServiceDetail from "./AiServiceDetail";
 
 const whatWeCreateItems = [
@@ -73,49 +74,17 @@ const pipelineStages = [
   },
 ];
 
-const batch1Items = [
-  {
-    id: "Dn_YOj54S9E",
-    image: "/img/ai-audio-production/perry_jaggery_video_thumb.webp",
-    alt: "AI Voice & Audio Sync",
-    type: "standard",
-  },
-  {
-    id: "dGr1lpk7pFg",
-    image: "/img/ai-audio-production/ai_service_video.webp",
-    alt: "AI Audio Scoring",
-    type: "standard",
-  },
-  {
-    id: "aRgCXB6ZPKw",
-    image: "/img/ai-audio-production/ai_service_video.webp",
-    alt: "AI Multilingual Voiceover",
-    type: "standard",
-  },
-  {
-    id: "o57QX6bj5ls",
-    image: "/img/ai-audio-production/ai_service_video.webp",
-    alt: "AI Cinematic Sound Design",
-    type: "standard",
-  },
-  {
-    id: "1hlV4XszayY",
-    image: "/img/ai-audio-production/cravana_video_thumb.webp",
-    alt: "AI Vocal Composition",
-    type: "featured",
-  },
-  {
-    id: "5zcvwykCgIo",
-    image: "/img/ai-audio-production/ai_service_video1.webp",
-    alt: "AI Audio Commercial",
-    type: "standard",
-  },
-];
+const batch1Items = productionDetailPages["concept-shoot"].videos.map((item, index) => ({
+  ...item,
+  alt: item.title,
+  type: index === 4 ? "featured" : "standard",
+}));
 
+const showPlaceholderWork = false;
 const batch2Items = [
   {
     id: "ntxu2XgUi8A",
-    image: "/img/ai-audio-production/ai_service_video.webp",
+    image: "/img/ai_service_video.webp",
     alt: "AI Multilingual Audio",
     type: "featured",
   },
@@ -126,26 +95,26 @@ const batch2Items = [
     type: "standard",
   },
   {
-    id: "WSKlX-shAwQ",
-    image: "/img/ai-audio-production/ai_service_video.webp",
+    id: "znsnoz6w7Vk",
+    image: "/img/ai_service_video.webp",
     alt: "AI Audio Dubbing",
     type: "standard",
   },
   {
     id: "1hfWhCjRHKg",
-    image: "/img/ai-audio-production/ai_service_video.webp",
+    image: "/img/ai_service_video.webp",
     alt: "AI Voice & Dialogue",
     type: "standard",
   },
   {
     id: "7QEC-KCNFQM",
-    image: "/img/ai-audio-production/ai_service_video.webp",
+    image: "/img/ai_service_video.webp",
     alt: "AI Foley & Atmosphere",
     type: "standard",
   },
   {
     id: "csJ2qEm6YWk",
-    image: "/img/ai-audio-production/ai_service_video.webp",
+    image: "/img/ai_service_video.webp",
     alt: "AI Studio Mastering",
     type: "standard",
   },
@@ -156,34 +125,35 @@ const otherAiServices = [
     title: "Generative AI",
     href: "/our-expertise/ai-excellence/generative-ai",
     icon: LuWand,
-    image: "/img/ai-audio-production/ai_service_generative.jpg",
+    image: "/img/ai-excellence/generative-ai/generative-ai.webp",
   },
   {
     title: "AI Character Development",
     href: "/our-expertise/ai-excellence/ai-character-development",
     icon: LuUserCheck,
-    image: "/img/ai-audio-production/ai_service_character.jpg",
+    image: "/img/ai-excellence/ai-character-development/character-development.webp",
   },
   {
     title: "AI Product Visualisation",
     href: "/our-expertise/ai-excellence/ai-product-visualisation",
     icon: LuBox,
-    image: "/img/ai-audio-production/ai_service_product.jpg",
+    image: "/img/ai-excellence/ai-product-visualization/product-visualilzation.webp",
   },
   {
     title: "AI Video Production",
     href: "/our-expertise/ai-excellence/ai-video-production",
     icon: LuVideo,
-    image: "/img/ai-audio-production/ai_service_video.jpg",
+    image: "/img/ai-character-development/video-production.webp",
   },
 ];
 
 const hero = {
   title: "AI Audio Production",
   subtitle: "Give every idea the right voice.",
-  description: "From voiceovers and localisation to sound design and audio adaptations, we use AI-assisted production to help brands create more audio possibilities, faster.",
-  image: "/img/ai-excellence/ai-excellence-bg.webp",
-  buttonLabel: "Start An Audio Project",
+  description:
+    "From voiceovers and localisation to sound design and audio adaptations, we use AI-assisted production to help brands create more audio possibilities, faster.",
+  image: "/img/ai-audio-production/hero.webp",
+  buttonLabel: "Start Audio Project",
 };
 
 const intro = {
@@ -197,7 +167,8 @@ const intro = {
 
 const process = {
   title: "From script to sound.",
-  description: "A streamlined 6-stage auditory pipeline delivering broadcast-ready acoustic excellence.",
+  description:
+    "A streamlined 6-stage auditory pipeline delivering broadcast-ready acoustic excellence.",
   stages: pipelineStages,
 };
 
@@ -205,8 +176,9 @@ const direction = {
   title: "AI can synthesize audio.",
   subtitle: "Emotion makes it resonate.",
   lead: "A message can be technically correct and still feel completely wrong.",
-  description: "We look beyond words to tone, rhythm, pronunciation, pacing and context - so adaptations retain the intent of the original communication rather than simply reproducing it in another language.",
-  image: "/img/ai-audio-production/ai_service_voice.jpg",
+  description:
+    "We look beyond words to tone, rhythm, pronunciation, pacing and context - so adaptations retain the intent of the original communication rather than simply reproducing it in another language.",
+  image: "/img/ai-audio-production/ai_service_video.webp",
   buttonLabel: "START A PROJECT",
 };
 
@@ -223,13 +195,23 @@ export default function AiAudioProduction() {
       hero={hero}
       intro={intro}
       editorial={whatWeCreateItems}
-      editorialImage="/img/ai-audio-production/ai_service_voice.jpg"
+      editorialImage="/img/ai-audio-production/what-we-create.webp"
       process={process}
       direction={direction}
-      gallery={<ProductionVideoGallery items={batch1Items} additionalItems={batch2Items} loadMoreClassName="text-[13px]/4! font-bold! max-[481px]:text-xs/4!" />}
+      gallery={
+        <ProductionVideoGallery
+          items={batch1Items}
+          additionalItems={showPlaceholderWork ? batch2Items : undefined}
+          loadMoreClassName="text-[13px]/4! font-bold! max-[481px]:text-xs/4!"
+        />
+      }
       related={otherAiServices}
-      showRelatedCaption
-      beyondCategories={["production-services", "digital-services", "design-services", "web-development-services"]}
+      beyondCategories={[
+        "production-services",
+        "digital-services",
+        "design-services",
+        "web-development-services",
+      ]}
       cta={cta}
     />
   );

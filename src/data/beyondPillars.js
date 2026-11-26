@@ -43,7 +43,7 @@ export const beyondPillars = [
     linksCol1: [
       { name: "User Experience Design", href: "/our-expertise/design-services/user-experience" },
       { name: "Print Design", href: "/our-expertise/design-services/print-designs" },
-      { name: "Logo Designing", href: "/our-expertise/design-services/logo-designing" },
+      { name: "Logo Design", href: "/our-expertise/design-services/logo-design" },
     ],
     linksCol2: [
       { name: "Brand Identity", href: "/our-expertise/design-services/brand-identity" },

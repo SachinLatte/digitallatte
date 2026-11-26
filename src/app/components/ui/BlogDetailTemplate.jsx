@@ -42,15 +42,15 @@ export default function BlogDetailTemplate({ post, otherBlogs = [] }) {
       <section className="py-12 bg-white text-[#16110f]">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto">
           {/* Breadcrumb Navigation */}
-          <div className="text-[13px] font-sans text-neutral-500 tracking-wide mb-8 select-none">
-            <Link href="/digital-marketing-blog" className="hover:text-[#ff9000] font-bold text-[#16110f] transition duration-200">
+          <nav aria-label="Breadcrumb" className="text-[13px] font-sans tracking-wide mb-8 select-none">
+            <Link href="/digital-marketing-blog" className="font-bold transition duration-200">
               Digital Marketing Blog
             </Link>
-            <span className="mx-2 text-neutral-300 font-light">&gt;</span>
-            <span className="text-[#ff9000] font-normal truncate max-w-[280px] inline-block align-bottom">
+            <span aria-hidden="true" className="mx-2 font-light">&gt;</span>
+            <span aria-current="page" className="font-normal truncate max-w-[280px] inline-block align-bottom">
               {post.title}
             </span>
-          </div>
+          </nav>
 
           {/* Two-Column Grid: Left Article (64%), Right Sidebar (30%) */}
           <div className="grid grid-cols-12 gap-12 w1101:gap-8 w769:grid-cols-1 items-start">

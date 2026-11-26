@@ -12,7 +12,7 @@ import {
   LuPrinter,
   LuShapes,
   LuChevronLeft,
-  LuChevronRight
+  LuChevronRight,
 } from "react-icons/lu";
 import ContactSection from "../app/components/common/ContactSection";
 import WorkShowcaseCarousel from "../app/components/ui/WorkShowcaseCarousel";
@@ -38,15 +38,19 @@ const recentDigitalDesignWork = [
   { title: "Digital Creative 2", src: "/img/design/gif/small/small-2.webp" },
   { title: "Digital Creative 3", src: "/img/design/gif/small/small-3.webp" },
   { title: "Digital Creative 4", src: "/img/design/gif/small/small-4.webp" },
-  { title: "Digital Creative 5", src: "/img/design/gif/small/small-5.webp" }
+  { title: "Digital Creative 5", src: "/img/design/gif/small/small-5.webp" },
 ];
 
 const otherDesignServices = [
-  { slug: "user-experience", title: "User Experience Design", icon: LuLayoutGrid },
+  {
+    slug: "user-experience",
+    title: "User Experience Design",
+    icon: LuLayoutGrid,
+  },
   { slug: "brand-identity", title: "Brand Identity", icon: LuPenTool },
   { slug: "print-designs", title: "Print Design", icon: LuPrinter },
-  { slug: "logo-designing", title: "Logo Designing", icon: LuShapes },
-  { slug: "digital-designs", title: "Digital Design", icon: LuMonitor }
+  { slug: "logo-design", title: "Logo Design", icon: LuShapes },
+  { slug: "digital-designs", title: "Digital Design", icon: LuMonitor },
 ];
 
 export default function DigitalDesigns() {
@@ -55,7 +59,6 @@ export default function DigitalDesigns() {
 
   return (
     <main className="flex-grow flex flex-col w-full font-sans bg-white">
-
       {/* 1. Header Banner */}
       <section className="w-full bg-[#ececec] pt-32 pb-16 flex items-center justify-center min-h-[350px]">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto flex flex-row items-center gap-8 w769:gap-4 select-none">
@@ -67,16 +70,23 @@ export default function DigitalDesigns() {
             className="w-[85px] h-[85px] object-contain flex-shrink-0 w769:w-[60px] w769:h-[60px]"
           />
           <h1 className="text-left leading-[1.5] uppercase tracking-[1px]">
-            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-bold">Digital</span>
-            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-medium">Design</span>
+            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-bold">
+              Digital
+            </span>
+            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-medium">
+              Design
+            </span>
           </h1>
         </div>
       </section>
 
       {/* 2. Breadcrumbs */}
       <div className="w-full bg-white py-6 select-none border-b border-neutral-100">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] text-[#000] tracking-[1.5px] flex items-center gap-1 select-none">
-          <Link href="/what-we-brew" className="hover:text-[#ff9000] transition-colors">
+        <nav aria-label="Breadcrumb" className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] tracking-[1.5px] flex items-center gap-1 select-none">
+          <Link
+            href="/what-we-brew"
+            className="transition-colors"
+          >
             Our Expertise
           </Link>
           <Image
@@ -86,7 +96,10 @@ export default function DigitalDesigns() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <Link href="/our-expertise/design-services" className="hover:text-[#ff9000] transition-colors">
+          <Link
+            href="/our-expertise/design-services"
+            className="transition-colors"
+          >
             Design Services
           </Link>
           <Image
@@ -96,8 +109,8 @@ export default function DigitalDesigns() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <span className="text-[#ff9000] font-medium">Digital Design</span>
-        </div>
+          <span aria-current="page" className="font-medium">Digital Design</span>
+        </nav>
       </div>
 
       {/* 3. Bio Description Section */}
@@ -108,13 +121,23 @@ export default function DigitalDesigns() {
           </h2>
           <div className="font-libre text-[#16110f] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 font-light mx-auto text-justify md:text-center">
             <p>
-              We are adept in creating bespoke digital experiences that are centred around customer behaviour. Our team of highly skilled designers know where to find inspiration and how to combine that with seamless experiences to create content that not only catches the eye but keeps visitors engaged for longer.
+              We are adept in creating bespoke digital experiences that are
+              centred around customer behaviour. our highly skilled designers
+              know where to find inspiration and how to combine that with
+              seamless experiences to create content that not only catches the
+              eye but keeps visitors engaged for longer.
             </p>
             <p>
-              Be it Emailers, Infographics, Website Banners, Newsletters, Mobile App Designs or any other Digital Designs, we don&apos;t just create stunning visuals that help you to stand out, we create holistic identities. We’re constantly evolving and adapting not only because business and design doesn’t stay still but also because we love to brew fresh ideas.
+              Be it Emailers, Infographics, Website Banners, Newsletters, Mobile
+              App Designs or any other Digital Designs, we don&apos;t just
+              create stunning visuals that help you to stand out, we create
+              holistic identities. We're constantly evolving and adapting not
+              only because business and design don't stand still but also
+              because we love to brew fresh ideas.
             </p>
             <p>
-              If you are looking for fresh design approach &amp; ideas for your brand, we&apos;d love to hear from you.
+              If you are looking for a fresh design approach ideas for your
+              brand, we&apos;d love to hear from you.
             </p>
           </div>
         </div>
@@ -127,8 +150,12 @@ export default function DigitalDesigns() {
 
         <div className="mx-auto relative z-10">
           <p className="font-sans text-[35px] w1281:text-[24px] w769:text-[18px] leading-relaxed tracking-wide text-gray-300 uppercase">
-            <span className="font-sans font-bold text-white">Make it Simple</span>{" "}
-            <span className="text-[#ff9000] font-sans font-bold">but Significant</span>
+            <span className="font-sans font-bold text-white">
+              Make it simple,
+            </span>{" "}
+            <span className="text-[#ff9000] font-sans font-bold">
+              but Significant
+            </span>
           </p>
         </div>
       </section>
@@ -194,28 +221,30 @@ export default function DigitalDesigns() {
                 1025: {
                   slidesPerView: 5,
                   spaceBetween: 40,
-                }
+                },
               }}
               className="w-full"
             >
-              {otherDesignServices.concat(otherDesignServices).map((service, index) => {
-                const IconComp = service.icon;
-                return (
-                  <SwiperSlide key={index}>
-                    <Link
-                      href={`/our-expertise/design-services/${service.slug}`}
-                      className="flex flex-col items-center justify-center text-center group cursor-pointer"
-                    >
-                      <div className="flex items-center justify-center text-[#ff9000] group-hover:text-white transition-colors duration-300 p-4 rounded-full border border-neutral-800 bg-neutral-900/40 w-[80px] h-[80px] mb-4">
-                        <IconComp className="w-[32px] h-[32px]" />
-                      </div>
-                      <span className="font-sans font-medium text-[17px] text-white group-hover:text-[#ff9000] tracking-wide leading-snug transition-colors duration-300 block max-w-[150px]">
-                        {service.title}
-                      </span>
-                    </Link>
-                  </SwiperSlide>
-                );
-              })}
+              {otherDesignServices
+                .concat(otherDesignServices)
+                .map((service, index) => {
+                  const IconComp = service.icon;
+                  return (
+                    <SwiperSlide key={index}>
+                      <Link
+                        href={`/our-expertise/design-services/${service.slug}`}
+                        className="flex flex-col items-center justify-center text-center group cursor-pointer"
+                      >
+                        <div className="flex items-center justify-center text-[#ff9000] group-hover:text-white transition-colors duration-300 p-4 rounded-full border border-neutral-800 bg-neutral-900/40 w-[80px] h-[80px] mb-4">
+                          <IconComp className="w-[32px] h-[32px]" />
+                        </div>
+                        <span className="font-sans font-medium text-[17px] text-white group-hover:text-[#ff9000] tracking-wide leading-snug transition-colors duration-300 block max-w-[150px]">
+                          {service.title}
+                        </span>
+                      </Link>
+                    </SwiperSlide>
+                  );
+                })}
             </Swiper>
 
             {/* Right Button */}
@@ -231,7 +260,10 @@ export default function DigitalDesigns() {
       </section>
 
       {/* 7. Beyond Design Section */}
-      <BeyondServicesCarousel currentCategory="design-services" titleHighlight="DESIGN" />
+      <BeyondServicesCarousel
+        currentCategory="design-services"
+        titleHighlight="DESIGN"
+      />
 
       {/* 8. CTA Let's Talk */}
       <ContactSection

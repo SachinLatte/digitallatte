@@ -132,8 +132,8 @@ export default function CaseStudyBrandingTemplate({
 
       {/* 2. Breadcrumbs */}
       <div className="w-full bg-white py-5 select-none border-b border-neutral-100">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] text-[#000] tracking-[1.5px] flex items-center flex-wrap gap-1 select-none">
-          <Link href="/case-studies" className="hover:text-[#ff9000] transition-colors font-semibold">
+        <nav aria-label="Breadcrumb" className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] tracking-[1.5px] flex items-center flex-wrap gap-1 select-none">
+          <Link href="/case-studies" className="transition-colors font-semibold">
             Case Study
           </Link>
           <Image
@@ -143,8 +143,8 @@ export default function CaseStudyBrandingTemplate({
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-2"
           />
-          <span className="text-[#ff9000] font-medium">{breadcrumbText || client || title}</span>
-        </div>
+          <span aria-current="page" className="font-medium">{breadcrumbText || client || title}</span>
+        </nav>
       </div>
 
       {/* 3. Story Section */}

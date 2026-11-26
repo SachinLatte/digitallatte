@@ -13,7 +13,7 @@ import {
   LuShapes,
   LuChevronLeft,
   LuChevronRight,
-  LuExternalLink
+  LuExternalLink,
 } from "react-icons/lu";
 import ContactSection from "../app/components/common/ContactSection";
 import BeyondServicesCarousel from "../app/components/common/BeyondServicesCarousel";
@@ -26,36 +26,40 @@ const recentWorkWebsites = [
   {
     title: "i-stron Website",
     image: "/img/development/website/i-stron-website.webp",
-    link: "https://www.i-stron.com/"
+    link: "https://www.i-stron.com/",
   },
   {
     title: "Meshiva Website",
     image: "/img/development/website/meshiva-website.webp",
-    link: "https://www.meshiva.in/"
+    link: "https://www.meshiva.in/",
   },
   {
     title: "MPL T20 Website",
     image: "/img/development/website/mpleaguet20-website.webp",
-    link: "https://mpleaguet20.com/"
+    link: "https://mpleaguet20.com/",
   },
   {
     title: "Puneri Paltan Website",
     image: "/img/development/website/puneri-paltan-website.webp",
-    link: "https://www.puneri-paltan.com/"
+    link: "https://www.puneri-paltan.com/",
   },
   {
     title: "Reves Travels Website",
     image: "/img/development/website/reves-travels-website.webp",
-    link: "https://www.revestravels.com/"
-  }
+    link: "https://www.revestravels.com/",
+  },
 ];
 
 const otherDesignServices = [
   { slug: "brand-identity", title: "Brand Identity", icon: LuPenTool },
   { slug: "digital-designs", title: "Digital Design", icon: LuMonitor },
-  { slug: "user-experience", title: "User Experience Design", icon: LuLayoutGrid },
+  {
+    slug: "user-experience",
+    title: "User Experience Design",
+    icon: LuLayoutGrid,
+  },
   { slug: "print-designs", title: "Print Design", icon: LuPrinter },
-  { slug: "logo-designing", title: "Logo Designing", icon: LuShapes }
+  { slug: "logo-design", title: "Logo Design", icon: LuShapes },
 ];
 
 export default function UserExperience() {
@@ -65,7 +69,6 @@ export default function UserExperience() {
 
   return (
     <main className="flex-grow flex flex-col w-full font-sans bg-white">
-
       {/* 1. Header Banner */}
       <section className="w-full bg-[#ececec] pt-32 pb-16 flex items-center justify-center min-h-[350px]">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto flex flex-row items-center gap-8 w769:gap-4 select-none">
@@ -77,16 +80,23 @@ export default function UserExperience() {
             className="w-[85px] h-[85px] object-contain flex-shrink-0 w769:w-[60px] w769:h-[60px]"
           />
           <h1 className="text-left leading-[1.5] uppercase tracking-[1px]">
-            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-bold">User</span>
-            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-medium">Experience Design</span>
+            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-bold">
+              User
+            </span>
+            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-medium">
+              Experience Design
+            </span>
           </h1>
         </div>
       </section>
 
       {/* 2. Breadcrumbs */}
       <div className="w-full bg-white py-6 select-none border-b border-neutral-100">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] text-[#000] tracking-[1.5px] flex items-center gap-1 select-none">
-          <Link href="/what-we-brew" className="hover:text-[#ff9000] transition-colors">
+        <nav aria-label="Breadcrumb" className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] tracking-[1.5px] flex items-center gap-1 select-none">
+          <Link
+            href="/what-we-brew"
+            className="transition-colors"
+          >
             Our Expertise
           </Link>
           <Image
@@ -96,7 +106,10 @@ export default function UserExperience() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <Link href="/our-expertise/design-services" className="hover:text-[#ff9000] transition-colors">
+          <Link
+            href="/our-expertise/design-services"
+            className="transition-colors"
+          >
             Design Services
           </Link>
           <Image
@@ -106,8 +119,10 @@ export default function UserExperience() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <span className="text-[#ff9000] font-medium">User Experience Design</span>
-        </div>
+          <span aria-current="page" className="font-medium">
+            User Experience Design
+          </span>
+        </nav>
       </div>
 
       {/* 3. Bio Description Section */}
@@ -119,17 +134,24 @@ export default function UserExperience() {
             <span> Is Never An Afterthought</span>
           </h2>
           <p className="font-sans font-medium text-[18px] w769:text-[16px] text-[#16110f] mb-6">
-            What&apos;s the point of a great product if people can&apos;t use it?
+            What&apos;s the point of a great product if people can&apos;t use
+            it?
           </p>
           <div className="font-libre text-[#16110f] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-5 font-light mx-auto text-justify md:text-center">
             <p>
-              As designers and strategists, we immerse users in experiences, intuitively.
+              As designers and strategists, we immerse users in experiences,
+              intuitively.
             </p>
             <p>
-              Our expertise in User Experience Design (UX) helps us make complex simple and enhance the interaction between the brand and its customers. Be it on a website, mobile application, email campaign, social media campaign or an Ad banner, our designs define a path-breaking digital experience.
+              Our expertise in User Experience Design (UX) helps us simplify
+              complex experiences and enhance the interaction between the brand
+              and its customers. Be it on a website, mobile application, email
+              campaign, social media campaign or an ad banner, our designs
+              define a path-breaking digital experience.
             </p>
             <p>
-              We strive to enhance the user&apos;s overall experience and delight them.
+              We strive to create intuitive, engaging experiences that delight
+              users.
             </p>
           </div>
         </div>
@@ -142,11 +164,17 @@ export default function UserExperience() {
 
         <div className="mx-auto relative z-10">
           <p className="font-sans text-[35px] w1281:text-[24px] w769:text-[18px] leading-relaxed tracking-wide text-gray-300 uppercase">
-            <span className="font-sans font-bold text-white">User Experience (UX)</span>{" "}
-            <span className="text-[#ff9000] font-sans font-bold">should be the</span>
+            <span className="font-sans font-bold text-white">
+              User Experience (UX)
+            </span>{" "}
+            <span className="text-[#ff9000] font-sans font-bold">
+              should be the
+            </span>
             <br />
             <span>core of</span>{" "}
-            <span className="text-[#ff9000] font-sans font-bold">everything you do.</span>
+            <span className="text-[#ff9000] font-sans font-bold">
+              everything you do.
+            </span>
           </p>
         </div>
       </section>
@@ -175,7 +203,7 @@ export default function UserExperience() {
               autoplay={{
                 delay: 4000,
                 disableOnInteraction: false,
-                pauseOnMouseEnter: true
+                pauseOnMouseEnter: true,
               }}
               onBeforeInit={(swiper) => {
                 swiperWorkRef.current = swiper;
@@ -191,7 +219,7 @@ export default function UserExperience() {
                 1024: {
                   slidesPerView: 3,
                   spaceBetween: 30,
-                }
+                },
               }}
               className="w-full"
             >
@@ -280,28 +308,30 @@ export default function UserExperience() {
                 1025: {
                   slidesPerView: 5,
                   spaceBetween: 40,
-                }
+                },
               }}
               className="w-full"
             >
-              {otherDesignServices.concat(otherDesignServices).map((service, index) => {
-                const IconComp = service.icon;
-                return (
-                  <SwiperSlide key={index}>
-                    <Link
-                      href={`/our-expertise/design-services/${service.slug}`}
-                      className="flex flex-col items-center justify-center text-center group cursor-pointer"
-                    >
-                      <div className="flex items-center justify-center text-[#ff9000] group-hover:text-white transition-colors duration-300 p-4 rounded-full border border-neutral-800 bg-neutral-900/40 w-[80px] h-[80px] mb-4">
-                        <IconComp className="w-[32px] h-[32px]" />
-                      </div>
-                      <span className="font-sans font-medium text-[17px] text-white group-hover:text-[#ff9000] tracking-wide leading-snug transition-colors duration-300 block max-w-[150px]">
-                        {service.title}
-                      </span>
-                    </Link>
-                  </SwiperSlide>
-                );
-              })}
+              {otherDesignServices
+                .concat(otherDesignServices)
+                .map((service, index) => {
+                  const IconComp = service.icon;
+                  return (
+                    <SwiperSlide key={index}>
+                      <Link
+                        href={`/our-expertise/design-services/${service.slug}`}
+                        className="flex flex-col items-center justify-center text-center group cursor-pointer"
+                      >
+                        <div className="flex items-center justify-center text-[#ff9000] group-hover:text-white transition-colors duration-300 p-4 rounded-full border border-neutral-800 bg-neutral-900/40 w-[80px] h-[80px] mb-4">
+                          <IconComp className="w-[32px] h-[32px]" />
+                        </div>
+                        <span className="font-sans font-medium text-[17px] text-white group-hover:text-[#ff9000] tracking-wide leading-snug transition-colors duration-300 block max-w-[150px]">
+                          {service.title}
+                        </span>
+                      </Link>
+                    </SwiperSlide>
+                  );
+                })}
             </Swiper>
 
             {/* Right Button */}
@@ -317,7 +347,10 @@ export default function UserExperience() {
       </section>
 
       {/* 7. Beyond Design Section */}
-      <BeyondServicesCarousel currentCategory="design-services" titleHighlight="DESIGN" />
+      <BeyondServicesCarousel
+        currentCategory="design-services"
+        titleHighlight="DESIGN"
+      />
 
       {/* 8. CTA Let's Talk */}
       <ContactSection

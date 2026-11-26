@@ -80,7 +80,7 @@ export const openings = [
   },
   {
     "id": "4",
-    "title": "Associate & Sr. PHP Developer",
+    "title": "Associate & Senior PHP Developer",
     "experience": "2-4 Years",
     "skills": [
       "Core PHP",
@@ -110,7 +110,7 @@ export const openings = [
     "title": "Business Development Manager",
     "experience": "3-7 Years",
     "skills": [
-      "Client Relationship",
+      "Client Relationship Management",
       "Lead Generation",
       "Business Development"
     ],

@@ -1,11 +1,22 @@
 const isProd = process.env.NODE_ENV === "production";
+const isStaticExport = process.env.STATIC_EXPORT === "true";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
 
   // Generate static files only if STATIC_EXPORT=true is explicitly set
-  ...(process.env.STATIC_EXPORT === "true" ? { output: "export" } : {}),
+  ...(isStaticExport ? { output: "export" } : {
+    async redirects() {
+      return [
+        {
+          source: "/our-expertise/design-services/logo-designing/",
+          destination: "/our-expertise/design-services/logo-design/",
+          permanent: true,
+        },
+      ];
+    },
+  }),
 
   // Images config
   images: {

@@ -120,6 +120,7 @@ const batch1Items = [
   },
 ];
 
+const showPlaceholderWork = false;
 const batch2Items = [
   {
     id: "char-7",
@@ -243,10 +244,14 @@ export default function AiCharacterDevelopment() {
       editorialImage={`${imageFolder}/character-development-ai-excellence-box-img.webp`}
       process={process}
       direction={direction}
-      gallery={<ProductionImageGallery items={batch1Items} additionalItems={batch2Items} />}
+      gallery={
+        <ProductionImageGallery
+          items={batch1Items}
+          additionalItems={showPlaceholderWork ? batch2Items : undefined}
+          showCaptions={false}
+        />
+      }
       related={otherAiServices}
-      showRelatedCaption
-      relatedCaptionLabel="EXPLORE SERVICE"
       relatedLinkArrow={<LuArrowRight aria-hidden="true" className="size-[18px]" />}
       beyondImages={beyondImages}
       cta={cta}

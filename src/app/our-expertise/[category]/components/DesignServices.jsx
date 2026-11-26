@@ -12,6 +12,7 @@ import {
 import ContactSection from "../../../components/common/ContactSection";
 import ClientsCarousel from "../../../components/case-studies/ClientsCarousel";
 import BeyondServicesCarousel from "../../../components/common/BeyondServicesCarousel";
+import { getPublicServiceSlug } from "@/utils/serviceSlug";
 
 const designServices = [
   {
@@ -26,14 +27,14 @@ const designServices = [
     title: "Print Design",
     icon: LuPrinter,
     description:
-      "Print Designs are not just a piece of art that needs appreciation, but they are astutely crafted to evoke a strong...",
+      "Print design goes beyond aesthetics. It is carefully crafted to communicate a message and evoke a response...",
   },
   {
-    slug: "logo-designing",
-    title: "Logo Designing",
+    slug: "logo-design",
+    title: "Logo Design",
     icon: LuPenTool,
     description:
-      "Your Logo is a representational symbol of who or what you are is one of the essential branding elements It's the...",
+      "Your logo is a visual representation of your brand of who or what you are is one of the essential branding elements It's the...",
   },
   {
     slug: "brand-identity",
@@ -47,7 +48,7 @@ const designServices = [
     title: "Digital Design",
     icon: LuMonitor,
     description:
-      "We are adept in creating bespoke digital experiences that are centred around customer behaviour Our team of...",
+      "We are adept in creating bespoke digital experiences that are centred on customer behaviour Our team of...",
   },
 ];
 
@@ -66,7 +67,7 @@ export default function DesignServices({ data, categoryKey }) {
       ? data.bioParagraphs
       : [
           "Design, in every sense, has always been at the heart of what we do. We believe design is not just about how something looks, but how it works and the experience it creates.",
-          "Good design is the art of planning, constructing, and projecting ideas and experiences with visual and textual content. We create functional visual strategies that are driven by user-behaviour & help communicate your message effectively.",
+          "Good design is the art of planning, constructing, and projecting ideas and experiences with visual and textual content. We create functional visual strategies that are driven by user behaviour & help communicate your message effectively.",
           "With the passion to build brands through meaningful design & transform ideas into visual communications, we help businesses grow by creating experiences people love. Explore our design services below.",
         ];
 
@@ -85,12 +86,15 @@ export default function DesignServices({ data, categoryKey }) {
 
   const subServicesList =
     data?.subServices && data.subServices.length > 0
-      ? data.subServices.map((sub, idx) => ({
-          slug: sub.slug,
-          title: sub.title,
-          description: sub.description || sub.metaDescription || "",
-          icon: getSubServiceIcon(sub.slug, idx),
-        }))
+      ? data.subServices.map((sub, idx) => {
+          const slug = getPublicServiceSlug("design-services", sub.slug);
+          return {
+            slug,
+            title: sub.title,
+            description: sub.description || sub.metaDescription || "",
+            icon: getSubServiceIcon(slug, idx),
+          };
+        })
       : designServices;
 
   const clientsTitle = data?.clientsTitle || "OUR CLIENTS";
@@ -135,10 +139,10 @@ export default function DesignServices({ data, categoryKey }) {
 
       {/* 2. Breadcrumbs */}
       <div className="w-full bg-white py-6 select-none">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-bold text-[14px] text-[#000] tracking-[1.5px] flex items-center gap-1 select-none">
+        <nav aria-label="Breadcrumb" className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-bold text-[14px] tracking-[1.5px] flex items-center gap-1 select-none">
           <Link
             href="/what-we-brew"
-            className="hover:text-[#ff9000] transition-colors"
+            className="transition-colors"
           >
             Our Expertise
           </Link>
@@ -149,8 +153,8 @@ export default function DesignServices({ data, categoryKey }) {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <span className="text-[#ff9000] font-medium">{categoryName}</span>
-        </div>
+          <span aria-current="page" className="font-medium">{categoryName}</span>
+        </nav>
       </div>
 
       {/* 3. Bio Description Section */}

@@ -14,7 +14,7 @@ import {
   LuShoppingBag,
   LuLayers,
   LuChevronLeft,
-  LuChevronRight
+  LuChevronRight,
 } from "react-icons/lu";
 import ContactSection from "../app/components/common/ContactSection";
 import BeyondServicesCarousel from "../app/components/common/BeyondServicesCarousel";
@@ -24,13 +24,37 @@ import "swiper/css";
 import { Autoplay } from "swiper/modules";
 
 const otherServices = [
-  { slug: "social-media-marketing", title: "Social Media Marketing", icon: LuThumbsUp },
+  {
+    slug: "social-media-marketing",
+    title: "Social Media Marketing",
+    icon: LuThumbsUp,
+  },
   { slug: "seo", title: "Search Engine Optimization", icon: LuSearch },
-  { slug: "digital-media-planning", title: "Digital Media Planning", icon: LuCoins },
-  { slug: "amazon-enhanced-brand-content", title: "Enhanced Brand Content", icon: LuLayers },
-  { slug: "influencer-marketing", title: "Influencer Campaigns", icon: LuMegaphone },
-  { slug: "ecommerce-solutions", title: "Ecommerce Solutions", icon: LuShoppingBag },
-  { slug: "digital-strategy-consulting", title: "Digital Strategy Consulting", icon: LuTarget }
+  {
+    slug: "digital-media-planning",
+    title: "Digital Media Planning",
+    icon: LuCoins,
+  },
+  {
+    slug: "amazon-enhanced-brand-content",
+    title: "Enhanced Brand Content",
+    icon: LuLayers,
+  },
+  {
+    slug: "influencer-marketing",
+    title: "Influencer Campaigns",
+    icon: LuMegaphone,
+  },
+  {
+    slug: "ecommerce-solutions",
+    title: "Ecommerce Solutions",
+    icon: LuShoppingBag,
+  },
+  {
+    slug: "digital-strategy-consulting",
+    title: "Digital Strategy Consulting",
+    icon: LuTarget,
+  },
 ];
 
 export default function GoogleAnalytics() {
@@ -39,7 +63,6 @@ export default function GoogleAnalytics() {
 
   return (
     <main className="flex-grow flex flex-col w-full font-sans bg-white">
-
       {/* 1. Header Banner */}
       <section className="w-full bg-[#ececec] pt-32 pb-16 flex items-center justify-center min-h-[350px]">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto flex flex-row items-center gap-8 w769:gap-4 select-none">
@@ -51,16 +74,24 @@ export default function GoogleAnalytics() {
             className="w-[85px] h-[85px] object-contain flex-shrink-0 w769:w-[60px] w769:h-[60px]"
           />
           <h1 className="text-left leading-[1.5] uppercase tracking-[1px]">
-            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-medium">Google Analytics</span>
-            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-bold">&amp; Reporting</span>
+            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-medium">
+              Google Analytics
+            </span>
+            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-bold">
+              {" "}
+              & Reporting
+            </span>
           </h1>
         </div>
       </section>
 
       {/* 2. Breadcrumbs */}
       <div className="w-full bg-white py-6 select-none border-b border-neutral-100">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] text-[#000] tracking-[1.5px] flex items-center gap-1 select-none">
-          <Link href="/what-we-brew" className="hover:text-[#ff9000] transition-colors">
+        <nav aria-label="Breadcrumb" className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] tracking-[1.5px] flex items-center gap-1 select-none">
+          <Link
+            href="/what-we-brew"
+            className="transition-colors"
+          >
             Our Expertise
           </Link>
           <Image
@@ -70,7 +101,10 @@ export default function GoogleAnalytics() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <Link href="/our-expertise/digital-services" className="hover:text-[#ff9000] transition-colors">
+          <Link
+            href="/our-expertise/digital-services"
+            className="transition-colors"
+          >
             Digital Services
           </Link>
           <Image
@@ -80,8 +114,10 @@ export default function GoogleAnalytics() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <span className="text-[#ff9000] font-medium">Google Analytics &amp; Reporting</span>
-        </div>
+          <span aria-current="page" className="font-medium">
+            Google Analytics &amp; Reporting
+          </span>
+        </nav>
       </div>
 
       {/* 3. Bio Description Section */}
@@ -94,13 +130,22 @@ export default function GoogleAnalytics() {
           </h2>
           <div className="font-libre text-[#16110f] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 font-light mx-auto text-justify md:text-center">
             <p>
-              Whether it&apos;s to better understand the effect of a campaign, to deep-dive into the user journey on your website or to make strategic decisions, Analytics is the right answer. Nothing prepares your brand for success better than turning data into insights.
+              Whether it&apos;s to better understand the effect of a campaign,
+              to explore the user journey in depth on your website or to make
+              strategic decisions, Analytics is the right answer. Nothing
+              prepares your brand for success better than turning data into
+              insights.
             </p>
             <p>
-              Leverage Google Analytics to provide meaningful data to help you make more informed decisions. It doesn’t matter how large or small your business is, we can help you with training, implementation, customisation, and consulting services to make your websites and marketing campaigns more effective.
+              Leverage Google Analytics to provide meaningful data to help you
+              make more informed decisions. It doesn’t matter how large or small
+              your business is, we can help you with training, implementation,
+              customisation, and consulting services to make your websites and
+              marketing campaigns more effective.
             </p>
             <p>
-              Connect with our analytics experts to transform your data into actionable insights.
+              Connect with our analytics experts to transform your data into
+              actionable insights.
             </p>
           </div>
         </div>
@@ -148,7 +193,7 @@ export default function GoogleAnalytics() {
                 1025: {
                   slidesPerView: 6,
                   spaceBetween: 40,
-                }
+                },
               }}
               className="w-full"
             >
@@ -185,7 +230,10 @@ export default function GoogleAnalytics() {
       </section>
 
       {/* 5. Beyond Digital Section */}
-      <BeyondServicesCarousel currentCategory="digital-services" titleHighlight="DIGITAL" />
+      <BeyondServicesCarousel
+        currentCategory="digital-services"
+        titleHighlight="DIGITAL"
+      />
 
       {/* 6. CTA Let's Talk */}
       <ContactSection

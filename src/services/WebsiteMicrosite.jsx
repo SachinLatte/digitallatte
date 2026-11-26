@@ -13,7 +13,7 @@ import {
   LuShoppingBag,
   LuChevronLeft,
   LuChevronRight,
-  LuExternalLink
+  LuExternalLink,
 } from "react-icons/lu";
 import ContactSection from "../app/components/common/ContactSection";
 import BeyondServicesCarousel from "../app/components/common/BeyondServicesCarousel";
@@ -26,36 +26,56 @@ const recentWorkWebsites = [
   {
     title: "i-stron Website",
     image: "/img/development/website/i-stron-website.webp",
-    link: "https://www.i-stron.com/"
+    link: "https://www.i-stron.com/",
   },
   {
     title: "Meshiva Website",
     image: "/img/development/website/meshiva-website.webp",
-    link: "https://www.meshiva.in/"
+    link: "https://www.meshiva.in/",
   },
   {
     title: "MPL T20 Website",
     image: "/img/development/website/mpleaguet20-website.webp",
-    link: "https://mpleaguet20.com/"
+    link: "https://mpleaguet20.com/",
   },
   {
     title: "Puneri Paltan Website",
     image: "/img/development/website/puneri-paltan-website.webp",
-    link: "https://www.puneri-paltan.com/"
+    link: "https://www.puneri-paltan.com/",
   },
   {
     title: "Reves Travels Website",
     image: "/img/development/website/reves-travels-website.webp",
-    link: "https://www.revestravels.com/"
-  }
+    link: "https://www.revestravels.com/",
+  },
 ];
 
 const otherDevelopmentServices = [
-  { slug: "website-microsite", title: "Website & Microsite Development", icon: LuGlobe },
-  { slug: "mobile-applications", title: "Mobile Apps & Websites", icon: LuSmartphone },
-  { slug: "content-management-systems", title: "Content Management Systems (CMS)", icon: LuLayers },
-  { slug: "website-maintenance", title: "Website Maintenance & Security", icon: LuShieldCheck },
-  { slug: "ecommerce-solutions", title: "Ecommerce Solutions", icon: LuShoppingBag }
+  {
+    slug: "website-microsite",
+    title: "Website & Microsite Development",
+    icon: LuGlobe,
+  },
+  {
+    slug: "mobile-applications",
+    title: "Mobile Apps & Websites",
+    icon: LuSmartphone,
+  },
+  {
+    slug: "content-management-systems",
+    title: "Content Management Systems (CMS)",
+    icon: LuLayers,
+  },
+  {
+    slug: "website-maintenance",
+    title: "Website Maintenance & Security",
+    icon: LuShieldCheck,
+  },
+  {
+    slug: "ecommerce-solutions",
+    title: "Ecommerce Solutions",
+    icon: LuShoppingBag,
+  },
 ];
 
 export default function WebsiteMicrosite() {
@@ -65,7 +85,6 @@ export default function WebsiteMicrosite() {
 
   return (
     <main className="flex-grow flex flex-col w-full font-sans bg-white">
-
       {/* 1. Header Banner */}
       <section className="w-full bg-[#ececec] pt-32 pb-16 flex items-center justify-center min-h-[350px]">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto flex flex-row items-center gap-8 w769:gap-4 select-none">
@@ -77,16 +96,23 @@ export default function WebsiteMicrosite() {
             className="w-[85px] h-[85px] object-contain flex-shrink-0 w769:w-[60px] w769:h-[60px]"
           />
           <h1 className="text-left leading-[1.5] uppercase tracking-[1px]">
-            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-bold">Website &amp; Microsite</span>
-            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-medium">Development</span>
+            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-bold">
+              Website &amp; Microsite
+            </span>
+            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-medium">
+              Development
+            </span>
           </h1>
         </div>
       </section>
 
       {/* 2. Breadcrumbs */}
       <div className="w-full bg-white py-6 select-none border-b border-neutral-100">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] text-[#000] tracking-[1.5px] flex items-center gap-1 select-none">
-          <Link href="/what-we-brew" className="hover:text-[#ff9000] transition-colors">
+        <nav aria-label="Breadcrumb" className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] tracking-[1.5px] flex items-center gap-1 select-none">
+          <Link
+            href="/what-we-brew"
+            className="transition-colors"
+          >
             Our Expertise
           </Link>
           <Image
@@ -96,7 +122,10 @@ export default function WebsiteMicrosite() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <Link href="/our-expertise/web-development-services" className="hover:text-[#ff9000] transition-colors">
+          <Link
+            href="/our-expertise/web-development-services"
+            className="transition-colors"
+          >
             Web Development Services
           </Link>
           <Image
@@ -106,8 +135,10 @@ export default function WebsiteMicrosite() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <span className="text-[#ff9000] font-medium">Website &amp; Microsite</span>
-        </div>
+          <span aria-current="page" className="font-medium">
+            Website &amp; Microsite
+          </span>
+        </nav>
       </div>
 
       {/* 3. Bio Description Section */}
@@ -120,13 +151,24 @@ export default function WebsiteMicrosite() {
           </h2>
           <div className="font-libre text-[#16110f] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 font-light mx-auto text-justify md:text-center">
             <p>
-              Our team has the coding chops and the designer&apos;s acumen to develop interactive, engaging and aesthetically appealing websites for your brand. By integrating powerful content, with unique creatives and sound technicals, we set new benchmarks.
+              Our team has the coding chops and the designer&apos;s acumen to
+              develop interactive, engaging and aesthetically appealing websites
+              for your brand. By integrating powerful content, with unique
+              creatives and sound technicals, we set new benchmarks.
             </p>
             <p>
-              Be it static HTML based websites, database driven E-commerce websites or chic Corporate websites, our creative and tech teams work in close tandem through the project lifecycle, ensuring that the user interface, visual design and technologies function seamlessly and aid the overarching strategy within your digital estate.
+              Be it static HTML-based websites, database-driven E-commerce
+              websites or chic Corporate websites, our creative and tech teams
+              work in close tandem through the project lifecycle, ensuring that
+              the user interface, visual design and technologies function
+              seamlessly and aid the overarching strategy within your digital
+              estate.
             </p>
             <p>
-              Our developers are experienced across a variety of platforms &amp; technologies including PHP, Wordpress, Drupal, Woocommerce etc., and can help you conceptualise, architect, and construct virtually anything.
+              Our developers are experienced across a variety of platforms &amp;
+              technologies including PHP, Wordpress, Woocommerce etc., and can
+              help you conceptualise, design and develop scalable digital
+              solutions.
             </p>
           </div>
         </div>
@@ -172,7 +214,7 @@ export default function WebsiteMicrosite() {
               autoplay={{
                 delay: 4000,
                 disableOnInteraction: false,
-                pauseOnMouseEnter: true
+                pauseOnMouseEnter: true,
               }}
               onBeforeInit={(swiper) => {
                 swiperWorkRef.current = swiper;
@@ -188,7 +230,7 @@ export default function WebsiteMicrosite() {
                 1024: {
                   slidesPerView: 3,
                   spaceBetween: 30,
-                }
+                },
               }}
               className="w-full"
             >
@@ -239,7 +281,8 @@ export default function WebsiteMicrosite() {
       <section className="w-full bg-[#16110f] py-24 select-none overflow-hidden relative">
         <div className="w-[90%] mx-auto px-4 relative">
           <h2 className="font-sans font-bold text-[42px] w769:text-[30px] text-white uppercase tracking-[2px] text-center mb-16">
-            <span className="font-sans font-light">Other Development</span> Services
+            <span className="font-sans font-light">Other Development</span>{" "}
+            Services
           </h2>
 
           <div className="relative w-full flex items-center px-12 w769:px-0">
@@ -277,28 +320,30 @@ export default function WebsiteMicrosite() {
                 1025: {
                   slidesPerView: 5,
                   spaceBetween: 40,
-                }
+                },
               }}
               className="w-full"
             >
-              {otherDevelopmentServices.concat(otherDevelopmentServices).map((service, index) => {
-                const IconComp = service.icon;
-                return (
-                  <SwiperSlide key={index}>
-                    <Link
-                      href={`/our-expertise/web-development-services/${service.slug}`}
-                      className="flex flex-col items-center justify-center text-center group cursor-pointer"
-                    >
-                      <div className="flex items-center justify-center text-[#ff9000] group-hover:text-white transition-colors duration-300 p-4 rounded-full border border-neutral-800 bg-neutral-900/40 w-[80px] h-[80px] mb-4">
-                        <IconComp className="w-[32px] h-[32px]" />
-                      </div>
-                      <span className="font-sans font-medium text-[17px] text-white group-hover:text-[#ff9000] tracking-wide leading-snug transition-colors duration-300 block max-w-[150px]">
-                        {service.title}
-                      </span>
-                    </Link>
-                  </SwiperSlide>
-                );
-              })}
+              {otherDevelopmentServices
+                .concat(otherDevelopmentServices)
+                .map((service, index) => {
+                  const IconComp = service.icon;
+                  return (
+                    <SwiperSlide key={index}>
+                      <Link
+                        href={`/our-expertise/web-development-services/${service.slug}`}
+                        className="flex flex-col items-center justify-center text-center group cursor-pointer"
+                      >
+                        <div className="flex items-center justify-center text-[#ff9000] group-hover:text-white transition-colors duration-300 p-4 rounded-full border border-neutral-800 bg-neutral-900/40 w-[80px] h-[80px] mb-4">
+                          <IconComp className="w-[32px] h-[32px]" />
+                        </div>
+                        <span className="font-sans font-medium text-[17px] text-white group-hover:text-[#ff9000] tracking-wide leading-snug transition-colors duration-300 block max-w-[150px]">
+                          {service.title}
+                        </span>
+                      </Link>
+                    </SwiperSlide>
+                  );
+                })}
             </Swiper>
 
             {/* Right Button */}
@@ -314,7 +359,10 @@ export default function WebsiteMicrosite() {
       </section>
 
       {/* 7. Beyond Development Section */}
-      <BeyondServicesCarousel currentCategory="web-development-services" titleHighlight="DEVELOPMENT" />
+      <BeyondServicesCarousel
+        currentCategory="web-development-services"
+        titleHighlight="DEVELOPMENT"
+      />
 
       {/* 8. CTA Let's Talk */}
       <ContactSection

@@ -12,7 +12,7 @@ import {
   LuShieldCheck,
   LuShoppingBag,
   LuChevronLeft,
-  LuChevronRight
+  LuChevronRight,
 } from "react-icons/lu";
 import ContactSection from "../app/components/common/ContactSection";
 import BeyondServicesCarousel from "../app/components/common/BeyondServicesCarousel";
@@ -25,20 +25,40 @@ import { Autoplay } from "swiper/modules";
 const recentMobileWork = [
   {
     title: "Mobile App 1",
-    src: "/img/development/mobile-app/small-1.webp"
+    src: "/img/development/mobile-app/small-1.webp",
   },
   {
     title: "Mobile App 2",
-    src: "/img/development/mobile-app/small-2.webp"
-  }
+    src: "/img/development/mobile-app/small-2.webp",
+  },
 ];
 
 const otherDevelopmentServices = [
-  { slug: "website-microsite", title: "Website & Microsite Development", icon: LuGlobe },
-  { slug: "mobile-applications", title: "Mobile Apps & Websites", icon: LuSmartphone },
-  { slug: "content-management-systems", title: "Content Management Systems (CMS)", icon: LuLayers },
-  { slug: "website-maintenance", title: "Website Maintenance & Security", icon: LuShieldCheck },
-  { slug: "ecommerce-solutions", title: "Ecommerce Solutions", icon: LuShoppingBag }
+  {
+    slug: "website-microsite",
+    title: "Website & Microsite Development",
+    icon: LuGlobe,
+  },
+  {
+    slug: "mobile-applications",
+    title: "Mobile Apps & Websites",
+    icon: LuSmartphone,
+  },
+  {
+    slug: "content-management-systems",
+    title: "Content Management Systems (CMS)",
+    icon: LuLayers,
+  },
+  {
+    slug: "website-maintenance",
+    title: "Website Maintenance & Security",
+    icon: LuShieldCheck,
+  },
+  {
+    slug: "ecommerce-solutions",
+    title: "Ecommerce Solutions",
+    icon: LuShoppingBag,
+  },
 ];
 
 export default function MobileApplications() {
@@ -47,7 +67,6 @@ export default function MobileApplications() {
 
   return (
     <main className="flex-grow flex flex-col w-full font-sans bg-white">
-
       {/* 1. Header Banner */}
       <section className="w-full bg-[#ececec] pt-32 pb-16 flex items-center justify-center min-h-[350px]">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto flex flex-row items-center gap-8 w769:gap-4 select-none">
@@ -59,16 +78,23 @@ export default function MobileApplications() {
             className="w-[85px] h-[85px] object-contain flex-shrink-0 w769:w-[60px] w769:h-[60px]"
           />
           <h1 className="text-left leading-[1.5] uppercase tracking-[1px]">
-            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-bold">Mobile Apps</span>
-            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-medium">&amp; Websites</span>
+            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-bold">
+              Mobile Apps
+            </span>
+            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-medium">
+              &amp; Websites
+            </span>
           </h1>
         </div>
       </section>
 
       {/* 2. Breadcrumbs */}
       <div className="w-full bg-white py-6 select-none border-b border-neutral-100">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] text-[#000] tracking-[1.5px] flex items-center gap-1 select-none">
-          <Link href="/what-we-brew" className="hover:text-[#ff9000] transition-colors">
+        <nav aria-label="Breadcrumb" className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] tracking-[1.5px] flex items-center gap-1 select-none">
+          <Link
+            href="/what-we-brew"
+            className="transition-colors"
+          >
             Our Expertise
           </Link>
           <Image
@@ -78,7 +104,10 @@ export default function MobileApplications() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <Link href="/our-expertise/web-development-services" className="hover:text-[#ff9000] transition-colors">
+          <Link
+            href="/our-expertise/web-development-services"
+            className="transition-colors"
+          >
             Web Development Services
           </Link>
           <Image
@@ -88,8 +117,10 @@ export default function MobileApplications() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <span className="text-[#ff9000] font-medium">Mobile Apps &amp; Websites</span>
-        </div>
+          <span aria-current="page" className="font-medium">
+            Mobile Apps &amp; Websites
+          </span>
+        </nav>
       </div>
 
       {/* 3. Bio Description Section */}
@@ -102,14 +133,18 @@ export default function MobileApplications() {
           </h2>
           <div className="font-libre text-[#16110f] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 font-light mx-auto text-justify md:text-center">
             <p>
-              Looking to create a custom mobile app or a mobile website? Native iOS/Android or Hybrid App?
+              Looking to create a custom mobile app or a mobile website? Native
+              iOS and Android apps or hybrid applications?
             </p>
             <p>
-              We develop to deliver the best performance &amp; experience. Our mobile strategies take into account your goals and target groups to develop the right content and tools, delivered on the right platforms and designed with the appropriate devices and screen sizes in mind. Our expertise with cross-platform frameworks and wrapping capacities, assure powerful user-centric mobile app experiences.
+              We develop to deliver the best performance &amp; experience. Our
+              mobile strategies take into account your goals and target groups
+              to develop the right content and tools, delivered on the right
+              platforms and designed with the appropriate devices and screen
+              sizes in mind. Our expertise with cross-platform frameworks and
+              development capabilities ensure; Have an idea for a mobile app?
             </p>
-            <p>
-              Have an idea for a mobile App? We&apos;d love to hear it!
-            </p>
+            <p>Have an idea for a mobile App? We&apos;d love to hear it!</p>
           </div>
         </div>
       </section>
@@ -122,7 +157,9 @@ export default function MobileApplications() {
         <div className="mx-auto relative z-10">
           <p className="font-sans text-[35px] w1281:text-[24px] w769:text-[18px] leading-relaxed tracking-wide text-gray-300 uppercase">
             <span className="font-sans font-bold text-white">Power is in</span>{" "}
-            <span className="text-[#ff9000] font-sans font-bold">your hands!</span>
+            <span className="text-[#ff9000] font-sans font-bold">
+              your hands!
+            </span>
           </p>
         </div>
       </section>
@@ -150,7 +187,8 @@ export default function MobileApplications() {
       <section className="w-full bg-[#16110f] py-24 select-none overflow-hidden relative">
         <div className="w-[90%] mx-auto px-4 relative">
           <h2 className="font-sans font-bold text-[42px] w769:text-[30px] text-white uppercase tracking-[2px] text-center mb-16">
-            <span className="font-sans font-light">Other Development</span> Services
+            <span className="font-sans font-light">Other Development</span>{" "}
+            Services
           </h2>
 
           <div className="relative w-full flex items-center px-12 w769:px-0">
@@ -188,28 +226,30 @@ export default function MobileApplications() {
                 1025: {
                   slidesPerView: 5,
                   spaceBetween: 40,
-                }
+                },
               }}
               className="w-full"
             >
-              {otherDevelopmentServices.concat(otherDevelopmentServices).map((service, index) => {
-                const IconComp = service.icon;
-                return (
-                  <SwiperSlide key={index}>
-                    <Link
-                      href={`/our-expertise/web-development-services/${service.slug}`}
-                      className="flex flex-col items-center justify-center text-center group cursor-pointer"
-                    >
-                      <div className="flex items-center justify-center text-[#ff9000] group-hover:text-white transition-colors duration-300 p-4 rounded-full border border-neutral-800 bg-neutral-900/40 w-[80px] h-[80px] mb-4">
-                        <IconComp className="w-[32px] h-[32px]" />
-                      </div>
-                      <span className="font-sans font-medium text-[17px] text-white group-hover:text-[#ff9000] tracking-wide leading-snug transition-colors duration-300 block max-w-[150px]">
-                        {service.title}
-                      </span>
-                    </Link>
-                  </SwiperSlide>
-                );
-              })}
+              {otherDevelopmentServices
+                .concat(otherDevelopmentServices)
+                .map((service, index) => {
+                  const IconComp = service.icon;
+                  return (
+                    <SwiperSlide key={index}>
+                      <Link
+                        href={`/our-expertise/web-development-services/${service.slug}`}
+                        className="flex flex-col items-center justify-center text-center group cursor-pointer"
+                      >
+                        <div className="flex items-center justify-center text-[#ff9000] group-hover:text-white transition-colors duration-300 p-4 rounded-full border border-neutral-800 bg-neutral-900/40 w-[80px] h-[80px] mb-4">
+                          <IconComp className="w-[32px] h-[32px]" />
+                        </div>
+                        <span className="font-sans font-medium text-[17px] text-white group-hover:text-[#ff9000] tracking-wide leading-snug transition-colors duration-300 block max-w-[150px]">
+                          {service.title}
+                        </span>
+                      </Link>
+                    </SwiperSlide>
+                  );
+                })}
             </Swiper>
 
             {/* Right Button */}
@@ -225,11 +265,14 @@ export default function MobileApplications() {
       </section>
 
       {/* 7. Beyond Development Section */}
-      <BeyondServicesCarousel currentCategory="web-development-services" titleHighlight="DEVELOPMENT" />
+      <BeyondServicesCarousel
+        currentCategory="web-development-services"
+        titleHighlight="DEVELOPMENT"
+      />
 
       {/* 8. CTA Let's Talk */}
       <ContactSection
-        title="Let's Build Your Mobile App"
+        title="Let's build a mobile-first future!"
         subtitle="Have an iOS, Android, or cross-platform mobile application idea? Let's connect over coffee."
         theme="dark"
       />

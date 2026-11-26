@@ -1,6 +1,7 @@
 import { Plus_Jakarta_Sans, Libre_Franklin } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import "./breadcrumbs.css";
 import AppLayoutShell from "./components/common/AppLayoutShell";
 import JsonLd from "./components/seo/JsonLd";
 import { organizationSchema, websiteSchema } from "../utils/seo";

@@ -215,8 +215,8 @@ export default function ProductionGalleryTemplate({
 
       {/* 2. Breadcrumbs */}
       <div className="w-full bg-white py-5 select-none border-b border-neutral-100">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] text-[#000] tracking-[1.5px] flex items-center flex-wrap gap-1 select-none">
-          <Link href="/what-we-brew" className="hover:text-[#ff9000] transition-colors">
+        <nav aria-label="Breadcrumb" className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] tracking-[1.5px] flex items-center flex-wrap gap-1 select-none">
+          <Link href="/what-we-brew" className="transition-colors">
             Our Expertise
           </Link>
           <Image
@@ -226,7 +226,7 @@ export default function ProductionGalleryTemplate({
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <Link href="/our-expertise/production-services" className="hover:text-[#ff9000] transition-colors">
+          <Link href="/our-expertise/production-services" className="transition-colors">
             Photography &amp; Video Production
           </Link>
           <Image
@@ -236,8 +236,8 @@ export default function ProductionGalleryTemplate({
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <span className="text-[#ff9000] font-medium">{client} Portfolio</span>
-        </div>
+          <span aria-current="page" className="font-medium">{client} Portfolio</span>
+        </nav>
       </div>
 
       {/* 3. Project Summary Info Section (Constrained Box) */}

@@ -68,7 +68,7 @@ export const leftColumnProjects = [
     slug: "digital-marketing-ugc-case-study-thanks-to-suhana",
     image: "/img/thanx__to__suhana.webp",
     title: "#ThanksToSuhana",
-    description: "To leverage User Generated Content...",
+    description: "To leverage user-generated content...",
   },
   {
     slug: "digital-marketing-case-study-paltan-sobat-aarti",
@@ -101,7 +101,7 @@ export const rightColumnProjects = [
     slug: "digital-marketing-case-study-kumar-resorts",
     image: "/img/case-studies/kumar-resorts/kumar-resorts-thumb-img.webp",
     title: "From Nostalgia to New Beginnings",
-    description: "For every Millennial in Mumbai and Pune...",
+    description: "For every millennial in Mumbai and Pune...",
   },
   {
     slug: "digital-marketing-case-study-patna-pirates",
@@ -112,7 +112,7 @@ export const rightColumnProjects = [
   {
     slug: "digital-marketing-case-study-puneri-paltan-branding",
     image: "/img/case-studies/puneri-paltan-branding/puneri-paltan-case-study-thumb.webp",
-    title: "Spirit of Pune Pride of Maharashtra",
+    title: "Spirit of Pune. Pride of Maharashtra.",
     description: "Carrying forward Maharashtra's Kabaddi legacy has been Puneri Paltan's...",
   },
   {

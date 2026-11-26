@@ -12,7 +12,10 @@ import {
   LuWrench,
 } from "react-icons/lu";
 import ProductionImageGallery from "@/app/our-expertise/[category]/components/ProductionImageGallery";
-import { generativeAiImageFolder, getAiBeyondImages } from "@/data/aiDetailImages";
+import {
+  generativeAiImageFolder,
+  getAiBeyondImages,
+} from "@/data/aiDetailImages";
 import AiServiceDetail from "./AiServiceDetail";
 
 const whatWeCreateItems = [
@@ -120,6 +123,7 @@ const batch1Items = [
   },
 ];
 
+const showPlaceholderWork = false;
 const batch2Items = [
   {
     id: "gen-7",
@@ -195,7 +199,8 @@ const otherAiServices = [
 const hero = {
   title: "GENERATIVE AI",
   subtitle: "Create worlds. Not just assets.",
-  description: "We use Generative AI to turn creative ideas into campaign imagery, visual worlds, key visuals and content systems designed to go further than a single execution.",
+  description:
+    "We use generative AI to turn creative ideas into campaign imagery, visual worlds, key visuals and content systems designed to go further than a single execution.",
   image: `${generativeAiImageFolder}/generative-ai-excellence-bg.webp`,
   buttonLabel: "START A PROJECT",
 };
@@ -203,13 +208,14 @@ const hero = {
 const intro = {
   title: "From one thought to many possibilities.",
   paragraphs: [
-    "Generative AI makes exploration almost limitless. But limitless output isn't the goal. We combine brand thinking, art direction and AI workflows to find the visual direction worth pursuing and then develop it into creative that can actually be used.",
+    "generative AI makes exploration almost limitless. But limitless output isn't the goal. We combine brand thinking, art direction and AI workflows to find the visual direction worth pursuing and then develop it into creative that can actually be used.",
   ],
 };
 
 const process = {
   title: "From possibility to precision.",
-  description: "A rigorous 6-stage generative pipeline ensuring brand consistency and pixel perfection.",
+  description:
+    "A rigorous 6-stage generative pipeline ensuring brand consistency and pixel perfection.",
   stages: pipelineStages,
 };
 
@@ -241,9 +247,17 @@ export default function GenerativeAi() {
       editorialImage={`${generativeAiImageFolder}/generative-ai-box-img.webp`}
       process={process}
       direction={direction}
-      gallery={<ProductionImageGallery items={batch1Items} additionalItems={batch2Items} showCaptions={false} />}
+      gallery={
+        <ProductionImageGallery
+          items={batch1Items}
+          additionalItems={showPlaceholderWork ? batch2Items : undefined}
+          showCaptions={false}
+        />
+      }
       related={otherAiServices}
-      relatedLinkArrow={<LuArrowRight aria-hidden="true" className="size-[18px]" />}
+      relatedLinkArrow={
+        <LuArrowRight aria-hidden="true" className="size-[18px]" />
+      }
       beyondImages={beyondImages}
       cta={cta}
     />

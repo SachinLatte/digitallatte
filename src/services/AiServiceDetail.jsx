@@ -135,14 +135,14 @@ export default function AiServiceDetail({
       />
 
       <div className={container}>
-        <nav className="py-8 font-libre text-[15px]/[19px] font-semibold text-[#181414] max-[481px]:py-5 max-[481px]:text-xs/[19px] max-[481px]:[&_img]:mx-1" aria-label="Breadcrumb">
+        <nav className="py-8 font-libre text-[15px]/[19px] font-semibold max-[481px]:py-5 max-[481px]:text-xs/[19px] max-[481px]:[&_img]:mx-1" aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center">
-            <li><Link href="/what-we-brew" className="hover:text-[#ff9000]">Our Expertise</Link></li>
+            <li><Link href="/what-we-brew">Our Expertise</Link></li>
             <li className="inline-flex items-center">
               <Image src={getAssetPath(breadcrumbArrow)} alt="" width={9} height={9} className="mx-2.5 size-[9px] shrink-0 object-contain" />
-              <Link href="/our-expertise/ai-excellence" className="hover:text-[#ff9000]">AI Excellence</Link>
+              <Link href="/our-expertise/ai-excellence">AI Excellence</Link>
             </li>
-            <li aria-current="page" className="inline-flex items-center font-normal text-[#ff9000]">
+            <li aria-current="page" className="inline-flex items-center font-normal">
               <Image src={getAssetPath(breadcrumbArrow)} alt="" width={9} height={9} className="mx-2.5 size-[9px] shrink-0 object-contain" />
               {title}
             </li>

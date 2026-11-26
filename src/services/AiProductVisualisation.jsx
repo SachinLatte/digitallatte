@@ -12,7 +12,10 @@ import {
   LuWand,
 } from "react-icons/lu";
 import ProductionImageGallery from "@/app/our-expertise/[category]/components/ProductionImageGallery";
-import { aiProductVisualisationImageFolder as imageFolder, getAiBeyondImages } from "@/data/aiDetailImages";
+import {
+  aiProductVisualisationImageFolder as imageFolder,
+  getAiBeyondImages,
+} from "@/data/aiDetailImages";
 import AiServiceDetail from "./AiServiceDetail";
 
 const whatWeCreateItems = [
@@ -120,6 +123,7 @@ const batch1Items = [
   },
 ];
 
+const showPlaceholderWork = false;
 const batch2Items = [
   {
     id: "prod-7",
@@ -195,7 +199,8 @@ const otherAiServices = [
 const hero = {
   title: "AI PRODUCT VISUALISATION",
   subtitle: "Put your product anywhere.",
-  description: "From perfect studio worlds to impossible landscapes, we create premium AI-powered product imagery designed for campaigns, social, ecommerce and digital content.",
+  description:
+    "From perfect studio worlds to impossible landscapes, we create premium AI-powered product imagery designed for campaigns, social, e-commerce and digital content.",
   image: `${imageFolder}/product-visualization-ai-excellence-bg.webp`,
   buttonLabel: "VISUALISE YOUR PRODUCT",
 };
@@ -211,7 +216,8 @@ const intro = {
 
 const process = {
   title: "Product first. Possibility second.",
-  description: "A meticulous 6-stage product rendering pipeline ensuring optical realism and brand precision.",
+  description:
+    "A meticulous 6-stage product rendering pipeline ensuring optical realism and brand precision.",
   stages: pipelineStages,
 };
 
@@ -220,7 +226,8 @@ const direction = {
   subtitle: "The product still has to be right.",
   lead: "A spectacular background means very little if the pack is wrong.",
   description: "Colour. Form. Branding. Label. Proportion. Material.",
-  conclusion: "We treat product accuracy as part of the creative - not something to fix as an afterthought.",
+  conclusion:
+    "We treat product accuracy as part of the creative - not something to fix as an afterthought.",
   image: `${imageFolder}/ai_service_video.jpg`,
   buttonLabel: "START A PROJECT",
 };
@@ -244,11 +251,17 @@ export default function AiProductVisualisation() {
       editorialImage={`${imageFolder}/product-visualization-ai-excellence-box-img.webp`}
       process={process}
       direction={direction}
-      gallery={<ProductionImageGallery items={batch1Items} additionalItems={batch2Items} />}
+      gallery={
+        <ProductionImageGallery
+          items={batch1Items}
+          additionalItems={showPlaceholderWork ? batch2Items : undefined}
+          showCaptions={false}
+        />
+      }
       related={otherAiServices}
-      showRelatedCaption
-      relatedCaptionLabel="EXPLORE SERVICE"
-      relatedLinkArrow={<LuArrowRight aria-hidden="true" className="size-[18px]" />}
+      relatedLinkArrow={
+        <LuArrowRight aria-hidden="true" className="size-[18px]" />
+      }
       beyondImages={beyondImages}
       cta={cta}
     />

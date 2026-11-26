@@ -8,6 +8,10 @@
   RewriteCond %{HTTPS} off
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Keep the deployment path when redirecting the previous logo service URL.
+  RewriteCond %{REQUEST_URI} ^(.*)/our-expertise/design-services/logo-designing/?$ [NC]
+  RewriteRule ^our-expertise/design-services/logo-designing/?$ %1/our-expertise/design-services/logo-design/ [R=308,L,NC]
+
   # Redirect trailing slash removal for clean URLs (except for directories)
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_URI} (.+)/$

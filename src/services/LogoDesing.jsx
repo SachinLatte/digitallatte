@@ -12,7 +12,7 @@ import {
   LuPrinter,
   LuShapes,
   LuChevronLeft,
-  LuChevronRight
+  LuChevronRight,
 } from "react-icons/lu";
 import ContactSection from "../app/components/common/ContactSection";
 import WorkShowcaseCarousel from "../app/components/ui/WorkShowcaseCarousel";
@@ -23,33 +23,66 @@ import "swiper/css";
 import { Autoplay } from "swiper/modules";
 
 const recentLogoWork = [
-  { title: "Logo Design 9", src: "/img/digital/social-meida-creatives/square-size/logo-9-big.webp" },
-  { title: "Logo Design 10", src: "/img/digital/social-meida-creatives/square-size/logo-10-big.webp" },
-  { title: "Logo Design 1", src: "/img/digital/social-meida-creatives/square-size/logo-1-small.webp" },
-  { title: "Logo Design 2", src: "/img/digital/social-meida-creatives/square-size/logo-2-small.webp" },
-  { title: "Logo Design 3", src: "/img/digital/social-meida-creatives/square-size/logo-3-small.webp" },
-  { title: "Logo Design 4", src: "/img/digital/social-meida-creatives/square-size/logo-4-small.webp" },
-  { title: "Logo Design 5", src: "/img/digital/social-meida-creatives/square-size/logo-5-small.webp" },
-  { title: "Logo Design 6", src: "/img/digital/social-meida-creatives/square-size/logo-6-small.webp" },
-  { title: "Logo Design 7", src: "/img/digital/social-meida-creatives/square-size/logo-7-small.webp" },
-  { title: "Logo Design 8", src: "/img/digital/social-meida-creatives/square-size/logo-8-small.webp" }
+  {
+    title: "Logo Design 9",
+    src: "/img/digital/social-meida-creatives/square-size/logo-9-big.webp",
+  },
+  {
+    title: "Logo Design 10",
+    src: "/img/digital/social-meida-creatives/square-size/logo-10-big.webp",
+  },
+  {
+    title: "Logo Design 1",
+    src: "/img/digital/social-meida-creatives/square-size/logo-1-small.webp",
+  },
+  {
+    title: "Logo Design 2",
+    src: "/img/digital/social-meida-creatives/square-size/logo-2-small.webp",
+  },
+  {
+    title: "Logo Design 3",
+    src: "/img/digital/social-meida-creatives/square-size/logo-3-small.webp",
+  },
+  {
+    title: "Logo Design 4",
+    src: "/img/digital/social-meida-creatives/square-size/logo-4-small.webp",
+  },
+  {
+    title: "Logo Design 5",
+    src: "/img/digital/social-meida-creatives/square-size/logo-5-small.webp",
+  },
+  {
+    title: "Logo Design 6",
+    src: "/img/digital/social-meida-creatives/square-size/logo-6-small.webp",
+  },
+  {
+    title: "Logo Design 7",
+    src: "/img/digital/social-meida-creatives/square-size/logo-7-small.webp",
+  },
+  {
+    title: "Logo Design 8",
+    src: "/img/digital/social-meida-creatives/square-size/logo-8-small.webp",
+  },
 ];
 
 const otherDesignServices = [
-  { slug: "user-experience", title: "User Experience Design", icon: LuLayoutGrid },
+  {
+    slug: "user-experience",
+    title: "User Experience Design",
+    icon: LuLayoutGrid,
+  },
   { slug: "brand-identity", title: "Brand Identity", icon: LuPenTool },
   { slug: "print-designs", title: "Print Design", icon: LuPrinter },
   { slug: "digital-designs", title: "Digital Design", icon: LuMonitor },
-  { slug: "logo-designing", title: "Logo Designing", icon: LuShapes }
+  { slug: "logo-design", title: "Logo Designing", icon: LuShapes },
 ];
 
-export default function LogoDesigning() {
+export default function LogoDesing() {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
   const swiperServicesRef = useRef(null);
 
   return (
     <main className="flex-grow flex flex-col w-full font-sans bg-white">
-
       {/* 1. Header Banner */}
       <section className="w-full bg-[#ececec] pt-32 pb-16 flex items-center justify-center min-h-[350px]">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto flex flex-row items-center gap-8 w769:gap-4 select-none">
@@ -61,16 +94,23 @@ export default function LogoDesigning() {
             className="w-[85px] h-[85px] object-contain flex-shrink-0 w769:w-[60px] w769:h-[60px]"
           />
           <h1 className="text-left leading-[1.5] uppercase tracking-[1px]">
-            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-bold">Logo</span>
-            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-medium">Design</span>
+            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-bold">
+              Logo
+            </span>
+            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-medium">
+              Design
+            </span>
           </h1>
         </div>
       </section>
 
       {/* 2. Breadcrumbs */}
       <div className="w-full bg-white py-6 select-none border-b border-neutral-100">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] text-[#000] tracking-[1.5px] flex items-center gap-1 select-none">
-          <Link href="/what-we-brew" className="hover:text-[#ff9000] transition-colors">
+        <nav aria-label="Breadcrumb" className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] tracking-[1.5px] flex items-center gap-1 select-none">
+          <Link
+            href="/what-we-brew"
+            className="transition-colors"
+          >
             Our Expertise
           </Link>
           <Image
@@ -80,7 +120,10 @@ export default function LogoDesigning() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <Link href="/our-expertise/design-services" className="hover:text-[#ff9000] transition-colors">
+          <Link
+            href="/our-expertise/design-services"
+            className="transition-colors"
+          >
             Design Services
           </Link>
           <Image
@@ -90,8 +133,8 @@ export default function LogoDesigning() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <span className="text-[#ff9000] font-medium">Logo Design</span>
-        </div>
+          <span aria-current="page" className="font-medium">Logo Design</span>
+        </nav>
       </div>
 
       {/* 3. Bio Description Section */}
@@ -100,17 +143,27 @@ export default function LogoDesigning() {
           <h2 className="font-sans text-[36px] w769:text-[24px] text-[#16110f] tracking-normal mb-8 leading-snug font-medium">
             <span>Your Brand Story</span>
             <br className="hidden sm:inline" />
-            <span> starts with your Logo</span>
+            <span> starts with your logo</span>
           </h2>
           <div className="font-libre text-[#16110f] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 font-light mx-auto text-justify md:text-center">
             <p>
-              Your Logo is a representational symbol of who or what you are. It is one of the most essential branding elements. It&apos;s the face of your company and distinctly communicates the company’s persona to your customers. It&apos;s also more often than not, your customer’s first impression of you and is how your customers recognise you.
+              Your Logo is a representational symbol of who or what you are. It
+              is one of the most essential branding elements. It's the face
+              of your company and distinctly communicates the company's persona
+              to your customers. It's also more often than not, your
+              customer's first impression of you and is how your customers
+              recognise you.
             </p>
             <p>
-              Designing an effective logo is not a quick or easy process. It requires research to ensure the final logo design delivers the right message. We ensure that your logo is timeless and has a unique concept that is striking and conveys your brand’s ideologies.
+              Designing an effective logo is not a quick or easy process. It
+              requires research to ensure the final logo design delivers the
+              right message. We ensure that your logo is timeless and has a
+              unique concept that is striking and conveys your brand's values
+              and personality.
             </p>
             <p>
-              Let&apos;s tell your brand story the way you want, with a new logo design.
+              Let&apos;s tell your brand story the way you want, with a new logo
+              design.
             </p>
           </div>
         </div>
@@ -124,7 +177,9 @@ export default function LogoDesigning() {
         <div className="mx-auto relative z-10">
           <p className="font-sans text-[35px] w1281:text-[24px] w769:text-[18px] leading-relaxed tracking-wide text-gray-300 uppercase">
             <span className="font-sans font-bold text-white">A Good Logo</span>{" "}
-            <span className="text-[#ff9000] font-sans font-bold">is an investment</span>
+            <span className="text-[#ff9000] font-sans font-bold">
+              is an investment
+            </span>
             <br />
             <span>for the</span>{" "}
             <span className="text-[#ff9000] font-sans font-bold">future.</span>
@@ -193,28 +248,30 @@ export default function LogoDesigning() {
                 1025: {
                   slidesPerView: 5,
                   spaceBetween: 40,
-                }
+                },
               }}
               className="w-full"
             >
-              {otherDesignServices.concat(otherDesignServices).map((service, index) => {
-                const IconComp = service.icon;
-                return (
-                  <SwiperSlide key={index}>
-                    <Link
-                      href={`/our-expertise/design-services/${service.slug}`}
-                      className="flex flex-col items-center justify-center text-center group cursor-pointer"
-                    >
-                      <div className="flex items-center justify-center text-[#ff9000] group-hover:text-white transition-colors duration-300 p-4 rounded-full border border-neutral-800 bg-neutral-900/40 w-[80px] h-[80px] mb-4">
-                        <IconComp className="w-[32px] h-[32px]" />
-                      </div>
-                      <span className="font-sans font-medium text-[17px] text-white group-hover:text-[#ff9000] tracking-wide leading-snug transition-colors duration-300 block max-w-[150px]">
-                        {service.title}
-                      </span>
-                    </Link>
-                  </SwiperSlide>
-                );
-              })}
+              {otherDesignServices
+                .concat(otherDesignServices)
+                .map((service, index) => {
+                  const IconComp = service.icon;
+                  return (
+                    <SwiperSlide key={index}>
+                      <Link
+                        href={`/our-expertise/design-services/${service.slug}`}
+                        className="flex flex-col items-center justify-center text-center group cursor-pointer"
+                      >
+                        <div className="flex items-center justify-center text-[#ff9000] group-hover:text-white transition-colors duration-300 p-4 rounded-full border border-neutral-800 bg-neutral-900/40 w-[80px] h-[80px] mb-4">
+                          <IconComp className="w-[32px] h-[32px]" />
+                        </div>
+                        <span className="font-sans font-medium text-[17px] text-white group-hover:text-[#ff9000] tracking-wide leading-snug transition-colors duration-300 block max-w-[150px]">
+                          {service.title}
+                        </span>
+                      </Link>
+                    </SwiperSlide>
+                  );
+                })}
             </Swiper>
 
             {/* Right Button */}
@@ -230,7 +287,10 @@ export default function LogoDesigning() {
       </section>
 
       {/* 7. Beyond Design Section */}
-      <BeyondServicesCarousel currentCategory="design-services" titleHighlight="DESIGN" />
+      <BeyondServicesCarousel
+        currentCategory="design-services"
+        titleHighlight="DESIGN"
+      />
 
       {/* 8. CTA Let's Talk */}
       <ContactSection

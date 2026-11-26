@@ -15,7 +15,7 @@ import {
   LuCoins,
   LuTarget,
   LuChevronLeft,
-  LuChevronRight
+  LuChevronRight,
 } from "react-icons/lu";
 import ContactSection from "../app/components/common/ContactSection";
 import BeyondServicesCarousel from "../app/components/common/BeyondServicesCarousel";
@@ -25,12 +25,32 @@ import "swiper/css";
 import { Autoplay } from "swiper/modules";
 
 const otherServices = [
-  { slug: "influencer-marketing", title: "Influencer & Celebrity Campaigns", icon: LuMegaphone },
-  { slug: "social-media-marketing", title: "Social Media Marketing", icon: LuThumbsUp },
+  {
+    slug: "influencer-marketing",
+    title: "Influencer & Celebrity Campaigns",
+    icon: LuMegaphone,
+  },
+  {
+    slug: "social-media-marketing",
+    title: "Social Media Marketing",
+    icon: LuThumbsUp,
+  },
   { slug: "seo", title: "Search Engine Optimization", icon: LuSearch },
-  { slug: "google-analytics", title: "Google Analytics & Reporting", icon: LuTrendingUp },
-  { slug: "digital-media-planning", title: "Digital Media Planning", icon: LuCoins },
-  { slug: "digital-strategy-consulting", title: "Digital Strategy Consulting", icon: LuTarget }
+  {
+    slug: "google-analytics",
+    title: "Google Analytics & Reporting",
+    icon: LuTrendingUp,
+  },
+  {
+    slug: "digital-media-planning",
+    title: "Digital Media Planning",
+    icon: LuCoins,
+  },
+  {
+    slug: "digital-strategy-consulting",
+    title: "Digital Strategy Consulting",
+    icon: LuTarget,
+  },
 ];
 
 export default function SeoServices() {
@@ -39,28 +59,61 @@ export default function SeoServices() {
 
   return (
     <main className="flex-grow flex flex-col w-full font-sans bg-white">
-
       {/* 1. Header Banner */}
       <section className="w-full bg-[#ececec] pt-32 pb-16 flex items-center justify-center min-h-[350px]">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto flex flex-row items-center gap-8 w769:gap-4 select-none">
           <div className="w-[85px] h-[85px] flex-shrink-0 flex items-center justify-center">
-            <svg viewBox="0 0 100 130" className="w-full h-full object-contain" fill="none">
-              <circle cx="50" cy="45" r="38" stroke="#ff9000" strokeWidth="6" fill="none" />
-              <circle cx="50" cy="45" r="28" stroke="#ff9000" strokeWidth="4" fill="none" />
-              <rect x="44" y="85" width="12" height="35" stroke="#ff9000" strokeWidth="4" fill="none" rx="2" />
+            <svg
+              viewBox="0 0 100 130"
+              className="w-full h-full object-contain"
+              fill="none"
+            >
+              <circle
+                cx="50"
+                cy="45"
+                r="38"
+                stroke="#ff9000"
+                strokeWidth="6"
+                fill="none"
+              />
+              <circle
+                cx="50"
+                cy="45"
+                r="28"
+                stroke="#ff9000"
+                strokeWidth="4"
+                fill="none"
+              />
+              <rect
+                x="44"
+                y="85"
+                width="12"
+                height="35"
+                stroke="#ff9000"
+                strokeWidth="4"
+                fill="none"
+                rx="2"
+              />
             </svg>
           </div>
           <h1 className="text-left leading-[1.5] uppercase tracking-[1px]">
-            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-medium">Search</span>
-            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-bold">Engine Optimisation</span>
+            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-medium">
+              Search
+            </span>
+            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-bold">
+              Engine Optimisation
+            </span>
           </h1>
         </div>
       </section>
 
       {/* 2. Breadcrumbs */}
       <div className="w-full bg-white py-6 select-none border-b border-neutral-100">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-bold text-[14px] text-[#000] tracking-[1.5px] flex items-center gap-1 select-none">
-          <Link href="/what-we-brew" className="hover:text-[#ff9000] transition-colors">
+        <nav aria-label="Breadcrumb" className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-bold text-[14px] tracking-[1.5px] flex items-center gap-1 select-none">
+          <Link
+            href="/what-we-brew"
+            className="transition-colors"
+          >
             Our Expertise
           </Link>
           <Image
@@ -70,7 +123,10 @@ export default function SeoServices() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <Link href="/our-expertise/digital-services" className="hover:text-[#ff9000] transition-colors">
+          <Link
+            href="/our-expertise/digital-services"
+            className="transition-colors"
+          >
             Digital Services
           </Link>
           <Image
@@ -80,8 +136,10 @@ export default function SeoServices() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <span className="text-[#ff9000] font-medium">Search Engine Optimisation</span>
-        </div>
+          <span aria-current="page" className="font-medium">
+            Search Engine Optimisation
+          </span>
+        </nav>
       </div>
 
       {/* 3. Bio Description Section */}
@@ -92,18 +150,20 @@ export default function SeoServices() {
           </h2>
           <div className="font-libre text-[#16110f] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 font-light mx-auto">
             <p>
-              If you regularly use Google then you&apos;ve probably realised that when you search for something you
-              don&apos;t typically scroll past the first page or even the first few results.
+              If you regularly use Google then you&apos;ve probably realised
+              that when you search for something you don&apos;t typically scroll
+              past the first page or even the first few results.
             </p>
             <p>
-              We specialise in developing search campaigns that deliver visibility, traffic, rankings & conversions.
-              With well-researched, strategic and brand specific Search Engine Optimization, we help resurrect your
-              brand and elevate your online presence. Be it Keyword research, On-page optimisation, Off-page optimisation,
-              Link building, Submissions or Content generation, we leave no stone unturned.
+              We specialise in developing search campaigns that deliver
+              visibility, traffic, rankings & conversions. With well-researched,
+              strategic and brand-specific Search Engine Optimization, we help
+              strengthen your brand's online presence and elevate your online
+              presence. Be it Keyword research, On-page optimisation, Off-page
+              optimisation, Link building, Submissions or Content generation, we
+              leave no stone unturned.
             </p>
-            <p>
-              Write to us, for a free SEO analysis of your website.
-            </p>
+            <p>Write to us for a free SEO analysis.</p>
           </div>
         </div>
       </section>
@@ -149,7 +209,7 @@ export default function SeoServices() {
                 1025: {
                   slidesPerView: 6,
                   spaceBetween: 40,
-                }
+                },
               }}
               className="w-full"
             >
@@ -185,7 +245,10 @@ export default function SeoServices() {
       </section>
 
       {/* 5. Beyond Digital Section */}
-      <BeyondServicesCarousel currentCategory="digital-services" titleHighlight="DIGITAL" />
+      <BeyondServicesCarousel
+        currentCategory="digital-services"
+        titleHighlight="DIGITAL"
+      />
 
       {/* 6. CTA Let's Talk Strategy */}
       <ContactSection

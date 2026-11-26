@@ -418,7 +418,7 @@ export const blogPosts = [
       },
       {
         "type": "paragraph",
-        "html": "Tell us your business goals and let's brew something together. Say Hello to the <a href=\"/contact-us\" class=\"text-[#ff9000] font-medium hover:underline\">best digital agency</a>."
+        "html": "Tell us about your business goals. Let's see what we can create together. Say Hello to the <a href=\"/contact-us\" class=\"text-[#ff9000] font-medium hover:underline\">best digital agency</a>."
       }
     ]
   },

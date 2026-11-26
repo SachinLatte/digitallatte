@@ -1,0 +1,14 @@
+nav[aria-label="Breadcrumb"] {
+  --breadcrumb-accent: #ff9000;
+  color: #181414;
+}
+
+nav[aria-label="Breadcrumb"] [aria-current="page"] {
+  color: var(--breadcrumb-accent);
+}
+
+@media (hover: hover) {
+  nav[aria-label="Breadcrumb"] a:hover {
+    color: var(--breadcrumb-accent);
+  }
+}

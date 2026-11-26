@@ -14,7 +14,7 @@ import {
   LuShoppingBag,
   LuLayers,
   LuChevronLeft,
-  LuChevronRight
+  LuChevronRight,
 } from "react-icons/lu";
 import ContactSection from "../app/components/common/ContactSection";
 import BeyondServicesCarousel from "../app/components/common/BeyondServicesCarousel";
@@ -24,13 +24,37 @@ import "swiper/css";
 import { Autoplay } from "swiper/modules";
 
 const otherServices = [
-  { slug: "social-media-marketing", title: "Social Media Marketing", icon: LuThumbsUp },
+  {
+    slug: "social-media-marketing",
+    title: "Social Media Marketing",
+    icon: LuThumbsUp,
+  },
   { slug: "seo", title: "Search Engine Optimization", icon: LuSearch },
-  { slug: "digital-media-planning", title: "Digital Media Planning", icon: LuCoins },
-  { slug: "amazon-enhanced-brand-content", title: "Enhanced Brand Content", icon: LuLayers },
-  { slug: "ecommerce-solutions", title: "Ecommerce Solutions", icon: LuShoppingBag },
-  { slug: "digital-strategy-consulting", title: "Digital Strategy Consulting", icon: LuTarget },
-  { slug: "google-analytics", title: "Google Analytics & Reporting", icon: LuTrendingUp }
+  {
+    slug: "digital-media-planning",
+    title: "Digital Media Planning",
+    icon: LuCoins,
+  },
+  {
+    slug: "amazon-enhanced-brand-content",
+    title: "Enhanced Brand Content",
+    icon: LuLayers,
+  },
+  {
+    slug: "ecommerce-solutions",
+    title: "Ecommerce Solutions",
+    icon: LuShoppingBag,
+  },
+  {
+    slug: "digital-strategy-consulting",
+    title: "Digital Strategy Consulting",
+    icon: LuTarget,
+  },
+  {
+    slug: "google-analytics",
+    title: "Google Analytics & Reporting",
+    icon: LuTrendingUp,
+  },
 ];
 
 export default function InfluencerMarketing() {
@@ -39,7 +63,6 @@ export default function InfluencerMarketing() {
 
   return (
     <main className="flex-grow flex flex-col w-full font-sans bg-white">
-
       {/* 1. Header Banner */}
       <section className="w-full bg-[#ececec] pt-32 pb-16 flex items-center justify-center min-h-[350px]">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto flex flex-row items-center gap-8 w769:gap-4 select-none">
@@ -51,16 +74,23 @@ export default function InfluencerMarketing() {
             className="w-[85px] h-[85px] object-contain flex-shrink-0 w769:w-[60px] w769:h-[60px]"
           />
           <h1 className="text-left leading-[1.5] uppercase tracking-[1px]">
-            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-medium">Influencer &amp;</span>
-            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-bold">Celebrity Campaigns</span>
+            <span className="font-sans block text-[38px] w1470:text-[28px] w1281:text-[24px] w769:text-[18px] text-[#181414] font-medium">
+              Influencer &{" "}
+            </span>
+            <span className="font-sans block text-[38px] w1470:text-[40px] w1281:text-[34px] w769:text-[24px] text-[#181414] -mt-1 font-bold">
+              Celebrity Campaigns
+            </span>
           </h1>
         </div>
       </section>
 
       {/* 2. Breadcrumbs */}
       <div className="w-full bg-white py-6 select-none border-b border-neutral-100">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] text-[#000] tracking-[1.5px] flex items-center gap-1 select-none">
-          <Link href="/what-we-brew" className="hover:text-[#ff9000] transition-colors">
+        <nav aria-label="Breadcrumb" className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-medium text-[14px] tracking-[1.5px] flex items-center gap-1 select-none">
+          <Link
+            href="/what-we-brew"
+            className="transition-colors"
+          >
             Our Expertise
           </Link>
           <Image
@@ -70,7 +100,10 @@ export default function InfluencerMarketing() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <Link href="/our-expertise/digital-services" className="hover:text-[#ff9000] transition-colors">
+          <Link
+            href="/our-expertise/digital-services"
+            className="transition-colors"
+          >
             Digital Services
           </Link>
           <Image
@@ -80,8 +113,10 @@ export default function InfluencerMarketing() {
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
           />
-          <span className="text-[#ff9000] font-medium">Influencer &amp; Celebrity</span>
-        </div>
+          <span aria-current="page" className="font-medium">
+            Influencer &amp; Celebrity
+          </span>
+        </nav>
       </div>
 
       {/* 3. Bio Description Section */}
@@ -94,13 +129,22 @@ export default function InfluencerMarketing() {
           </h2>
           <div className="font-libre text-[#16110f] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 font-light mx-auto text-justify md:text-center">
             <p>
-              Our extensive network of Instagrammers, YouTubers, bloggers and celebrities can be drawn up to act as brand ambassadors or to review new products or simply to uplift brand sentiment.
+              Our extensive network of Instagrammers, YouTubers, bloggers and
+              celebrities can collaborate with your brand as ambassadors or to
+              review new products or simply to uplift brand sentiment.
             </p>
             <p>
-              Not only do we bring in best performing influencers to match your requirements, we also execute and manage the outreach campaigns from start to finish, so that you can focus on what you do best. We deliver influencer marketing campaigns and strategies that inform, engage and entertain.
+              Not only do we bring in best-performing influencers to match your
+              requirements, we also execute and manage the outreach campaigns
+              from start to finish, so that you can focus on what you do best.
+              We deliver influencer marketing campaigns and strategies that
+              inform, engage and entertain.
             </p>
             <p>
-              Whether you&apos;re a brand looking to launch a new product, an agency managing multiple campaigns or you&apos;re an influencer looking for your next promotion, register with us today and start your journey here...
+              Whether you&apos;re a brand looking to launch a new product, an
+              agency managing multiple campaigns or you&apos;re an influencer
+              looking for your next promotion, register with us today and start
+              your journey here...
             </p>
           </div>
         </div>
@@ -148,7 +192,7 @@ export default function InfluencerMarketing() {
                 1025: {
                   slidesPerView: 6,
                   spaceBetween: 40,
-                }
+                },
               }}
               className="w-full"
             >
@@ -185,7 +229,10 @@ export default function InfluencerMarketing() {
       </section>
 
       {/* 5. Beyond Digital Section */}
-      <BeyondServicesCarousel currentCategory="digital-services" titleHighlight="DIGITAL" />
+      <BeyondServicesCarousel
+        currentCategory="digital-services"
+        titleHighlight="DIGITAL"
+      />
 
       {/* 6. CTA Let's Talk */}
       <ContactSection

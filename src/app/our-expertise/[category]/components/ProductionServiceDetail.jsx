@@ -50,11 +50,11 @@ export default function ProductionServiceDetail({ data }) {
       <div className={container}>
         <nav aria-label="Breadcrumb" className="py-6 font-libre text-sm">
           <ol className="flex flex-wrap items-center gap-2">
-            <li><Link href="/what-we-brew" className="hover:text-[#a85000]"><strong>Our</strong> Expertise</Link></li>
+            <li><Link href="/what-we-brew"><strong>Our</strong> Expertise</Link></li>
             <li aria-hidden="true"><LuChevronRight /></li>
-            <li><Link href="/our-expertise/production-services" className="hover:text-[#a85000]">Production</Link></li>
+            <li><Link href="/our-expertise/production-services">Production</Link></li>
             <li aria-hidden="true"><LuChevronRight /></li>
-            <li aria-current="page" className="text-[#a85000]">{data.breadcrumb || data.title}</li>
+            <li aria-current="page">{data.breadcrumb || data.title}</li>
           </ol>
         </nav>
         <section className="pb-14 text-center w769:pb-10">
