@@ -48,6 +48,8 @@ export default async function Page({ params }) {
     Object.keys(services).find((k) => k.toLowerCase() === category.toLowerCase()) || category;
 
   if (categoryKey === "production-services") {
+    const legacyService = services[categoryKey].find((item) => item.slug === service);
+    if (legacyService?.href) redirect(legacyService.href);
     if (Object.hasOwn(productionDetailPages, service)) redirect(`/our-expertise/production/${service}`);
     redirect("/our-expertise/production-services#photography-grid");
   }

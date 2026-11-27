@@ -149,11 +149,15 @@ export default function ThankYouPage() {
             <div className="say_hello_main_right w-full flex flex-col justify-center">
               <div className="thank_msg_body bg-[#1c1613] border border-neutral-800/80 p-8 sm:p-12 md:p-14 rounded-2xl w-full text-left shadow-2xl animate-[fadeIn_0.5s_ease-out]">
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#ff9000] mb-4 uppercase tracking-wider font-sans leading-snug">
-                  Thank you for getting in touch!
+                  {fromPage.includes("career") || fromPage.includes("submit-resume")
+                    ? "Thank you for your application!"
+                    : "Thank you for getting in touch!"}
                 </h2>
                 
                 <p className="text-neutral-300 text-base sm:text-lg leading-[1.8] font-libre font-light mb-6">
-                  We will get back to you soon. In the meantime,
+                  {fromPage.includes("career") || fromPage.includes("submit-resume")
+                    ? "Our talent team will review your profile and get in touch with you shortly. In the meantime,"
+                    : "We will get back to you soon. In the meantime,"}
                   <br />
                   you can explore our{" "}
                   <Link

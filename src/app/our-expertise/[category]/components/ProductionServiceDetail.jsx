@@ -2,13 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { LuCalendarCheck, LuCamera, LuChevronRight, LuClapperboard, LuClipboardCheck, LuDownload, LuImage, LuShoppingBag, LuSlidersHorizontal, LuVideo } from "react-icons/lu";
 import ContactSection from "@/app/components/common/ContactSection";
-import Button from "@/app/components/ui/Button";
 import RelatedServiceSpotlight from "@/app/components/ui/RelatedServiceSpotlight";
 import { ServiceEditorial, ServiceHero, ServiceProcess } from "@/app/components/ui/ServiceDetailSections";
 import { productionDetailPages, relatedProductionServices } from "@/data/productionDetailPages";
 import { getAssetPath } from "@/utils/assetPath";
 import ProductionBeyondServices from "./ProductionBeyondServices";
 import ProductionFaq from "./ProductionFaq";
+import ProductionImageGallery from "./ProductionImageGallery";
 import ProductionVideoGallery from "./ProductionVideoGallery";
 import StartProductionProject from "./StartProductionProject";
 
@@ -23,17 +23,18 @@ const relatedIcons = {
   "logo-reveal-videos": LuVideo,
   "digital-films": LuClapperboard,
   "product-explainer-videos": LuImage,
-  "2d-animation-video": LuVideo,
+  "2d-animation-videos": LuVideo,
   "ecommerce-photography": LuShoppingBag,
 };
 
 export default function ProductionServiceDetail({ data }) {
+  const project = { ...data.project, sourcePage: data.title, legacyEndpoint };
   const related = data.related.map((slug) => {
     const path = `/our-expertise/production/${slug}`;
     const Icon = relatedIcons[slug];
     return {
       ...relatedProductionServices[slug],
-      href: Object.hasOwn(productionDetailPages, slug) ? path : `https://digitallatte.in${path}`,
+      href: path,
       icon: <Icon aria-hidden="true" className="size-8" />,
     };
   });
@@ -44,7 +45,7 @@ export default function ProductionServiceDetail({ data }) {
         title={data.title}
         {...data.hero}
         mobileShade
-        action={<StartProductionProject {...data.project} sourcePage={data.title} legacyEndpoint={legacyEndpoint} buttonVariant="heroOutline" variant="light" />}
+        action={<StartProductionProject {...project} buttonVariant="heroOutline" />}
       />
 
       <div className={container}>
@@ -65,11 +66,11 @@ export default function ProductionServiceDetail({ data }) {
 
       <ServiceEditorial
         {...data.editorial}
-        heading={data.editorial.lines.map(([text, emphasis]) => (
-          <span key={text} className="block capitalize">{text} <strong className="text-[#ff9000]">{emphasis}</strong>.</span>
+        heading={data.editorial.lines.map(([text, emphasis, suffix = "."]) => (
+          <span key={text} className="block capitalize">{text} <strong className="text-[#ff9000]">{emphasis}</strong>{suffix}</span>
         ))}
       />
-      <ServiceProcess {...data.process} icons={processIcons} />
+      <ServiceProcess {...data.process} icons={processIcons} cardClassName="min-[1282px]:min-h-[200px]" />
 
       <section className="relative isolate overflow-hidden bg-[#08080a] py-16 text-white w769:py-12">
         <Image src={getAssetPath(data.direction.image)} alt="" fill sizes="100vw" className="-z-20 object-cover" />
@@ -77,12 +78,12 @@ export default function ProductionServiceDetail({ data }) {
         <div className={`${container} grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14`}>
           <div>
             <h2 className="mb-2.5 text-[38px] font-bold uppercase leading-tight tracking-[1.5px] w769:text-[26px]">{data.direction.title}</h2>
-            <p className="mb-5 text-[26px] font-bold uppercase leading-tight tracking-[1px] text-[#ff9000] w769:text-[19px]">{data.direction.subtitle}</p>
+            {data.direction.subtitle && <p className="mb-5 text-[26px] font-bold uppercase leading-tight tracking-[1px] text-[#ff9000] w769:text-[19px]">{data.direction.subtitle}</p>}
             <div aria-hidden="true" className="h-[3px] w-[50px] rounded bg-[#ff9000]" />
           </div>
           <div>
             <p className="mb-6 font-libre text-[19px] font-semibold leading-relaxed w769:text-base">{data.direction.description}</p>
-            <Button href="/contact-us" variant="orangeOutline" className={projectButton}>Start a Project</Button>
+            <StartProductionProject {...project} buttonClassName={projectButton} />
           </div>
         </div>
       </section>
@@ -90,11 +91,15 @@ export default function ProductionServiceDetail({ data }) {
       <section className="py-20 w769:py-12" aria-labelledby="detail-recent-work">
         <div className={container}>
           <h2 id="detail-recent-work" className={`${heading} mb-10 text-center`}><strong>Recent</strong> Work</h2>
-          <ProductionVideoGallery items={data.videos} />
+          {data.images ? (
+            <ProductionImageGallery items={data.images} showCaptions={false} />
+          ) : (
+            <ProductionVideoGallery items={data.videos ?? productionDetailPages["concept-shoot"].videos} />
+          )}
         </div>
       </section>
 
-      <RelatedServiceSpotlight title="Production Services" items={related} showCaption={false} />
+      <RelatedServiceSpotlight title="Other Production Services" items={related} showCaption={false} />
       <ProductionFaq items={data.faqs} />
       <ProductionBeyondServices
         categories={["web-development-services", "digital-services", "production-services", "design-services"]}

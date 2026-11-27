@@ -1,6 +1,6 @@
 "use client";
 
-import { getAssetPath } from "../../../utils/assetPath";
+import { careerAttachments, getCareerAttachmentError, submitCareerApplication } from "../../../utils/careerApplication";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
@@ -35,12 +35,12 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === "Escape" && isOpen) {
-        onClose();
+        if (!isSubmitting) onClose();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, isSubmitting, onClose]);
 
   // Prevent scroll of body when modal is open
   useEffect(() => {
@@ -66,7 +66,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
 
   const handleNameChange = (e) => {
     // Restrict name to letters and spaces, numbers not allowed
-    const val = e.target.value.replace(/[^a-zA-Z\s.-]/g, "");
+    const val = e.target.value.replace(/[^\p{L}\p{M} .’'-]/gu, "");
     setFormData((prev) => ({ ...prev, name: val }));
     if (errors.name) {
       setErrors((prev) => ({ ...prev, name: "" }));
@@ -84,69 +84,39 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
 
   const handlePhotoChange = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      const isJpg =
-        file.type === "image/jpeg" ||
-        file.name.toLowerCase().endsWith(".jpg") ||
-        file.name.toLowerCase().endsWith(".jpeg");
+    if (!file) return;
 
-      if (!isJpg) {
-        setErrors((prev) => ({ ...prev, photo: "Photo must be in JPG/JPEG format" }));
-        return;
-      }
-
-      if (file.size > 1024 * 1024) {
-        setErrors((prev) => ({ ...prev, photo: "Photo size must be below 1 MB" }));
-        return;
-      }
-
-      setFormData((prev) => ({ ...prev, photo: file }));
-      setPhotoName(file.name);
-
-      // Generate image preview
+    const error = getCareerAttachmentError(file, careerAttachments.photo);
+    if (error) e.target.value = "";
+    setFormData((prev) => ({ ...prev, photo: error ? null : file }));
+    setPhotoName(error ? "" : file.name);
+    setPhotoPreview(null);
+    setErrors((prev) => ({ ...prev, photo: error }));
+    if (!error) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        setPhotoPreview(reader.result);
+        if (e.target.files[0] === file) setPhotoPreview(reader.result);
       };
       reader.readAsDataURL(file);
-
-      if (errors.photo) {
-        setErrors((prev) => ({ ...prev, photo: "" }));
-      }
     }
   };
 
   const handleResumeChange = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      const isPdf =
-        file.type === "application/pdf" ||
-        file.name.toLowerCase().endsWith(".pdf");
+    if (!file) return;
 
-      if (!isPdf) {
-        setErrors((prev) => ({ ...prev, resume: "Resume must be in PDF format" }));
-        return;
-      }
-
-      if (file.size > 5 * 1024 * 1024) {
-        setErrors((prev) => ({ ...prev, resume: "Resume size must be below 5 MB" }));
-        return;
-      }
-
-      setFormData((prev) => ({ ...prev, resume: file }));
-      setResumeName(file.name);
-      if (errors.resume) {
-        setErrors((prev) => ({ ...prev, resume: "" }));
-      }
-    }
+    const error = getCareerAttachmentError(file, careerAttachments.resume);
+    if (error) e.target.value = "";
+    setFormData((prev) => ({ ...prev, resume: error ? null : file }));
+    setResumeName(error ? "" : file.name);
+    setErrors((prev) => ({ ...prev, resume: error }));
   };
 
   const validateForm = () => {
     const newErrors = {};
-    if (!formData.name.trim()) {
-      newErrors.name = "Name is required";
-    } else if (/[0-9]/.test(formData.name)) {
-      newErrors.name = "Numbers are not allowed in the name";
+    const name = formData.name.trim();
+    if (name.length < 2 || name.length > 50 || !/\p{L}/u.test(name)) {
+      newErrors.name = "Enter a name with 2 to 50 characters.";
     }
 
     if (!formData.mobile.trim()) {
@@ -157,13 +127,13 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
 
     if (!formData.email.trim()) {
       newErrors.email = "Email is required";
-    } else if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(formData.email)) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       newErrors.email = "Invalid email format";
     }
 
     if (!formData.openingId) newErrors.openingId = "Please select an opening";
-    if (!formData.photo) newErrors.photo = "Photo attachment is required";
-    if (!formData.resume) newErrors.resume = "Resume attachment is required";
+    if (!formData.photo) newErrors.photo = errors.photo || "Photo attachment is required";
+    if (!formData.resume) newErrors.resume = errors.resume || "Resume attachment is required";
     if (!formData.message.trim()) newErrors.message = "Message is required";
 
     setErrors(newErrors);
@@ -172,6 +142,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
     if (!validateForm()) return;
 
     setIsSubmitting(true);
@@ -193,40 +164,34 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
         data.append("resume", formData.resume);
       }
 
-      const res = await fetch("/api/careers/apply", {
-        method: "POST",
-        body: data,
-      });
-
-      const json = await res.json();
-
-      if (!res.ok || !json.success) {
-        setErrors((prev) => ({
-          ...prev,
-          server: json.message || "Failed to submit application. Please try again.",
-        }));
-      } else {
-        onClose();
-        if (typeof window !== "undefined") {
-          sessionStorage.setItem("thank_you_from", pathname || `/careers/${formData.openingId}`);
-        }
-        router.push("/thank-you");
+      const message = await submitCareerApplication(data);
+      if (message) {
+        setErrors({ server: message });
+        setIsSubmitting(false);
+        return;
       }
-    } catch (err) {
-      console.error(err);
-      setErrors((prev) => ({
-        ...prev,
-        server: "Network error. Please try again later.",
-      }));
-    } finally {
+    } catch {
+      setErrors({ server: "Network error. Please check your connection and try again." });
       setIsSubmitting(false);
+      return;
     }
+
+    try {
+      sessionStorage.setItem("thank_you_from", pathname || "/careers");
+    } catch {
+      // The confirmation page can fall back to its default return link.
+    }
+    onClose();
+    router.push("/thank-you");
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-[fadeIn_0.2s_ease-out]">
       {/* Modal Container */}
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Job application"
         className="bg-white text-[#16110f] rounded-2xl w-full max-w-lg shadow-2xl relative flex flex-col max-h-[90vh] animate-[scaleIn_0.25s_ease-out]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -234,6 +199,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
         <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-100">
           <button
             onClick={onClose}
+            disabled={isSubmitting}
             className="text-neutral-400 hover:text-neutral-700 transition p-1.5 rounded-full hover:bg-neutral-100 cursor-pointer"
             aria-label="Close modal"
           >
@@ -242,7 +208,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
         </div>
 
         {/* Scrollable Form Body */}
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-6 font-sans">
+        <form method="post" noValidate onSubmit={handleSubmit} aria-busy={isSubmitting} className="flex-1 overflow-y-auto p-6 space-y-6 font-sans">
           {/* Name Field */}
           <div className="relative">
             <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-1.5 select-none">
@@ -255,13 +221,16 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
               <input
                 type="text"
                 name="name"
+                aria-label="Full name"
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? "JobApplicationModal-name-error" : undefined}
                 value={formData.name}
                 onChange={handleNameChange}
                 placeholder="John Doe"
                 className={`w-full bg-neutral-50 hover:bg-neutral-100/50 focus:bg-white text-sm pl-11 pr-4 py-3 rounded-xl border ${errors.name ? 'border-red-500 focus:ring-red-200' : 'border-neutral-200 focus:ring-[#ff9000]/20'} outline-none focus:ring-4 focus:border-[#ff9000] transition duration-200`}
               />
             </div>
-            {errors.name && <span className="text-red-500 text-xs mt-1 block font-libre">{errors.name}</span>}
+            {errors.name && <span id="JobApplicationModal-name-error" role="alert" className="text-red-500 text-xs mt-1 block font-libre">{errors.name}</span>}
           </div>
 
           {/* Contact Details Grid */}
@@ -278,6 +247,9 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
                 <input
                   type="text"
                   name="mobile"
+                  aria-label="Mobile number"
+                  aria-invalid={Boolean(errors.mobile)}
+                  aria-describedby={errors.mobile ? "JobApplicationModal-mobile-error" : undefined}
                   maxLength={10}
                   value={formData.mobile}
                   onChange={handleMobileChange}
@@ -285,7 +257,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
                   className={`w-full bg-neutral-50 hover:bg-neutral-100/50 focus:bg-white text-sm pl-11 pr-4 py-3 rounded-xl border ${errors.mobile ? 'border-red-500 focus:ring-red-200' : 'border-neutral-200 focus:ring-[#ff9000]/20'} outline-none focus:ring-4 focus:border-[#ff9000] transition duration-200`}
                 />
               </div>
-              {errors.mobile && <span className="text-red-500 text-xs mt-1 block font-libre">{errors.mobile}</span>}
+              {errors.mobile && <span id="JobApplicationModal-mobile-error" role="alert" className="text-red-500 text-xs mt-1 block font-libre">{errors.mobile}</span>}
             </div>
 
             {/* Email Field */}
@@ -300,13 +272,16 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
                 <input
                   type="email"
                   name="email"
+                  aria-label="Email address"
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? "JobApplicationModal-email-error" : undefined}
                   value={formData.email}
                   onChange={handleInputChange}
                   placeholder="john@example.com"
                   className={`w-full bg-neutral-50 hover:bg-neutral-100/50 focus:bg-white text-sm pl-11 pr-4 py-3 rounded-xl border ${errors.email ? 'border-red-500 focus:ring-red-200' : 'border-neutral-200 focus:ring-[#ff9000]/20'} outline-none focus:ring-4 focus:border-[#ff9000] transition duration-200`}
                 />
               </div>
-              {errors.email && <span className="text-red-500 text-xs mt-1 block font-libre">{errors.email}</span>}
+              {errors.email && <span id="JobApplicationModal-email-error" role="alert" className="text-red-500 text-xs mt-1 block font-libre">{errors.email}</span>}
             </div>
           </div>
 
@@ -321,6 +296,9 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
               </span>
               <select
                 name="openingId"
+                aria-label="Select position"
+                aria-invalid={Boolean(errors.openingId)}
+                aria-describedby={errors.openingId ? "JobApplicationModal-openingId-error" : undefined}
                 value={formData.openingId}
                 onChange={handleInputChange}
                 className={`w-full bg-neutral-50 hover:bg-neutral-100/50 focus:bg-white text-sm pl-11 pr-4 py-3 rounded-xl border ${errors.openingId ? 'border-red-500 focus:ring-red-200' : 'border-neutral-200 focus:ring-[#ff9000]/20'} outline-none focus:ring-4 focus:border-[#ff9000] appearance-none transition duration-200 cursor-pointer`}
@@ -334,7 +312,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
               </select>
               <span className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none border-l-4 border-r-4 border-t-4 border-transparent border-t-neutral-500 w-0 h-0"></span>
             </div>
-            {errors.openingId && <span className="text-red-500 text-xs mt-1 block font-libre">{errors.openingId}</span>}
+            {errors.openingId && <span id="JobApplicationModal-openingId-error" role="alert" className="text-red-500 text-xs mt-1 block font-libre">{errors.openingId}</span>}
           </div>
 
           {/* Document Attachments Grid */}
@@ -344,13 +322,16 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
               <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-1.5 select-none">
                 Photo Attachment*
               </label>
-              <div className="relative">
+              <div className="relative focus-within:ring-2 focus-within:ring-[#ff9000] rounded-xl">
                 <input
                   type="file"
                   id="photo-upload"
-                  accept=".jpg,.jpeg,image/jpeg"
+                  aria-label="Photo attachment"
+                  aria-invalid={Boolean(errors.photo)}
+                  aria-describedby={errors.photo ? "JobApplicationModal-photo-error" : undefined}
+                  accept=".jpg,.jpeg,image/jpeg,image/pjpeg"
                   onChange={handlePhotoChange}
-                  className="hidden"
+                  className="sr-only"
                 />
                 <label
                   htmlFor="photo-upload"
@@ -379,7 +360,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
                   )}
                 </label>
               </div>
-              {errors.photo && <span className="text-red-500 text-xs mt-1 block font-libre">{errors.photo}</span>}
+              {errors.photo && <span id="JobApplicationModal-photo-error" role="alert" className="text-red-500 text-xs mt-1 block font-libre">{errors.photo}</span>}
             </div>
 
             {/* Resume Attachment */}
@@ -387,13 +368,16 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
               <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-1.5 select-none">
                 Resume Attachment*
               </label>
-              <div className="relative">
+              <div className="relative focus-within:ring-2 focus-within:ring-[#ff9000] rounded-xl">
                 <input
                   type="file"
                   id="resume-upload"
-                  accept=".pdf,application/pdf"
+                  aria-label="Resume attachment"
+                  aria-invalid={Boolean(errors.resume)}
+                  aria-describedby={errors.resume ? "JobApplicationModal-resume-error" : undefined}
+                  accept=".pdf,application/pdf,application/x-pdf"
                   onChange={handleResumeChange}
-                  className="hidden"
+                  className="sr-only"
                 />
                 <label
                   htmlFor="resume-upload"
@@ -415,7 +399,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
                   )}
                 </label>
               </div>
-              {errors.resume && <span className="text-red-500 text-xs mt-1 block font-libre">{errors.resume}</span>}
+              {errors.resume && <span id="JobApplicationModal-resume-error" role="alert" className="text-red-500 text-xs mt-1 block font-libre">{errors.resume}</span>}
             </div>
           </div>
 
@@ -430,6 +414,10 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
               </span>
               <textarea
                 name="message"
+                aria-label="Your message"
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? "JobApplicationModal-message-error" : undefined}
+                maxLength={5000}
                 rows={4}
                 value={formData.message}
                 onChange={handleInputChange}
@@ -437,8 +425,12 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
                 className={`w-full bg-neutral-50 hover:bg-neutral-100/50 focus:bg-white text-sm pl-11 pr-4 py-3 rounded-xl border ${errors.message ? 'border-red-500 focus:ring-red-200' : 'border-neutral-200 focus:ring-[#ff9000]/20'} outline-none focus:ring-4 focus:border-[#ff9000] resize-none transition duration-200`}
               />
             </div>
-            {errors.message && <span className="text-red-500 text-xs mt-1 block font-libre">{errors.message}</span>}
+            {errors.message && <span id="JobApplicationModal-message-error" role="alert" className="text-red-500 text-xs mt-1 block font-libre">{errors.message}</span>}
           </div>
+
+          {errors.server && (
+            <p role="alert" className="text-sm font-medium text-red-700">{errors.server}</p>
+          )}
 
           {/* Submit Action */}
           <div className="flex items-center justify-start gap-3 select-none">

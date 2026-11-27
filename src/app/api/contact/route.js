@@ -1,8 +1,8 @@
-import { NextResponse } from "next/server";
-import { connectToDatabase } from "../../../lib/mongodb";
-import ContactSubmission from "../../../models/ContactSubmission";
-import { DUMMY_CONTACTS } from "../../../data/dummyLeads";
-import { sendContactAutoReply } from "../../../lib/email";
+import { NextResponse } from "next/server.js";
+import { connectToDatabase } from "../../../lib/mongodb.js";
+import ContactSubmission from "../../../models/ContactSubmission.js";
+import { DUMMY_CONTACTS } from "../../../data/dummyLeads.js";
+import { sendContactAutoReply, sendContactAdminNotification } from "../../../lib/email.js";
 
 if (!global._fallbackContacts) {
   global._fallbackContacts = [...DUMMY_CONTACTS];
@@ -68,6 +68,11 @@ export async function POST(req) {
     // Dispatch auto-reply email to submitter
     sendContactAutoReply(contactData.name, contactData.email).catch((err) => {
       console.error("[Contact Auto-Reply Error]:", err.message);
+    });
+
+    // Dispatch notification email to Digital Latte Admin
+    sendContactAdminNotification(contactData).catch((err) => {
+      console.error("[Contact Admin Notification Error]:", err.message);
     });
 
     return NextResponse.json(

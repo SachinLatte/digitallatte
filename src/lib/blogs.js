@@ -76,18 +76,16 @@ export async function getBlogPosts({ status = "published", search = "", limit = 
       ];
     }
 
-    let q = BlogPost.find(query).sort({ createdAt: -1 });
+    let q = BlogPost.find(query).sort({ createdAt: -1, _id: 1 });
     if (limit > 0) {
       q = q.skip((page - 1) * limit).limit(limit);
     }
 
     const posts = await q.lean();
-    if (posts && posts.length > 0) {
-      return posts.map((p) => ({
-        ...p,
-        _id: p._id.toString(),
-      }));
-    }
+    return posts.map((p) => ({
+      ...p,
+      _id: p._id.toString(),
+    }));
   } catch (err) {
     console.warn("[getBlogPosts] Falling back to memory/static:", err.message);
   }
@@ -115,23 +113,21 @@ export async function getBlogPosts({ status = "published", search = "", limit = 
 export async function getBlogPostBySlug(slug) {
   if (!slug) return null;
 
-  const cleanSlug = decodeURIComponent(slug).replace(/^\/+|\/+$/g, "").trim().toLowerCase();
+  const cleanSlug = slug.replace(/^\/+|\/+$/g, "").trim().toLowerCase();
+  if (!cleanSlug) return null;
+  const escapedSlug = cleanSlug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
   try {
     await connectToDatabase();
     await ensureBlogsSeeded();
     const post = await BlogPost.findOne({
+      status: "published",
       $or: [
         { slug: cleanSlug },
-        { slug: { $regex: `^${cleanSlug}$`, $options: "i" } },
+        { slug: { $regex: `^${escapedSlug}$`, $options: "i" } },
       ],
     }).lean();
-    if (post) {
-      return {
-        ...post,
-        _id: post._id.toString(),
-      };
-    }
+    return post ? { ...post, _id: post._id.toString() } : null;
   } catch (err) {
     console.warn("[getBlogPostBySlug] Falling back to memory/static:", err.message);
   }
@@ -139,8 +135,9 @@ export async function getBlogPostBySlug(slug) {
   return (
     global._fallbackBlogs.find(
       (p) =>
-        (p.slug && p.slug.toLowerCase() === cleanSlug) ||
-        (p._id && p._id.toString().toLowerCase() === cleanSlug)
+        (p.status || "published").toLowerCase() === "published" &&
+        (p.slug?.toLowerCase() === cleanSlug ||
+          p._id?.toString().toLowerCase() === cleanSlug)
     ) || null
   );
 }
@@ -150,12 +147,12 @@ export async function getAllBlogSlugs() {
     await connectToDatabase();
     await ensureBlogsSeeded();
     const posts = await BlogPost.find({ status: "published" }, { slug: 1 }).lean();
-    if (posts && posts.length > 0) {
-      return posts.map((p) => ({ slug: p.slug }));
-    }
+    return posts.map((p) => ({ slug: p.slug }));
   } catch (err) {
     console.warn("[getAllBlogSlugs] Falling back to memory/static:", err.message);
   }
 
-  return global._fallbackBlogs.map((post) => ({ slug: post.slug }));
+  return global._fallbackBlogs
+    .filter((post) => (post.status || "published").toLowerCase() === "published")
+    .map((post) => ({ slug: post.slug }));
 }

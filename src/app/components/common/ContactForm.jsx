@@ -67,7 +67,7 @@ export default function ContactForm({ sourcePage = "Contact Us", submitLabel = "
       const useLegacyEndpoint = legacyEndpoint && (host === "digitallatte.in" || host === "www.digitallatte.in");
       const res = useLegacyEndpoint
         ? await fetch(legacyEndpoint, { method: "POST", body: new URLSearchParams(formData) })
-        : await fetch(legacyEndpoint ? getAssetPath("/api/contact/") : "/api/contact", {
+        : await fetch(getAssetPath("/api/contact"), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ ...formData, sourcePage }),

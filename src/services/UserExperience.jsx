@@ -8,7 +8,6 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import {
   LuPenTool,
   LuMonitor,
-  LuLayoutGrid,
   LuPrinter,
   LuShapes,
   LuChevronLeft,
@@ -53,11 +52,6 @@ const recentWorkWebsites = [
 const otherDesignServices = [
   { slug: "brand-identity", title: "Brand Identity", icon: LuPenTool },
   { slug: "digital-designs", title: "Digital Design", icon: LuMonitor },
-  {
-    slug: "user-experience",
-    title: "User Experience Design",
-    icon: LuLayoutGrid,
-  },
   { slug: "print-designs", title: "Print Design", icon: LuPrinter },
   { slug: "logo-design", title: "Logo Design", icon: LuShapes },
 ];

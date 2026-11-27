@@ -1,6 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
@@ -11,6 +16,20 @@ import ContactSection from "../../../components/common/ContactSection";
 const BeyondServicesCarousel = dynamic(
   () => import("../../../components/common/BeyondServicesCarousel"),
 );
+
+const mobileCaseStudiesQuery = "(width < 992px)";
+
+function subscribeToCaseStudiesViewport(onChange) {
+  const viewport = window.matchMedia(mobileCaseStudiesQuery);
+  viewport.addEventListener("change", onChange);
+  return () => viewport.removeEventListener("change", onChange);
+}
+
+function isMobileCaseStudiesViewport() {
+  return window.matchMedia(mobileCaseStudiesQuery).matches;
+}
+
+const isMobileCaseStudiesServer = () => false;
 
 const caseStudiesData = [
   {
@@ -338,7 +357,12 @@ const faqCol2 = [
 
 export default function AiExcellenceServices() {
   const sectionRef = useRef(null);
-  const mobileContainerRef = useRef(null);
+  const slidesRef = useRef(null);
+  const isMobile = useSyncExternalStore(
+    subscribeToCaseStudiesViewport,
+    isMobileCaseStudiesViewport,
+    isMobileCaseStudiesServer,
+  );
   const [activeSlide, setActiveSlide] = useState(0);
   const [openFaqs, setOpenFaqs] = useState([null, null]);
 
@@ -352,9 +376,8 @@ export default function AiExcellenceServices() {
   };
 
   const scrollToSlide = (index) => {
-    const isMobile = window.innerWidth < 992;
-    if (isMobile && mobileContainerRef.current) {
-      const container = mobileContainerRef.current;
+    if (isMobile && slidesRef.current) {
+      const container = slidesRef.current;
       const target = container.children[index];
       if (target) {
         container.scrollTo({
@@ -389,37 +412,24 @@ export default function AiExcellenceServices() {
 
   // Desktop Stacked Scroll Animation (Exact logic matching live reference)
   useEffect(() => {
-    const section =
-      sectionRef.current || document.getElementById("ai-case-studies");
-    if (!section) return;
+    const section = sectionRef.current;
+    if (
+      isMobile ||
+      !section ||
+      !slidesRef.current ||
+      isMobileCaseStudiesViewport()
+    )
+      return;
 
-    const dots = section.querySelectorAll(".ai-case-dot");
-    const steps = section.querySelectorAll(".ai-case-step");
+    const steps = Array.from(slidesRef.current.children, (step) => ({
+      step,
+      media: step.querySelector(".ai-case-step-media"),
+      content: step.querySelector(".ai-case-step-content"),
+    }));
     const numSlides = steps.length;
     let currentActive = -1;
 
     function update() {
-      const isMobile = window.innerWidth < 992;
-      if (isMobile) {
-        currentActive = -1;
-        steps.forEach(function (step) {
-          step.classList.remove("past", "future");
-          step.classList.add("active");
-          const media = step.querySelector(".ai-case-step-media");
-          const content = step.querySelector(".ai-case-step-content");
-          if (media) {
-            media.style.transform = "";
-            media.style.opacity = "";
-            media.style.zIndex = "";
-          }
-          if (content) {
-            content.style.transform = "";
-            content.style.opacity = "";
-          }
-        });
-        return;
-      }
-
       const rect = section.getBoundingClientRect();
       const sectionHeight = section.offsetHeight;
       const windowHeight = window.innerHeight;
@@ -429,10 +439,8 @@ export default function AiExcellenceServices() {
       const rawProgress = Math.max(0, Math.min(1, scrolled / totalScrollable));
       const floatIndex = rawProgress * (numSlides - 1);
 
-      steps.forEach(function (step, i) {
+      steps.forEach(function ({ step, media, content }, i) {
         const diff = i - floatIndex;
-        const media = step.querySelector(".ai-case-step-media");
-        const content = step.querySelector(".ai-case-step-content");
 
         // 3D Media Stack Animation (Exact Live Formula)
         if (media) {
@@ -462,7 +470,6 @@ export default function AiExcellenceServices() {
         }
 
         step.style.pointerEvents = Math.abs(diff) < 0.4 ? "auto" : "none";
-        step.classList.toggle("active", Math.abs(diff) < 0.5);
       });
 
       const currentSlide = Math.min(
@@ -472,9 +479,6 @@ export default function AiExcellenceServices() {
       if (currentSlide !== currentActive) {
         currentActive = currentSlide;
         setActiveSlide(currentSlide);
-        dots.forEach(function (dot, idx) {
-          dot.classList.toggle("active", idx === currentSlide);
-        });
       }
     }
 
@@ -489,25 +493,30 @@ export default function AiExcellenceServices() {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
-    if (window.lenis) {
-      window.lenis.on("scroll", onScroll);
-    }
+    const lenis = window.lenis;
+    lenis?.on("scroll", onScroll);
     update();
 
     return () => {
       if (animationFrame !== null) cancelAnimationFrame(animationFrame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      if (window.lenis) {
-        window.lenis.off("scroll", onScroll);
-      }
+      lenis?.off("scroll", onScroll);
+      steps.forEach(({ step, media, content }) => {
+        step.style.pointerEvents = "";
+        media.style.transform = "";
+        media.style.opacity = "";
+        media.style.zIndex = "";
+        content.style.transform = "";
+        content.style.opacity = "";
+      });
     };
-  }, []);
+  }, [isMobile]);
 
   // Mobile Autoplay Carousel
   useEffect(() => {
-    const container = mobileContainerRef.current;
-    if (!container) return;
+    const container = slidesRef.current;
+    if (!isMobile || !container) return;
 
     let currentSlide = 0;
     let resumeAfter = 0;
@@ -518,7 +527,6 @@ export default function AiExcellenceServices() {
     };
 
     const handleScroll = () => {
-      if (window.innerWidth >= 992) return;
       const step = container.children[1]?.offsetLeft;
       if (!step) return;
       currentSlide = Math.min(
@@ -529,12 +537,7 @@ export default function AiExcellenceServices() {
     };
 
     const autoplayTimer = setInterval(() => {
-      if (
-        window.innerWidth >= 992 ||
-        reducedMotion.matches ||
-        Date.now() < resumeAfter
-      )
-        return;
+      if (reducedMotion.matches || Date.now() < resumeAfter) return;
       const target =
         container.children[(currentSlide + 1) % caseStudiesData.length];
       container.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
@@ -542,12 +545,13 @@ export default function AiExcellenceServices() {
 
     container.addEventListener("pointerdown", pauseAutoplay, { passive: true });
     container.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => {
       clearInterval(autoplayTimer);
       container.removeEventListener("pointerdown", pauseAutoplay);
       container.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [isMobile]);
 
   return (
     <main className="flex w-full grow flex-col bg-white [&>section:not([data-beyond-services])]:font-libre [&>section:not([data-beyond-services])_p]:font-libre!">
@@ -595,10 +599,7 @@ export default function AiExcellenceServices() {
             aria-label="Breadcrumb"
             className="mb-10 flex flex-wrap items-center gap-1 text-[14px] font-semibold max-[992px]:mb-6 max-[501px]:text-[12px]"
           >
-            <Link
-              href="/what-we-brew"
-              className="transition-colors"
-            >
+            <Link href="/what-we-brew" className="transition-colors">
               Our Expertise
             </Link>
             <Image
@@ -640,12 +641,12 @@ export default function AiExcellenceServices() {
         id="ai-case-studies"
         ref={sectionRef}
       >
-        {/* Desktop Sticky Viewport */}
-        <div className="ai-sticky-track relative w-full h-full max-[992px]:hidden">
-          <div className="ai-sticky-viewport sticky top-0 left-0 flex h-screen w-full items-center overflow-hidden bg-[#ececec]">
-            <div className={`${sectionWidth} relative flex items-center`}>
-              {/* Left Side Dot Progress Indicators (Desktop) */}
-              <div className="ai-case-nav absolute -left-12 top-1/2 z-50 flex -translate-y-1/2 flex-col gap-3 max-[1201px]:-left-6">
+        <div className="ai-sticky-track relative h-full w-full max-[992px]:h-auto">
+          <div className="ai-sticky-viewport sticky top-0 left-0 flex h-screen w-full items-center overflow-hidden bg-[#ececec] max-[992px]:static max-[992px]:h-auto max-[992px]:overflow-visible max-[992px]:bg-transparent">
+            <div
+              className={`${sectionWidth} relative flex items-center max-[992px]:w-full max-[992px]:flex-col max-[992px]:px-[15px]`}
+            >
+              <div className="ai-case-nav absolute -left-12 top-1/2 z-50 flex -translate-y-1/2 flex-col gap-3 max-[1201px]:-left-6 max-[992px]:static max-[992px]:order-last max-[992px]:mt-4 max-[992px]:translate-y-0 max-[992px]:flex-row max-[992px]:items-center max-[992px]:gap-2">
                 {caseStudiesData.map((_, dotIdx) => (
                   <button
                     key={dotIdx}
@@ -653,8 +654,8 @@ export default function AiExcellenceServices() {
                     onClick={() => scrollToSlide(dotIdx)}
                     className={`ai-case-dot cursor-pointer transition-colors duration-[350ms] border-none p-0 ${
                       activeSlide === dotIdx
-                        ? "active w-[7px] h-[22px] bg-[#ffad43] rounded-[10px] shadow-[0_0_10px_rgba(0,0,0,0.25)]"
-                        : "w-[7px] h-[7px] rounded-full bg-black/22 hover:bg-black/60 hover:scale-125"
+                        ? "active w-[7px] h-[22px] bg-[#ffad43] rounded-[10px] shadow-[0_0_10px_rgba(0,0,0,0.25)] max-[992px]:h-2 max-[992px]:w-6 max-[992px]:rounded-full max-[992px]:bg-[#ff9000] max-[992px]:shadow-none"
+                        : "w-[7px] h-[7px] rounded-full bg-black/22 hover:bg-black/60 hover:scale-125 max-[992px]:h-2 max-[992px]:w-2 max-[992px]:bg-neutral-300"
                     }`}
                     data-slide={dotIdx}
                     aria-label={`Slide ${dotIdx + 1}`}
@@ -663,35 +664,43 @@ export default function AiExcellenceServices() {
                 ))}
               </div>
 
-              <div className="ai-case-steps-container relative w-full min-h-[550px]">
+              <div
+                ref={slidesRef}
+                className="ai-case-steps-container relative min-h-[550px] w-full max-[992px]:flex max-[992px]:min-h-0 max-[992px]:snap-x max-[992px]:snap-mandatory max-[992px]:gap-4 max-[992px]:overflow-x-auto max-[992px]:scroll-smooth max-[992px]:pb-2.5 max-[992px]:[scrollbar-width:none]"
+              >
                 {caseStudiesData.map((item, idx) => (
                   <div
                     key={idx}
-                    aria-hidden={activeSlide !== idx}
-                    className={`ai-case-step absolute top-1/2 left-0 grid w-full -translate-y-1/2 grid-cols-[minmax(0,46fr)_minmax(0,50fr)] items-center gap-[60px] max-[1201px]:gap-8 ${
+                    aria-hidden={
+                      !isMobile && activeSlide !== idx ? true : undefined
+                    }
+                    className={`ai-case-step absolute top-1/2 left-0 grid w-full -translate-y-1/2 grid-cols-[minmax(0,46fr)_minmax(0,50fr)] items-center gap-[60px] max-[1201px]:gap-8 max-[992px]:static max-[992px]:flex max-[992px]:w-[88%] max-[992px]:shrink-0 max-[992px]:translate-y-0 max-[992px]:snap-start max-[992px]:flex-col-reverse max-[992px]:items-stretch max-[992px]:justify-end max-[992px]:gap-[18px] max-[992px]:rounded-[14px] max-[992px]:border max-[992px]:border-[#e0e0e0] max-[992px]:bg-white max-[992px]:px-[18px] max-[992px]:py-6 max-[992px]:shadow-sm max-[992px]:last:mr-[12%] ${
                       activeSlide === idx
                         ? "active pointer-events-auto"
-                        : "pointer-events-none"
+                        : "min-[992px]:pointer-events-none"
                     }`}
                     data-index={idx}
                   >
                     {/* Left Content */}
                     <div
-                      className={`ai-case-step-content relative text-left ${idx === 0 ? "" : "opacity-0"}`}
+                      className={`ai-case-step-content relative text-left ${idx === 0 ? "" : "min-[992px]:opacity-0"}`}
                     >
-                      <h2 className="mb-[45px] font-sans text-[50px]/[65px] font-extrabold tracking-[1px] text-[#111] uppercase max-[1601px]:text-[45px] max-[1201px]:mb-[25px] max-[1201px]:text-[38px]/[48px]">
+                      <h2 className="mb-[45px] font-sans text-[50px]/[65px] font-extrabold tracking-[1px] text-[#111] uppercase max-[1601px]:text-[45px] max-[1201px]:mb-[25px] max-[1201px]:text-[38px]/[48px] max-[992px]:mb-2.5 max-[992px]:text-[24px]/[32px] max-[992px]:font-bold max-[481px]:text-[21px]/[28px]">
                         {item.heading}
                       </h2>
-                      <h3 className="mb-[45px] max-w-[535px] text-[22px]/[32px] font-medium text-[#111] max-[1601px]:text-[20px] max-[1201px]:mb-[25px] max-[1201px]:text-[18px]/[26px]">
+                      <h3 className="mb-[45px] max-w-[535px] text-[22px]/[32px] font-medium text-[#111] max-[1601px]:text-[20px] max-[1201px]:mb-[25px] max-[1201px]:text-[18px]/[26px] max-[992px]:mb-3.5 max-[992px]:max-w-none max-[992px]:text-[14.5px]/[21px]">
                         {item.lead}
                       </h3>
-                      <ul className="ai-case-checklist flex flex-col gap-[16px] list-none p-0 m-0">
+                      <ul className="ai-case-checklist m-0 flex list-none flex-col gap-[16px] p-0 max-[992px]:gap-2.5">
                         {item.checklist.map((point, pIdx) => (
                           <li
                             key={pIdx}
-                            className="flex items-center gap-[14px]"
+                            className="flex items-center gap-[14px] max-[992px]:items-start max-[992px]:gap-3"
                           >
-                            <span className="ai-case-check-icon flex-shrink-0 w-[22px] h-[22px] rounded-full bg-[#111111] text-[#ffffff] flex items-center justify-center mt-[1px]">
+                            <span
+                              aria-hidden="true"
+                              className="ai-case-check-icon mt-[1px] flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#111111] text-white max-[992px]:mt-0.5 max-[992px]:size-[18px]"
+                            >
                               <svg
                                 width="12"
                                 height="12"
@@ -701,11 +710,12 @@ export default function AiExcellenceServices() {
                                 strokeWidth="3"
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
+                                className="max-[992px]:size-[9px]"
                               >
                                 <polyline points="20 6 9 17 4 12" />
                               </svg>
                             </span>
-                            <span className="text-[16px]/[1.5] font-medium text-[#2b2b2b] max-[1201px]:text-[15px]">
+                            <span className="text-[16px]/[1.5] font-medium text-[#2b2b2b] max-[1201px]:text-[15px] max-[992px]:text-[14px]/[20px]">
                               {point}
                             </span>
                           </li>
@@ -715,17 +725,16 @@ export default function AiExcellenceServices() {
 
                     {/* Right 3D Media Card */}
                     <div
-                      className={`ai-case-step-media relative flex items-center justify-center ${idx === 0 ? "" : "opacity-0"}`}
-                      style={{ willChange: "transform, opacity" }}
+                      className={`ai-case-step-media relative flex items-center justify-center min-[992px]:will-change-[transform,opacity] ${idx === 0 ? "" : "min-[992px]:opacity-0"}`}
                     >
-                      <div className="ai-case-img-holder w-full max-w-[550px] rounded-[20px] overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.22)] bg-[#f0f0f0] border border-black/8 relative">
+                      <div className="ai-case-img-holder relative w-full max-w-[550px] overflow-hidden rounded-[20px] border border-black/8 bg-[#f0f0f0] shadow-[0_25px_60px_rgba(0,0,0,0.22)] max-[992px]:max-w-none max-[992px]:rounded-xl max-[992px]:border-0 max-[992px]:bg-neutral-900 max-[992px]:shadow-none">
                         <Image
                           src={getAssetPath(item.image)}
                           alt={item.alt}
                           width={550}
                           height={550}
-                          sizes="(max-width: 992px) 0px, (max-width: 1200px) 38vw, 550px"
-                          className="block h-[min(550px,68svh)] w-full object-cover max-[1201px]:h-[min(420px,65svh)]"
+                          sizes="(width < 992px) 82vw, (max-width: 1200px) 38vw, 550px"
+                          className="block h-[min(550px,68svh)] w-full object-cover max-[1201px]:h-[min(420px,65svh)] max-[992px]:h-[250px] max-[481px]:h-[210px]"
                         />
                       </div>
                     </div>
@@ -733,81 +742,6 @@ export default function AiExcellenceServices() {
                 ))}
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Mobile Horizontal Carousel */}
-        <div className="hidden w-full px-[15px] max-[992px]:block">
-          <div
-            ref={mobileContainerRef}
-            className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2.5"
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-          >
-            {caseStudiesData.map((item, idx) => (
-              <div
-                key={idx}
-                className="flex w-[88%] shrink-0 snap-start flex-col gap-[18px] rounded-[14px] border border-[#e0e0e0] bg-white px-[18px] py-6 shadow-sm last:mr-[12%]"
-              >
-                <div className="relative h-[250px] w-full overflow-hidden rounded-xl bg-neutral-900 max-[481px]:h-[210px]">
-                  <Image
-                    src={getAssetPath(item.image)}
-                    alt={item.alt}
-                    fill
-                    sizes="(max-width: 992px) 82vw, 0px"
-                    className="object-cover"
-                  />
-                </div>
-                <div>
-                  <h2 className="mb-2.5 font-sans text-[24px]/[32px] font-bold tracking-[1px] text-[#111] uppercase max-[481px]:text-[21px]/[28px]">
-                    {item.heading}
-                  </h2>
-                  <h3 className="mb-3.5 text-[14.5px]/[21px] font-medium text-[#111]">
-                    {item.lead}
-                  </h3>
-                  <ul className="flex flex-col gap-2.5 list-none p-0 m-0">
-                    {item.checklist.map((point, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-3">
-                        <span className="flex-shrink-0 w-[18px] h-[18px] rounded-full bg-[#111111] text-white flex items-center justify-center mt-0.5">
-                          <svg
-                            width="9"
-                            height="9"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="3.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <polyline points="20 6 9 17 4 12" />
-                          </svg>
-                        </span>
-                        <span className="text-[14px]/[20px] font-medium text-[#2b2b2b]">
-                          {point}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Mobile Carousel Dots */}
-          <div className="flex items-center justify-center gap-2 mt-4">
-            {caseStudiesData.map((_, dotIdx) => (
-              <button
-                key={dotIdx}
-                type="button"
-                onClick={() => scrollToSlide(dotIdx)}
-                className={`transition-colors duration-300 ${
-                  activeSlide === dotIdx
-                    ? "w-6 h-2 bg-[#ff9000] rounded-full"
-                    : "w-2 h-2 bg-neutral-300 rounded-full"
-                }`}
-                aria-label={`Slide ${dotIdx + 1}`}
-                aria-current={activeSlide === dotIdx ? "true" : undefined}
-              />
-            ))}
           </div>
         </div>
       </section>
@@ -832,7 +766,7 @@ export default function AiExcellenceServices() {
               <Link
                 key={idx}
                 href={`/our-expertise/ai-excellence/${item.slug}`}
-                className={`group relative flex min-h-[650px] flex-col justify-end overflow-hidden rounded-2xl bg-[#121212] px-7 py-8 shadow-[0_10px_30px_#00000014] transition-[transform,box-shadow] duration-400 hover:-translate-y-1.5 hover:shadow-xl max-[1681px]:min-h-[530px] max-[1441px]:min-h-[560px] max-[1201px]:min-h-[500px] max-[1201px]:p-7 max-[992px]:col-span-1 max-[992px]:min-h-[400px] max-[992px]:rounded-[14px] max-[992px]:px-[22px] max-[481px]:min-h-[350px] max-[481px]:px-4 ${item.featured ? "col-span-3" : "col-span-2"}`}
+                className={`group relative flex min-h-[650px] flex-col justify-end overflow-hidden rounded-2xl bg-[#121212] px-7 py-8 shadow-[0_10px_30px_#00000014] transition-[transform,box-shadow] duration-400 hover:shadow-xl max-[1681px]:min-h-[530px] max-[1441px]:min-h-[560px] max-[1201px]:min-h-[500px] max-[1201px]:p-7 max-[992px]:col-span-1 max-[992px]:min-h-[400px] max-[992px]:rounded-[14px] max-[992px]:px-[22px] max-[481px]:min-h-[350px] max-[481px]:px-4 ${item.featured ? "col-span-3" : "col-span-2"}`}
               >
                 <Image
                   src={getAssetPath(item.image)}

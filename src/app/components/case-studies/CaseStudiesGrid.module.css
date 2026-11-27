@@ -1,0 +1,3 @@
+.section:has(> details:not([open])) .additional {
+  display: none;
+}

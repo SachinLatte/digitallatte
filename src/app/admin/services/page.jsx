@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { getPublicServiceSlug } from "@/utils/serviceSlug";
+import { getPublicServiceHref } from "@/utils/serviceSlug";
 import {
   FaWrench,
   FaPlus,
@@ -431,7 +431,7 @@ export default function AdminServicesPage() {
 
                       <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition">
                         <Link
-                          href={`/our-expertise/${cat.slug}/${getPublicServiceSlug(cat.slug, sub.slug)}`}
+                          href={getPublicServiceHref(cat.slug, sub.slug)}
                           target="_blank"
                           className="p-1.5 text-gray-400 hover:text-white transition"
                           title="View public sub-service"

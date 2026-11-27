@@ -115,7 +115,6 @@ export default function AiServiceDetail({
     sourcePage: title,
     legacyEndpoint: "/form_process.php",
     buttonVariant: "heroOutline",
-    variant: "light",
     ...project,
   };
   const relatedItems = related.map(({ icon: Icon, ...item }) => ({

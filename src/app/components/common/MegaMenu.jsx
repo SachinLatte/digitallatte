@@ -38,22 +38,15 @@ export default function MegaMenu({ closeMenu }) {
                 {/* Service Submenu Items */}
                 <ul className="flex flex-col space-y-2.5">
                   {items.map((service) => {
-                    const href =
-                      category === "production-services"
-                        ? `/our-expertise/production-services#photography-grid`
-                        : `/our-expertise/${category}/${service.slug}`;
-
-                    const targetServicePath =
-                      category === "production-services"
-                        ? `/our-expertise/production-services`
-                        : `/our-expertise/${category}/${service.slug}`;
-                    const isServiceActive = normalizedPath === targetServicePath;
+                    const href = service.href ?? `/our-expertise/${category}/${service.slug}`;
+                    const isServiceActive = normalizedPath === href;
 
                     return (
                       <li key={service.slug}>
                         <Link
                           href={href}
                           onClick={closeMenu}
+                          aria-current={isServiceActive ? "page" : undefined}
                           className={`text-[12px] xl:text-[13px] transition-colors duration-200 block py-0.5 uppercase tracking-wider leading-relaxed ${
                             isServiceActive
                               ? "text-[#e07f2a] font-semibold"

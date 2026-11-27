@@ -1,3 +1,9 @@
+import services from "./services";
+
+const productionServiceLinks = Object.fromEntries(
+  services["production-services"].map(({ slug, href }) => [slug, href]),
+);
+
 export const productionIntro = [
   "We're a curious bunch of problem solvers helping clients grow through new digital products, platforms, and experiences. With scrupulous attention to quality, we develop digital products that are fast, secure, scalable and delight your users.",
   "Our approach combines creative and strategic thinking with technical expertise and customized solution. Flexibility is built into our process, as every unique challenge requires its own bespoke solution. we're always experimenting, prototyping and testing to stay ahead of the curve. Quality is at the core of everything we do.",
@@ -9,37 +15,37 @@ export const productionCards = [
     title: "Concept Photoshoots",
     description: "Turn an idea into a visual world. From campaign imagery and product stories to social-first content, we plan and produce concept-led shoots built around one clear creative thought.",
     image: "/img/production/concept-photoshoot.webp",
-    href: "/our-expertise/production/concept-shoot"
+    href: productionServiceLinks["concept-shoot"]
   },
   {
     title: "Logo Reveal Videos",
     description: "Give your logo a moment. We turn static brand identities into motion through custom logo reveals, animated stings and branded transitions designed for digital films, social, events and presentations.",
     image: "/img/production/logo-reveal.webp",
-    href: "/our-expertise/ai-excellence/generative-ai"
+    href: productionServiceLinks["logo-reveal-videos"]
   },
   {
     title: "Digital Films",
     description: "Stories built for the screen people actually watch. From brand films and campaign stories to social-first videos, we create digital films designed around the idea, audience and platform - not a fixed broadcast format.",
     image: "/img/production/digital-films.webp",
-    href: "/our-expertise/ai-excellence/ai-character-development"
+    href: productionServiceLinks["digital-films"]
   },
   {
     title: "Product Explainer Videos",
     description: "Make the product easier to understand. We turn features, workflows and benefits into clear visual stories using live action, product footage, animation, screen capture, motion graphics and voiceover.",
     image: "/img/production/product-explainer.webp",
-    href: "/our-expertise/ai-excellence/ai-product-visualisation"
+    href: productionServiceLinks["product-explainer-videos"]
   },
   {
     title: "2D Animation Videos",
     description: "When the idea needs its own world. We create 2D animation and motion graphics for explainers, campaigns, product stories and branded content - built around a visual language that belongs to the brand.",
     image: "/img/production/animation-and-ecommerce.webp",
-    href: "/our-expertise/ai-excellence/ai-audio-production"
+    href: productionServiceLinks["two-d-animation-videos"]
   },
   {
     title: "E-commerce Photography",
     description: "Show the product. Remove the doubt. We create accurate, consistent product imagery for e-commerce websites and marketplaces - from clean catalogue frames and detail views to lifestyle and conversion-support content.",
     image: "/img/production/animation-and-ecommerce.webp",
-    href: "/our-expertise/ai-excellence/ai-audio-production"
+    href: productionServiceLinks["ecommerce-photography"]
   }
 ];
 

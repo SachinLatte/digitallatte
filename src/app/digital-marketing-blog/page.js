@@ -1,4 +1,3 @@
-import React, { Suspense } from "react";
 import ContactSection from "../components/common/ContactSection";
 import BlogGrid from "../components/blog/BlogGrid";
 import { getBlogPosts } from "../../lib/blogs";
@@ -13,14 +12,18 @@ export const metadata = constructMetadata({
 
 export const dynamic = "force-dynamic";
 
-export default async function BlogPage() {
-  const posts = await getBlogPosts({ status: "published" });
+export default async function BlogPage({ searchParams }) {
+  const [{ page }, posts] = await Promise.all([
+    searchParams,
+    getBlogPosts({ status: "published" }).catch((error) => {
+      console.error("[BlogPage] Unable to load published posts:", error);
+      return null;
+    }),
+  ]);
 
   return (
     <main className="flex-grow flex flex-col w-full font-sans">
-      <Suspense fallback={<div className="py-20 text-center font-sans text-neutral-500">Loading...</div>}>
-        <BlogGrid initialPosts={posts} />
-      </Suspense>
+      <BlogGrid posts={posts} pageParam={page} />
 
       {/* Let's Talk CTA */}
       <ContactSection 

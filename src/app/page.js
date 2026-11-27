@@ -185,10 +185,7 @@ export default function Home() {
                     </h1>
                     <ul className="space-y-3 flex-1 flex flex-col justify-start">
                       {items.map((item) => {
-                        let href =
-                          cat.key === "production-services"
-                            ? `/our-expertise/production-services#photography-grid`
-                            : `/our-expertise/${cat.key}/${item.slug}`;
+                        const href = item.href ?? `/our-expertise/${cat.key}/${item.slug}`;
                         return (
                           <li key={item.slug} className="leading-[20px]">
                             <Link

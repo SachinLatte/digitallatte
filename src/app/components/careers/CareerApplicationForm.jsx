@@ -1,10 +1,10 @@
 "use client";
 
-import { getAssetPath } from "../../../utils/assetPath";
+import { careerAttachments, getCareerAttachmentError, submitCareerApplication } from "../../../utils/careerApplication";
 import React, { useState } from "react";
 import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
-import { LuUpload, LuImage, LuFileCheck, LuX } from "react-icons/lu";
+import { LuUpload, LuImage, LuFileCheck } from "react-icons/lu";
 
 export default function CareerApplicationForm({ jobId = "0", jobTitle = "General Application" }) {
   const router = useRouter();
@@ -23,11 +23,10 @@ export default function CareerApplicationForm({ jobId = "0", jobTitle = "General
   const [photoPreview, setPhotoPreview] = useState(null);
   const [cvName, setCvName] = useState("");
   const [errors, setErrors] = useState({});
-  const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleNameChange = (e) => {
-    const val = e.target.value.replace(/[^a-zA-Z\s.-]/g, "");
+    const val = e.target.value.replace(/[^\p{L}\p{M} .’'-]/gu, "");
     setFormData((prev) => ({ ...prev, name: val }));
     if (errors.name) setErrors((prev) => ({ ...prev, name: "" }));
   };
@@ -39,81 +38,54 @@ export default function CareerApplicationForm({ jobId = "0", jobTitle = "General
   };
 
   const handleInputChange = (e) => {
-    let { name, value } = e.target;
-    if (name === "name") {
-      value = value.replace(/[^a-zA-Z\s.-]/g, "");
-    } else if (name === "contact") {
-      value = value.replace(/\D/g, "").slice(0, 10);
-    }
+    const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
   const handlePhotoChange = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      const isJpg =
-        file.type === "image/jpeg" ||
-        file.name.toLowerCase().endsWith(".jpg") ||
-        file.name.toLowerCase().endsWith(".jpeg");
+    if (!file) return;
 
-      if (!isJpg) {
-        setErrors((prev) => ({ ...prev, photo: "Photo must be in JPG/JPEG format" }));
-        return;
-      }
-
-      if (file.size > 1024 * 1024) {
-        setErrors((prev) => ({ ...prev, photo: "Photo size must be below 1 MB" }));
-        return;
-      }
-
-      setFormData((prev) => ({ ...prev, photo: file }));
-      setPhotoName(file.name);
-
+    const error = getCareerAttachmentError(file, careerAttachments.photo);
+    if (error) e.target.value = "";
+    setFormData((prev) => ({ ...prev, photo: error ? null : file }));
+    setPhotoName(error ? "" : file.name);
+    setPhotoPreview(null);
+    setErrors((prev) => ({ ...prev, photo: error }));
+    if (!error) {
       const reader = new FileReader();
-      reader.onloadend = () => setPhotoPreview(reader.result);
+      reader.onloadend = () => {
+        if (e.target.files[0] === file) setPhotoPreview(reader.result);
+      };
       reader.readAsDataURL(file);
-
-      if (errors.photo) setErrors((prev) => ({ ...prev, photo: "" }));
     }
   };
 
   const handleCvChange = (e) => {
     const file = e.target.files[0];
-    if (file) {
-      const isPdf =
-        file.type === "application/pdf" ||
-        file.name.toLowerCase().endsWith(".pdf");
+    if (!file) return;
 
-      if (!isPdf) {
-        setErrors((prev) => ({ ...prev, cv: "Resume must be in PDF format" }));
-        return;
-      }
-
-      if (file.size > 5 * 1024 * 1024) {
-        setErrors((prev) => ({ ...prev, cv: "Resume size must be below 5 MB" }));
-        return;
-      }
-
-      setFormData((prev) => ({ ...prev, cv: file }));
-      setCvName(file.name);
-      if (errors.cv) setErrors((prev) => ({ ...prev, cv: "" }));
-    }
+    const error = getCareerAttachmentError(file, careerAttachments.resume);
+    if (error) e.target.value = "";
+    setFormData((prev) => ({ ...prev, cv: error ? null : file }));
+    setCvName(error ? "" : file.name);
+    setErrors((prev) => ({ ...prev, cv: error }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     const newErrors = {};
-    if (!formData.name.trim()) {
-      newErrors.name = "Full name is required";
-    } else if (/[0-9]/.test(formData.name) || !/^[a-zA-Z\s.-]{2,50}$/.test(formData.name.trim())) {
-      newErrors.name = "Numbers are not allowed in name";
+    const name = formData.name.trim();
+    if (name.length < 2 || name.length > 50 || !/\p{L}/u.test(name)) {
+      newErrors.name = "Enter a name with 2 to 50 characters.";
     }
 
     if (!formData.email.trim()) {
       newErrors.email = "Email address is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       newErrors.email = "Please enter a valid email address";
     }
 
@@ -124,14 +96,16 @@ export default function CareerApplicationForm({ jobId = "0", jobTitle = "General
     }
 
     if (!formData.cv) {
-      newErrors.cv = "Please upload your CV / Resume in PDF format";
+      newErrors.cv = errors.cv || "Please upload your CV / Resume in PDF format";
     }
 
+    if (errors.photo) newErrors.photo = errors.photo;
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
     }
 
+    setErrors({});
     setIsSubmitting(true);
 
     try {
@@ -150,62 +124,43 @@ export default function CareerApplicationForm({ jobId = "0", jobTitle = "General
         data.append("resume", formData.cv);
       }
 
-      const res = await fetch("/api/careers/apply", {
-        method: "POST",
-        body: data,
-      });
-
-      const json = await res.json();
-
-      if (!res.ok || !json.success) {
-        setErrors((prev) => ({
-          ...prev,
-          server: json.message || "Failed to submit application. Please try again.",
-        }));
-      } else {
-        if (typeof window !== "undefined") {
-          sessionStorage.setItem("thank_you_from", pathname || "/submit-resume");
-        }
-        router.push("/thank-you");
+      const message = await submitCareerApplication(data);
+      if (message) {
+        setErrors({ server: message });
+        setIsSubmitting(false);
+        return;
       }
-    } catch (err) {
-      console.error(err);
-      setErrors((prev) => ({
-        ...prev,
-        server: "Network error. Please try again later.",
-      }));
-    } finally {
+    } catch {
+      setErrors({ server: "Network error. Please check your connection and try again." });
       setIsSubmitting(false);
+      return;
     }
+
+    try {
+      sessionStorage.setItem("thank_you_from", pathname || "/submit-resume");
+    } catch {
+      // The confirmation page can fall back to its default return link.
+    }
+    router.push("/thank-you");
   };
 
-  if (isSubmitted) {
-    return (
-      <div className="bg-[#fcfaf8] border border-[#ff9000]/30 rounded-2xl p-8 sm:p-12 text-left animate-[fadeIn_0.5s_ease-out]">
-        <h2 className="text-2xl sm:text-3xl font-bold text-[#ff9000] mb-4 uppercase tracking-wider font-sans">
-          Thank you for your interest in Digital Latte!
-        </h2>
-        <p className="text-[#555] text-base leading-relaxed font-libre font-light mb-6">
-          We have received your application. Our talent acquisition team will review your profile and get back to you soon.
-        </p>
-      </div>
-    );
-  }
-
   return (
-    <form onSubmit={handleSubmit} className="w-full space-y-6 text-left font-sans">
+    <form method="post" noValidate onSubmit={handleSubmit} aria-busy={isSubmitting} className="w-full space-y-6 text-left font-sans">
       {/* Full Name */}
       <div>
         <input
           type="text"
           name="name"
+          aria-label="Full name"
+          aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? "CareerApplicationForm-name-error" : undefined}
           value={formData.name}
           onChange={handleNameChange}
           placeholder="Full name*"
           required
           className="w-full bg-[#f9f9f9] border border-neutral-300 rounded-lg px-5 py-3.5 text-[#16110f] placeholder-neutral-400 text-[15px] outline-none focus:border-[#ff9000] focus:bg-white transition duration-200"
         />
-        {errors.name && <p className="text-red-500 text-xs mt-1.5 font-medium">{errors.name}</p>}
+        {errors.name && <p id="CareerApplicationForm-name-error" role="alert" className="text-red-500 text-xs mt-1.5 font-medium">{errors.name}</p>}
       </div>
 
       {/* Email Address */}
@@ -213,13 +168,16 @@ export default function CareerApplicationForm({ jobId = "0", jobTitle = "General
         <input
           type="email"
           name="email"
+          aria-label="Email address"
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? "CareerApplicationForm-email-error" : undefined}
           value={formData.email}
           onChange={handleInputChange}
           placeholder="Email Address*"
           required
           className="w-full bg-[#f9f9f9] border border-neutral-300 rounded-lg px-5 py-3.5 text-[#16110f] placeholder-neutral-400 text-[15px] outline-none focus:border-[#ff9000] focus:bg-white transition duration-200"
         />
-        {errors.email && <p className="text-red-500 text-xs mt-1.5 font-medium">{errors.email}</p>}
+        {errors.email && <p id="CareerApplicationForm-email-error" role="alert" className="text-red-500 text-xs mt-1.5 font-medium">{errors.email}</p>}
       </div>
 
       {/* Phone Number */}
@@ -227,6 +185,9 @@ export default function CareerApplicationForm({ jobId = "0", jobTitle = "General
         <input
           type="text"
           name="contact"
+          aria-label="Phone number"
+          aria-invalid={Boolean(errors.contact)}
+          aria-describedby={errors.contact ? "CareerApplicationForm-contact-error" : undefined}
           value={formData.contact}
           onChange={handleContactChange}
           maxLength={10}
@@ -234,7 +195,7 @@ export default function CareerApplicationForm({ jobId = "0", jobTitle = "General
           required
           className="w-full bg-[#f9f9f9] border border-neutral-300 rounded-lg px-5 py-3.5 text-[#16110f] placeholder-neutral-400 text-[15px] outline-none focus:border-[#ff9000] focus:bg-white transition duration-200"
         />
-        {errors.contact && <p className="text-red-500 text-xs mt-1.5 font-medium">{errors.contact}</p>}
+        {errors.contact && <p id="CareerApplicationForm-contact-error" role="alert" className="text-red-500 text-xs mt-1.5 font-medium">{errors.contact}</p>}
       </div>
 
       {/* Photo Upload */}
@@ -243,7 +204,7 @@ export default function CareerApplicationForm({ jobId = "0", jobTitle = "General
           Photo <span className="text-neutral-400 font-normal">(JPG only, Max 1 MB)</span>
         </p>
         <div className="relative">
-          <label className="flex items-center gap-4 w-full bg-[#f9f9f9] border border-dashed border-neutral-300 hover:border-[#ff9000] rounded-lg px-4 py-2.5 cursor-pointer transition group">
+          <label className="flex items-center gap-4 w-full bg-[#f9f9f9] border border-dashed border-neutral-300 focus-within:ring-2 focus-within:ring-[#ff9000] hover:border-[#ff9000] rounded-lg px-4 py-2.5 cursor-pointer transition group">
             <div className="flex items-center gap-2 bg-[#16110f] group-hover:bg-[#e07f2a] text-white px-4 py-2 rounded-md font-semibold text-xs uppercase tracking-wider transition-colors duration-200 shrink-0">
               <LuImage className="text-base text-[#ff9000] group-hover:text-white" />
               <span>Browse</span>
@@ -254,9 +215,12 @@ export default function CareerApplicationForm({ jobId = "0", jobTitle = "General
             <input
               type="file"
               name="photo"
-              accept=".jpg,.jpeg,image/jpeg"
+              aria-label="Profile photo"
+              aria-invalid={Boolean(errors.photo)}
+              aria-describedby={errors.photo ? "CareerApplicationForm-photo-error" : undefined}
+              accept=".jpg,.jpeg,image/jpeg,image/pjpeg"
               onChange={handlePhotoChange}
-              className="hidden"
+              className="sr-only"
             />
           </label>
         </div>
@@ -272,7 +236,14 @@ export default function CareerApplicationForm({ jobId = "0", jobTitle = "General
             <span className="text-xs text-neutral-600 font-medium truncate max-w-[200px]">{photoName}</span>
           </div>
         )}
-        {errors.photo && <p className="text-red-500 text-xs mt-1.5 font-medium">{errors.photo}</p>}
+        {errors.photo && (
+          <div className="mt-1.5 flex items-center gap-3 text-xs font-medium">
+            <p id="CareerApplicationForm-photo-error" role="alert" className="text-red-700">{errors.photo}</p>
+            <button type="button" className="underline" onClick={() => setErrors((prev) => ({ ...prev, photo: "" }))}>
+              Continue without a photo
+            </button>
+          </div>
+        )}
       </div>
 
       {/* CV / Resume Upload */}
@@ -281,7 +252,7 @@ export default function CareerApplicationForm({ jobId = "0", jobTitle = "General
           CV / Resume <span className="text-[#ff9000] font-normal">(PDF only, Max 5 MB)*</span>
         </p>
         <div className="relative">
-          <label className="flex items-center gap-4 w-full bg-[#f9f9f9] border border-dashed border-neutral-300 hover:border-[#ff9000] rounded-lg px-4 py-2.5 cursor-pointer transition group">
+          <label className="flex items-center gap-4 w-full bg-[#f9f9f9] border border-dashed border-neutral-300 focus-within:ring-2 focus-within:ring-[#ff9000] hover:border-[#ff9000] rounded-lg px-4 py-2.5 cursor-pointer transition group">
             <div className="flex items-center gap-2 bg-[#16110f] group-hover:bg-[#e07f2a] text-white px-4 py-2 rounded-md font-semibold text-xs uppercase tracking-wider transition-colors duration-200 shrink-0">
               <LuUpload className="text-base text-[#ff9000] group-hover:text-white" />
               <span>Upload PDF</span>
@@ -292,10 +263,13 @@ export default function CareerApplicationForm({ jobId = "0", jobTitle = "General
             <input
               type="file"
               name="cv"
-              accept=".pdf,application/pdf"
+              aria-label="CV or resume"
+              aria-invalid={Boolean(errors.cv)}
+              aria-describedby={errors.cv ? "CareerApplicationForm-cv-error" : undefined}
+              accept=".pdf,application/pdf,application/x-pdf"
               onChange={handleCvChange}
               required
-              className="hidden"
+              className="sr-only"
             />
           </label>
         </div>
@@ -305,7 +279,7 @@ export default function CareerApplicationForm({ jobId = "0", jobTitle = "General
             <span>{cvName}</span>
           </div>
         )}
-        {errors.cv && <p className="text-red-500 text-xs mt-1.5 font-medium">{errors.cv}</p>}
+        {errors.cv && <p id="CareerApplicationForm-cv-error" role="alert" className="text-red-500 text-xs mt-1.5 font-medium">{errors.cv}</p>}
       </div>
 
       {/* Cover Letter */}
@@ -313,6 +287,8 @@ export default function CareerApplicationForm({ jobId = "0", jobTitle = "General
         <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2">Cover Letter</p>
         <textarea
           name="coverLetter"
+          aria-label="Cover letter"
+          maxLength={5000}
           value={formData.coverLetter}
           onChange={handleInputChange}
           rows={4}
@@ -320,6 +296,10 @@ export default function CareerApplicationForm({ jobId = "0", jobTitle = "General
           className="w-full bg-[#f9f9f9] border border-neutral-300 rounded-lg px-5 py-3.5 text-[#16110f] placeholder-neutral-400 text-[15px] outline-none focus:border-[#ff9000] focus:bg-white transition duration-200 resize-none font-sans"
         ></textarea>
       </div>
+
+      {errors.server && (
+        <p role="alert" className="text-sm font-medium text-red-700">{errors.server}</p>
+      )}
 
       {/* Submit Button */}
       <div className="pt-2">

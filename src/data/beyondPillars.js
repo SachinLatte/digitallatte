@@ -1,3 +1,10 @@
+import services from "./services";
+
+const productionLinks = services["production-services"].map(({ title, href }) => ({
+  name: title,
+  href,
+}));
+
 export const beyondPillars = [
   {
     title: "PRODUCTION",
@@ -5,16 +12,8 @@ export const beyondPillars = [
     href: "/our-expertise/production-services",
     image: "/img/ai-excellence/production-service-carousel.webp",
     desc: "Capture your brand essence & bring imagination to life through concept photo & video...",
-    linksCol1: [
-      { name: "Concept Shoot", href: "/our-expertise/production/concept-shoot" },
-      { name: "Logo Reveal Videos", href: "/our-expertise/production-services/logo-reveal-videos" },
-      { name: "Digital Films", href: "/our-expertise/production-services/digital-films" },
-    ],
-    linksCol2: [
-      { name: "Product Explainer Videos", href: "/our-expertise/production-services/product-explainer-videos" },
-      { name: "Ecommerce Photography", href: "/our-expertise/production-services/ecommerce-photography" },
-      { name: "2D Animation Videos", href: "/our-expertise/production-services/two-d-animation-videos" },
-    ],
+    linksCol1: productionLinks.slice(0, 3),
+    linksCol2: productionLinks.slice(3),
   },
   {
     title: "DIGITAL",

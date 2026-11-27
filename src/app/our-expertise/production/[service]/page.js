@@ -1,7 +1,8 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { productionDetailPages } from "@/data/productionDetailPages";
+import services from "@/data/services";
+import { productionServicePages } from "@/services/productionServicePages";
 import { constructMetadata } from "@/utils/seo";
-import ProductionServiceDetail from "../../[category]/components/ProductionServiceDetail";
 
 function findPage(service) {
   return Object.hasOwn(productionDetailPages, service) ? productionDetailPages[service] : undefined;
@@ -27,8 +28,14 @@ export async function generateMetadata({ params }) {
 
 export default async function Page({ params }) {
   const { service } = await params;
-  const data = findPage(service);
-  if (!data) notFound();
+  if (service === "2d-animation-video") {
+    permanentRedirect("/our-expertise/production/2d-animation-videos");
+  }
+  const servicePath = `/our-expertise/production/${service}`;
+  const serviceEntry = services["production-services"].find((entry) => entry.href === servicePath);
+  const loadComponent = serviceEntry && productionServicePages[serviceEntry.component];
+  if (!findPage(service) || !loadComponent) notFound();
 
-  return <ProductionServiceDetail data={data} />;
+  const { default: ServicePage } = await loadComponent();
+  return <ServicePage />;
 }

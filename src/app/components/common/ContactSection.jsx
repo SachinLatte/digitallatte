@@ -9,9 +9,21 @@ import {
   FaInstagram,
 } from "react-icons/fa6";
 
-const WORDS = ["Digital", "Strategy", "Business", "Creative", "Ideas", "AI"];
+const WORDS = [
+  "Digital",
+  "Strategy",
+  "Business",
+  "Creative",
+  "Ideas",
+  "AI",
+  "Production",
+];
 
-export default function ContactSection({ title, legacyEndpoint, className = "" }) {
+export default function ContactSection({
+  title,
+  legacyEndpoint,
+  className = "",
+}) {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
   const [wordIndex, setWordIndex] = useState(0);
   const [visible, setVisible] = useState(true);
@@ -38,7 +50,7 @@ export default function ContactSection({ title, legacyEndpoint, className = "" }
           {/* Left Box */}
           <div className="flex flex-col justify-start w-full">
             <h4 className="font-libre text-white lg:text-[75px] font-semibold w1470:text-[60px] font-black capitalize tracking-[2px] leading-[102px] w1536:leading-[80px] mb-8 text-left">
-              Let&apos;s Talk <br />
+              Let's Talk <br />
               <span
                 className={`text-white transition-opacity duration-300 block ${visible ? "opacity-100" : "opacity-0"}`}
               >
@@ -47,7 +59,7 @@ export default function ContactSection({ title, legacyEndpoint, className = "" }
             </h4>
 
             <h5 className="text-white text-[20px] w1367:text-[18px] font-normal tracking-[1px] mb-10 text-left">
-              Let&apos;s discuss your project at{" "}
+              Let's discuss your project at{" "}
               <a
                 href="mailto:ideas@digitallatte.in"
                 className="text-[#ff9000] hover:underline font-semibold transition-colors duration-300"
@@ -56,7 +68,10 @@ export default function ContactSection({ title, legacyEndpoint, className = "" }
               </a>
             </h5>
 
-            <ul className="flex items-center space-x-2" style={{ "--hover-cup": `url('${basePath}/img/hover-cup.webp')` }}>
+            <ul
+              className="flex items-center space-x-2"
+              style={{ "--hover-cup": `url('${basePath}/img/hover-cup.webp')` }}
+            >
               <li className="group inline-flex items-center justify-center m-0 w-[62px] h-[62px] transition-all duration-300 ease-in-out hover:bg-[image:var(--hover-cup)] hover:bg-contain hover:bg-center hover:bg-no-repeat">
                 <a
                   href="https://www.facebook.com/AgencyDigitalLatte"

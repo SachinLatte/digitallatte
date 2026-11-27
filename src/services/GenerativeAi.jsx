@@ -14,6 +14,7 @@ import {
 import ProductionImageGallery from "@/app/our-expertise/[category]/components/ProductionImageGallery";
 import {
   generativeAiImageFolder,
+  generativeAiRecentImages,
   getAiBeyondImages,
 } from "@/data/aiDetailImages";
 import AiServiceDetail from "./AiServiceDetail";
@@ -75,51 +76,6 @@ const pipelineStages = [
     title: "Scale",
     icon: LuMaximize2,
     desc: "Extend approved directions across campaigns, formats, platforms and content requirements.",
-  },
-];
-
-const batch1Items = [
-  {
-    id: "gen-1",
-    image: `${generativeAiImageFolder}/1.webp`,
-    alt: "Generative AI Artistry",
-    category: "Visual Synthesis",
-    type: "standard",
-  },
-  {
-    id: "gen-2",
-    image: `${generativeAiImageFolder}/6.webp`,
-    alt: "Generative Fashion Concepts",
-    category: "Haute Couture AI",
-    type: "standard",
-  },
-  {
-    id: "gen-3",
-    image: `${generativeAiImageFolder}/3.webp`,
-    alt: "Generative Character Art",
-    category: "Persona Creation",
-    type: "standard",
-  },
-  {
-    id: "gen-4",
-    image: `${generativeAiImageFolder}/4.webp`,
-    alt: "Generative Creative Suite",
-    category: "Brand Architecture",
-    type: "standard",
-  },
-  {
-    id: "gen-5",
-    image: `${generativeAiImageFolder}/5.webp`,
-    alt: "Generative Visual World",
-    category: "Campaign Worlds",
-    type: "featured",
-  },
-  {
-    id: "gen-6",
-    image: `${generativeAiImageFolder}/2.webp`,
-    alt: "Generative Campaign Imagery",
-    category: "Multimodal Systems",
-    type: "standard",
   },
 ];
 
@@ -249,7 +205,7 @@ export default function GenerativeAi() {
       direction={direction}
       gallery={
         <ProductionImageGallery
-          items={batch1Items}
+          items={generativeAiRecentImages}
           additionalItems={showPlaceholderWork ? batch2Items : undefined}
           showCaptions={false}
         />

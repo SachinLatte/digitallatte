@@ -118,10 +118,7 @@ export default function WhatWeBrewPage() {
                 {/* Service Bullet Links Grid */}
                 <div className="grid grid-cols-2 w501:grid-cols-1 gap-y-4 gap-x-8 mt-4">
                   {list.map((item) => {
-                    const itemHref =
-                      category === "production-services"
-                        ? `/our-expertise/production-services#photography-grid`
-                        : `/our-expertise/${category}/${item.slug}`;
+                    const itemHref = item.href ?? `/our-expertise/${category}/${item.slug}`;
 
                     return (
                       <div key={item.slug} className="relative pl-6 group">

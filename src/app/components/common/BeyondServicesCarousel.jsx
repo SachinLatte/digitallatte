@@ -9,6 +9,9 @@ import "swiper/css";
 import { getAssetPath } from "../../../utils/assetPath";
 import { beyondPillars } from "../../../data/beyondPillars";
 
+const wideSlidesPerView = 3.35;
+const minimumLoopSlides = Math.ceil(wideSlidesPerView) + 1;
+
 export default function BeyondServicesCarousel({
   currentCategory,
   categories,
@@ -35,8 +38,11 @@ export default function BeyondServicesCarousel({
     return beyondPillars;
   }, [categories, currentCategory, filterCurrent]);
 
-  // Ensure enough slides for seamless Swiper infinite looping
-  const slides = items.length < 8 ? [...items, ...items] : items;
+  const canLoop = items.length > 1;
+  // Repeat whole sets so the card order stays consistent across the loop boundary.
+  const slides = canLoop && items.length < minimumLoopSlides
+    ? Array.from({ length: Math.ceil(minimumLoopSlides / items.length) }, () => items).flat()
+    : items;
 
   return (
     <section data-beyond-services className={`w-full bg-white pt-20 pb-24 font-sans font-normal select-none overflow-hidden ${className}`}>
@@ -54,12 +60,13 @@ export default function BeyondServicesCarousel({
         <div className="pr-0">
           <Swiper
             modules={[Autoplay]}
-            autoplay={{
+            autoplay={canLoop && {
               delay: 3000,
               disableOnInteraction: false,
               pauseOnMouseEnter: true,
             }}
-            loop={true}
+            loop={canLoop}
+            speed={250}
             slidesPerView={1}
             spaceBetween={10}
             breakpoints={{
@@ -76,14 +83,14 @@ export default function BeyondServicesCarousel({
                 spaceBetween: 5,
               },
               1471: {
-                slidesPerView: 3.35,
+                slidesPerView: wideSlidesPerView,
                 spaceBetween: 20,
               },
             }}
             className="w-full !overflow-visible"
           >
-            {slides.map((pillar, idx) => (
-              <SwiperSlide key={`${pillar.title}-${idx}`} className="h-auto">
+            {slides.map((pillar, index) => (
+              <SwiperSlide key={`${pillar.category}-${Math.floor(index / items.length)}`} className="h-auto">
                 <div className="relative rounded-[16px] overflow-hidden bg-[#ebebeb] w-full group cursor-pointer shadow-sm hover:shadow-md transition-shadow">
                   {/* Background Image */}
                   <Image

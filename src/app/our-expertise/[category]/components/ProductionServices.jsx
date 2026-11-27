@@ -42,7 +42,7 @@ export default function ProductionServices() {
           <ol className="flex flex-wrap items-center gap-2">
             <li><Link href="/what-we-brew" className="font-semibold">Our Expertise</Link></li>
             <li aria-hidden="true"><LuChevronRight /></li>
-            <li aria-current="page">Photos &amp; Video Production</li>
+            <li aria-current="page">Production</li>
           </ol>
         </nav>
         <section className="py-10 text-center md:py-16">
@@ -72,8 +72,10 @@ export default function ProductionServices() {
                   className="-z-20 object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
                 />
                 <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/95 via-black/65 to-transparent" />
-                <h3 className="mb-2 font-sans text-2xl font-semibold leading-tight xl:text-3xl">{title}</h3>
-                <p className="font-libre text-base leading-relaxed text-white/90">{description}</p>
+                <div className="min-[768px]:min-h-[240px] min-[992px]:min-h-[280px] min-[1440px]:min-h-[230px] min-[1800px]:min-h-[200px]">
+                  <h3 className="mb-2 font-sans text-2xl font-semibold leading-tight xl:text-3xl">{title}</h3>
+                  <p className="font-libre text-base leading-relaxed text-white/90">{description}</p>
+                </div>
               </Link>
             ))}
           </div>

@@ -1,7 +1,6 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import CaseStudyBrandingTemplate from "@/app/components/ui/CaseStudyBrandingTemplate";
-import { caseStudiesBrandingData } from "@/data/caseStudiesBrandingData";
 import { getCaseStudyBySlug, getCaseStudies } from "@/lib/caseStudies";
 import { constructMetadata, SITE_URL } from "@/utils/seo";
 import JsonLd from "@/app/components/seo/JsonLd";
@@ -9,13 +8,8 @@ import JsonLd from "@/app/components/seo/JsonLd";
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  const studies = await getCaseStudies();
-  if (studies && studies.length > 0) {
-    return studies.map((s) => ({ slug: s.slug }));
-  }
-  return Object.keys(caseStudiesBrandingData).map((slug) => ({
-    slug: slug,
-  }));
+  const { data: studies } = await getCaseStudies({ status: "published" });
+  return studies.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {

@@ -161,7 +161,7 @@ export default function Header({ lightMobileMenu = false, logoImage = "/img/logo
               const isActive =
                 link.href === "/"
                   ? pathname === "/"
-                  : pathname.startsWith(link.href);
+                  : pathname.startsWith(link.href) || (link.hasDropdown && pathname.startsWith("/our-expertise/"));
 
               if (link.hasDropdown) {
                 return (
@@ -238,18 +238,15 @@ export default function Header({ lightMobileMenu = false, logoImage = "/img/logo
                                   </Link>
                                   <ul className="pl-4 border-l border-neutral-850 space-y-3">
                                     {items.map((s) => {
-                                      const href =
-                                        s.href || (cat === "production-services"
-                                          ? `/our-expertise/production-services#photography-grid`
-                                          : `/our-expertise/${cat}/${s.slug}`);
-                                      const isSubActive =
-                                        normalizedPath === href;
+                                      const href = s.href ?? `/our-expertise/${cat}/${s.slug}`;
+                                      const isSubActive = normalizedPath === href;
 
                                       return (
                                         <li key={s.slug}>
                                           <Link
                                             href={href}
                                             onClick={closeMenu}
+                                            aria-current={isSubActive ? "page" : undefined}
                                             className={`text-[12px] uppercase tracking-wide block py-1 transition-colors duration-200 ${
                                               isSubActive
                                                 ? "text-[#e07f2a] font-semibold"
