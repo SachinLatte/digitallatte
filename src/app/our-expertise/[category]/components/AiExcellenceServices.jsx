@@ -1014,10 +1014,14 @@ export default function AiExcellenceServices() {
                       </h3>
                       <div
                         id={answerId}
-                        hidden={!isOpen}
-                        className="pr-7 pb-[26px] pl-5 text-[15.5px]/[1.65] text-[#444] max-[992px]:px-5 max-[992px]:pb-5 max-[481px]:px-[14px]"
+                        className="grid transition-[grid-template-rows] duration-[280ms] ease-[cubic-bezier(0.25,0.1,0.25,1)]"
+                        style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
                       >
-                        {faq.answer}
+                        <div className="overflow-hidden">
+                          <div className="pr-7 pb-[26px] pl-5 text-[15.5px]/[1.65] text-[#444] max-[992px]:px-5 max-[992px]:pb-5 max-[481px]:px-[14px]">
+                            {faq.answer}
+                          </div>
+                        </div>
                       </div>
                     </div>
                   );

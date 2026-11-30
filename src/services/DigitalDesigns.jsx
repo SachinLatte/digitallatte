@@ -23,22 +23,22 @@ import "swiper/css";
 import { Autoplay } from "swiper/modules";
 
 const recentDigitalDesignWork = [
-  { title: "Emailer Design 2", src: "/img/design/emailer/small/small-2.webp" },
-  { title: "Emailer Design 3", src: "/img/design/emailer/small/small-3.webp" },
-  { title: "Emailer Design 4", src: "/img/design/emailer/small/small-4.webp" },
-  { title: "Emailer Design 5", src: "/img/design/emailer/small/small-5.webp" },
-  { title: "Emailer Design 6", src: "/img/design/emailer/small/small-6.webp" },
-  { title: "Emailer Design 7", src: "/img/design/emailer/small/small-7.webp" },
-  { title: "Web Banner 1", src: "/img/design/web-banner/small/small-1.webp" },
-  { title: "Web Banner 2", src: "/img/design/web-banner/small/small-2.webp" },
-  { title: "Web Banner 3", src: "/img/design/web-banner/small/small-3.webp" },
-  { title: "Web Banner 4", src: "/img/design/web-banner/small/small-4.webp" },
-  { title: "Web Banner 5", src: "/img/design/web-banner/small/small-5.webp" },
-  { title: "Digital Creative 1", src: "/img/design/gif/small/small-1.webp" },
-  { title: "Digital Creative 2", src: "/img/design/gif/small/small-2.webp" },
-  { title: "Digital Creative 3", src: "/img/design/gif/small/small-3.webp" },
-  { title: "Digital Creative 4", src: "/img/design/gif/small/small-4.webp" },
-  { title: "Digital Creative 5", src: "/img/design/gif/small/small-5.webp" },
+  { title: "DCB Bank Fixed Deposit Promotional Emailer", src: "/img/design/emailer/small/small-2.webp" },
+  { title: "Haldiram Festive Sweets Offer Email Campaign", src: "/img/design/emailer/small/small-3.webp" },
+  { title: "Tim Hortons New Coffee Flavours Launch Newsletter", src: "/img/design/emailer/small/small-4.webp" },
+  { title: "Puneri Paltan Match Tickets Exclusive Fan Emailer", src: "/img/design/emailer/small/small-5.webp" },
+  { title: "Kaziranga University Course Admissions Announcement Email", src: "/img/design/emailer/small/small-6.webp" },
+  { title: "Goldiee Masale Authentic Spices Range Product Newsletter", src: "/img/design/emailer/small/small-7.webp" },
+  { title: "Suhana Quick Meal Mixes Digital Web Banner", src: "/img/design/web-banner/small/small-1.webp" },
+  { title: "Bata End of Season Sale High-Impact Display Banner", src: "/img/design/web-banner/small/small-2.webp" },
+  { title: "Hell Energy Drink High Voltage Digital Ad Banner", src: "/img/design/web-banner/small/small-3.webp" },
+  { title: "Hockey India National Tournament Homepage Hero Banner", src: "/img/design/web-banner/small/small-4.webp" },
+  { title: "Kumar Resorts Lonavala Weekend Getaway Promotional Banner", src: "/img/design/web-banner/small/small-5.webp" },
+  { title: "Bengal Warriors Matchday Win Celebration Animated Graphic", src: "/img/design/gif/small/small-1.webp" },
+  { title: "Times Fashion Week Designer Spotlight Motion Graphic", src: "/img/design/gif/small/small-2.webp" },
+  { title: "PINC Wealth Advisory Investment Solutions Digital Graphic", src: "/img/design/gif/small/small-3.webp" },
+  { title: "Cadini Italy Luxury Menswear Seasonal Lookbook Graphic", src: "/img/design/gif/small/small-4.webp" },
+  { title: "Parry's Pure Refined Sugar Festive Cooking Social Graphic", src: "/img/design/gif/small/small-5.webp" },
 ];
 
 const otherDesignServices = [

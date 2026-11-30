@@ -24,43 +24,43 @@ import { Autoplay } from "swiper/modules";
 
 const recentLogoWork = [
   {
-    title: "Logo Design 9",
+    title: "Goldiee Queen Women Empowerment Logo Design",
     src: "/img/digital/social-meida-creatives/square-size/logo-9-big.webp",
   },
   {
-    title: "Logo Design 10",
+    title: "Happlykids Brand Identity & Logo Design",
     src: "/img/digital/social-meida-creatives/square-size/logo-10-big.webp",
   },
   {
-    title: "Logo Design 1",
+    title: "CORTEX Medical and Surgical Training Hub Logo Design",
     src: "/img/digital/social-meida-creatives/square-size/logo-1-small.webp",
   },
   {
-    title: "Logo Design 2",
+    title: "Future Monomer Packaging Brand Logo Design",
     src: "/img/digital/social-meida-creatives/square-size/logo-2-small.webp",
   },
   {
-    title: "Logo Design 3",
+    title: "Golden Egg Heritage Group Brand Logo Design",
     src: "/img/digital/social-meida-creatives/square-size/logo-3-small.webp",
   },
   {
-    title: "Logo Design 4",
+    title: "GOD Relations India Corporate Logo Design",
     src: "/img/digital/social-meida-creatives/square-size/logo-4-small.webp",
   },
   {
-    title: "Logo Design 5",
+    title: "Shake Hands Pet Care Brand Logo Design",
     src: "/img/digital/social-meida-creatives/square-size/logo-5-small.webp",
   },
   {
-    title: "Logo Design 6",
+    title: "Trans Leap HR Services Company Logo Design",
     src: "/img/digital/social-meida-creatives/square-size/logo-6-small.webp",
   },
   {
-    title: "Logo Design 7",
+    title: "Traveling Suzy Travel Community Logo Design",
     src: "/img/digital/social-meida-creatives/square-size/logo-7-small.webp",
   },
   {
-    title: "Logo Design 8",
+    title: "USK Partners Financial Advisory Logo Design",
     src: "/img/digital/social-meida-creatives/square-size/logo-8-small.webp",
   },
 ];

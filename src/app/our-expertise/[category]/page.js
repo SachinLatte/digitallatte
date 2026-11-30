@@ -1,5 +1,6 @@
 import services from "../../../data/services";
 import { serviceCategories } from "@/data/serviceCategories";
+import { productionFaqs } from "@/data/productionServices";
 import { notFound } from "next/navigation";
 import DigitalServices from "./components/DigitalServices";
 import DesignServices from "./components/DesignServices";
@@ -100,6 +101,27 @@ export default async function CategoryPage({ params }) {
     ],
   };
 
+  const faqs =
+    catData?.faqs ||
+    categoryData?.faqs ||
+    (normalizedCategory === "production-services" ? productionFaqs : null);
+
+  const faqSchema =
+    faqs && faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: typeof f.answer === "string" ? f.answer : f.question,
+            },
+          })),
+        }
+      : null;
+
   const renderContent = () => {
     switch (normalizedCategory) {
       case "digital-services":
@@ -120,6 +142,7 @@ export default async function CategoryPage({ params }) {
   return (
     <>
       <JsonLd data={breadcrumbSchema} />
+      {faqSchema && <JsonLd data={faqSchema} />}
       {renderContent()}
     </>
   );

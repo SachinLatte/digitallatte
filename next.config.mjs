@@ -28,6 +28,21 @@ const nextConfig = {
 
       return [
         {
+          source: "/who-we-are-digital-agency/",
+          destination: "/who-we-are/",
+          permanent: true,
+        },
+        {
+          source: "/faqs/",
+          destination: "/faq/",
+          permanent: true,
+        },
+        {
+          source: "/our-expertise/digital-marketing-services/Search-Engine-Optimization-SEO/",
+          destination: "/our-expertise/digital-services/seo/",
+          permanent: true,
+        },
+        {
           source: "/our-expertise/design-services/logo-designing/",
           destination: "/our-expertise/design-services/logo-design/",
           permanent: true,

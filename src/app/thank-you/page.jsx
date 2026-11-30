@@ -31,8 +31,29 @@ export default function ThankYouPage() {
         const path = document.referrer.replace(window.location.origin, "") || "/";
         setFromPage(path);
       }
+
+      // Analytics & Conversion Tracking Verification (GA4, GTM, Meta Pixel)
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "form_submission_success",
+        page_source: stored || fromPage,
+      });
+
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "generate_lead", {
+          event_category: "Contact Form",
+          event_label: stored || fromPage,
+        });
+        window.gtag("event", "conversion", {
+          send_to: "AW-1003125856",
+        });
+      }
+
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "Lead");
+      }
     }
-  }, []);
+  }, [fromPage]);
 
   // Text typing animation matching the branding
   useEffect(() => {

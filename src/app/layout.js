@@ -23,8 +23,8 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const metadata = {
   metadataBase: new URL("https://digitallatte.in"),
   title: {
-    default: "Best Digital Agency Mumbai | Social Media Marketing | India",
-    template: "%s | Digital Latte",
+    default: "Best Digital Agency Mumbai | Social Media Marketing | India | Digital Latte",
+    template: "%s",
   },
   description:
     "Digital Latte is a full-service Creative Digital Marketing Agency in Mumbai, India. Get the best digital experts to boost your social media & digital presence.",

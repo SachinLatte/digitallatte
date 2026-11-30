@@ -16,6 +16,8 @@ import {
 import ContactSection from "../../../components/common/ContactSection";
 import ClientsCarousel from "../../../components/case-studies/ClientsCarousel";
 import BeyondServicesCarousel from "../../../components/common/BeyondServicesCarousel";
+import ProductionFaq from "./ProductionFaq";
+import { digitalServicesFaqs } from "@/data/serviceCategories";
 
 const digitalServices = [
   {
@@ -139,6 +141,7 @@ export default function DigitalServices({ data, categoryKey }) {
 
   const clientsTitle = data?.clientsTitle || "OUR CLIENTS";
   const showClients = data?.showClients !== undefined ? data.showClients : true;
+  const faqs = data?.faqs || digitalServicesFaqs;
 
   const currentSlug = data?.slug || categoryKey || "digital-services";
 
@@ -208,9 +211,9 @@ export default function DigitalServices({ data, categoryKey }) {
       {/* 3. Bio Description Section */}
       <section className="w-full bg-white py-16 select-none">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-4 flex flex-col text-center">
-          <h1 className="font-sans text-[36px] w769:text-[28px] text-[#16110f] tracking-normal mb-8 select-none">
+          <h2 className="font-sans text-[36px] w769:text-[28px] text-[#16110f] tracking-normal mb-8 select-none">
             <span className="block font-medium">{bioTitle}</span>
-          </h1>
+          </h2>
           <div className="font-libre text-center mx-auto text-[#000] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 select-none">
             {bioParagraphs.map((p, pIdx) => (
               <p
@@ -277,7 +280,16 @@ export default function DigitalServices({ data, categoryKey }) {
         titleHighlight="DIGITAL"
       />
 
-      {/* 6. Clients Carousel */}
+      {/* 6. Frequently Asked Questions */}
+      {faqs && faqs.length > 0 && (
+        <ProductionFaq
+          items={faqs}
+          id="digital-services-faq"
+          namePrefix="digital-faq"
+        />
+      )}
+
+      {/* 7. Clients Carousel */}
       {showClients && <ClientsCarousel title={clientsTitle} />}
 
       {/* 7. Let's Talk CTA */}

@@ -26,59 +26,59 @@ import { Autoplay } from "swiper/modules";
 const recentWork = [
   {
     src: "/img/digital/social-meida-creatives/full-size/pinc2.webp",
-    alt: "PINC",
+    alt: "PINC Wealth Advisory Brand Identity & Social Campaign",
   },
   {
     src: "/img/digital/social-meida-creatives/full-size/bengal-warriors1.webp",
-    alt: "Bengal Warriors",
+    alt: "Bengal Warriors Pro Kabaddi League Matchday Social Media Campaign",
   },
   {
     src: "/img/digital/social-meida-creatives/full-size/dcb1.webp",
-    alt: "DCB Bank",
+    alt: "DCB Bank Digital Banking & Savings Social Media Creative",
   },
   {
     src: "/img/digital/social-meida-creatives/full-size/goldiee1.webp",
-    alt: "Goldiee Masale",
+    alt: "Goldiee Masale Festive Recipes & Engagement Campaign",
   },
   {
     src: "/img/digital/social-meida-creatives/full-size/hocky1.webp",
-    alt: "Hockey Campaign",
+    alt: "Hockey India International Tournament Fan Cheer Campaign",
   },
   {
     src: "/img/digital/social-meida-creatives/full-size/ku-1.webp",
-    alt: "Kaziranga University",
+    alt: "Kaziranga University Campus Life & Admissions Campaign",
   },
   {
     src: "/img/digital/social-meida-creatives/full-size/puneripaltan1.webp",
-    alt: "Puneri Paltan",
+    alt: "Puneri Paltan #Paltangiri Match Buzz & Player Highlights",
   },
   {
     src: "/img/digital/social-meida-creatives/full-size/patna2.webp",
-    alt: "Patna Pirates",
+    alt: "Patna Pirates Pro Kabaddi Championship Social Creatives",
   },
   {
     src: "/img/digital/social-meida-creatives/full-size/suhana.webp",
-    alt: "Suhana Masale",
+    alt: "Suhana Masale Traditional Flavour Stories & UGC Campaign",
   },
   {
     src: "/img/digital/social-meida-creatives/full-size/1-big.webp",
-    alt: "Creative 1",
+    alt: "Tim Hortons India Store Launch & Fresh Brew Social Campaign",
   },
   {
     src: "/img/digital/social-meida-creatives/full-size/3-big.webp",
-    alt: "Creative 2",
+    alt: "Hell Energy Drink Active Lifestyle & High-Octane Engagement Post",
   },
   {
     src: "/img/digital/social-meida-creatives/full-size/4-big.webp",
-    alt: "Creative 3",
+    alt: "Haldiram Snack Fest & Quick Commerce Social Promotion",
   },
   {
     src: "/img/digital/social-meida-creatives/full-size/5-big.webp",
-    alt: "Creative 4",
+    alt: "Times Fashion Week Runway Showcase & Influencer Coverage",
   },
   {
     src: "/img/digital/social-meida-creatives/full-size/6-big.webp",
-    alt: "Creative 5",
+    alt: "Cadini Italy Autumn-Winter Menswear Social Media Visual",
   },
 ];
 

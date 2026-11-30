@@ -24,47 +24,47 @@ import { Autoplay } from "swiper/modules";
 
 const recentPrintWork = [
   {
-    title: "Print Creative 8",
+    title: "Puneri Paltan Team Bus Branding & OOH Campaign",
     src: "/img/design/print/small-8.webp",
   },
   {
-    title: "Print Creative 10",
+    title: "DCB Bank Corporate Print Collateral & Annual Report",
     src: "/img/design/print/small-10.webp",
   },
   {
-    title: "Print Creative 7",
+    title: "Puneri Paltan #Paltangiri Pro Kabaddi Player Jersey Campaign Poster",
     src: "/img/design/print/small-7.webp",
   },
   {
-    title: "Print Creative 9",
+    title: "Suhana Masale Traditional Recipe Cookbook & Packaging Print",
     src: "/img/design/print/small-9.webp",
   },
   {
-    title: "Print Creative 11",
+    title: "Kaziranga University Admission Brochure & Prospectus Design",
     src: "/img/design/print/small-11.webp",
   },
   {
-    title: "Print Creative 6",
+    title: "Manoj Multifoods Pan-India Sales Network Distribution Creative",
     src: "/img/design/print/small-6.webp",
   },
   {
-    title: "Print Creative 1",
+    title: "Bengal Warriors Pro Kabaddi Stadium & Match Day Print Campaign",
     src: "/img/design/print/small-1.webp",
   },
   {
-    title: "Print Creative 2",
+    title: "Novotel Imagica Khopoli Vacation Print Advertisement & Flyer",
     src: "/img/design/print/small-2.webp",
   },
   {
-    title: "Print Creative 3",
+    title: "Parinee Juhu Half Marathon with Hrithik Roshan Event Flyer",
     src: "/img/design/print/small-3.webp",
   },
   {
-    title: "Print Creative 4",
+    title: "Rêves Travels South India Holiday Package Tour Brochure",
     src: "/img/design/print/small-4.webp",
   },
   {
-    title: "Print Creative 5",
+    title: "TopDog Luxury Pet Resorts Facility Launch Print Advertisement",
     src: "/img/design/print/small-5.webp",
   },
 ];

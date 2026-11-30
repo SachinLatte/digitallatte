@@ -156,12 +156,15 @@ export default function SeoServices() {
             </p>
             <p>
               We specialise in developing search campaigns that deliver
-              visibility, traffic, rankings & conversions. With well-researched,
-              strategic and brand-specific Search Engine Optimization, we help
-              strengthen your brand's online presence and elevate your online
-              presence. Be it Keyword research, On-page optimisation, Off-page
-              optimisation, Link building, Submissions or Content generation, we
-              leave no stone unturned.
+              visibility, qualified traffic, authority & conversions. Combining
+              technical SEO, Core Web Vitals, Structured Data (Schema.org), and
+              content architecture, we prepare your brand not just for traditional
+              search, but also for AI search engines through Answer Engine
+              Optimization (AEO) and Generative Engine Optimization (GEO). Be it
+              AI search discoverability (Google AI Overviews, ChatGPT, Perplexity),
+              keyword intent research, on-page & off-page optimisation, link
+              authority, or technical performance, we ensure your brand commands
+              the digital search landscape.
             </p>
             <p>Write to us for a free SEO analysis.</p>
           </div>

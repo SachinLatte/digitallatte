@@ -1,4 +1,112 @@
 // Accurate data for all 5 core service pillars
+export const digitalServicesFaqs = [
+  {
+    question: "What digital marketing services does a full-service agency provide?",
+    answer: "A full-service digital marketing agency can combine social media marketing, SEO, digital media planning, influencer and celebrity campaigns, ecommerce and quick-commerce content, digital strategy, and analytics. The goal is not to use every channel, but to connect the right channels around one customer journey and measurable business objective."
+  },
+  {
+    question: "How do I choose the right digital marketing channels for my brand?",
+    answer: "Channel selection should start with the audience, buying journey, business objective, budget and type of demand you need to create or capture. Search can capture active intent, social can build discovery and community, paid media can scale reach and conversions, and influencer or celebrity activity can add credibility and cultural relevance. A good strategy gives every channel a defined role instead of spreading budget evenly across platforms."
+  },
+  {
+    question: "What is the difference between SEO, social media and paid digital advertising?",
+    answer: "SEO builds organic visibility when people actively search for information, products or services. Social media builds ongoing brand presence, engagement and discovery, while paid advertising uses media budgets to reach selected audiences and drive measurable actions at scale. They solve different parts of the customer journey and often perform best when planned together."
+  },
+  {
+    question: "How should digital marketing performance be measured?",
+    answer: "Measurement should reflect the objective of each channel and the wider business goal. Useful metrics can include organic visibility, qualified traffic, reach, engagement, watch time, leads, sales, conversion rate, cost per acquisition and return on ad spend. Reporting should explain what is changing, why it is changing and what action should be taken next rather than presenting platform metrics in isolation."
+  },
+  {
+    question: "Why work with an integrated digital marketing agency in Mumbai, India?",
+    answer: "An integrated agency can connect strategy, content, creative, media, SEO, analytics, ecommerce and technology under one direction, reducing gaps between specialist partners. For brands operating from Mumbai or across India, local market understanding can also help with platform behaviour, regional audiences and cultural context while still supporting national or international campaigns."
+  },
+  {
+    question: "Can one digital strategy support both brand building and performance marketing?",
+    answer: "Yes. Brand and performance should not operate as separate systems. Brand activity can create awareness, preference and future demand, while performance activity captures and converts demand more directly. Shared audience insights, creative learning, landing-page data and analytics can help both sides improve over time."
+  }
+];
+
+export const designServicesFaqs = [
+  {
+    question: "What design services does a creative agency provide?",
+    answer: "A creative design agency can support a brand across identity, user experience, digital communication, print collateral and logo design. The objective is not only to make individual assets look attractive, but to create a consistent visual and functional system across every customer touchpoint. The right mix depends on whether the brand is being created, refreshed or scaled across new channels."
+  },
+  {
+    question: "What is the difference between branding and design?",
+    answer: "Branding defines how a business wants to be understood: its positioning, personality, promise and overall identity. Design translates that thinking into tangible experiences such as logos, typography, colour systems, websites, packaging, presentations and campaigns. Design is therefore a major expression of the brand, but a strong brand also depends on strategy, messaging, behaviour and consistency."
+  },
+  {
+    question: "When should a company consider a rebrand or visual refresh?",
+    answer: "A rebrand may be appropriate when the business has changed significantly, entered new markets, outgrown its visual identity, merged with another company or needs to reposition. A lighter visual refresh may be enough when the core brand remains relevant but the system looks dated or inconsistent. The decision should be based on business change and audience perception, not simply design trends."
+  },
+  {
+    question: "Why is user experience part of a design strategy?",
+    answer: "Design is not only visual; it shapes how easily people can understand, navigate and complete tasks. User experience design considers information hierarchy, interaction, usability and the decisions users need to make. When UX and visual design work together, websites, apps and digital campaigns are more likely to feel intuitive as well as distinctive."
+  },
+  {
+    question: "How do I choose a design agency in Mumbai or India?",
+    answer: "Look for an agency that can explain the thinking behind its work, not just show attractive outputs. Review whether the portfolio demonstrates brand consistency, strategic understanding, usability and the ability to work across formats. For a Mumbai or India-based brand, it can also be useful to work with a team that understands local audiences while designing systems that can scale nationally or internationally."
+  },
+  {
+    question: "How do you maintain design consistency across digital and offline channels?",
+    answer: "Consistency comes from a clear design system that defines logos, typography, colours, imagery, layouts, iconography and usage principles, then adapts those rules intelligently for each medium. Website banners, social posts, brochures and presentations should feel related without becoming identical. Shared templates, guidelines and review processes help teams scale output while protecting the brand."
+  }
+];
+
+export const webDevelopmentServicesFaqs = [
+  {
+    question: "What development services does a digital agency provide?",
+    answer: "A digital development agency can design and build websites, microsites, ecommerce platforms, mobile experiences and content management systems, then support them through maintenance and security. The work should connect technology with user experience, performance and business goals. The right solution depends on how much content, integration, custom functionality and future scalability the organisation needs."
+  },
+  {
+    question: "Should a business choose a custom website or a platform-based solution?",
+    answer: "The right choice depends on the complexity of the experience, budget, internal team, integration requirements and expected scale. Platform-based solutions can be efficient for common business and ecommerce needs, while custom development is useful when workflows, functionality or system integrations are highly specific. The decision should account for long-term maintenance and content ownership, not only launch cost."
+  },
+  {
+    question: "What makes a business website fast, secure and scalable?",
+    answer: "Performance depends on efficient code, optimised media, suitable hosting, caching and careful third-party integrations. Security requires updates, access controls, backups and monitoring appropriate to the platform. Scalability comes from sound architecture and a CMS or codebase that can accommodate new content, traffic and functionality without repeated rebuilds."
+  },
+  {
+    question: "How important is mobile responsiveness in web development?",
+    answer: "Mobile responsiveness is essential because users may access the same website across phones, tablets and desktops with different screen sizes and connection conditions. Responsive development ensures layouts, navigation, forms and media adapt appropriately. Mobile usability also affects customer experience and can influence search performance, so it should be considered from the start rather than as a final adjustment."
+  },
+  {
+    question: "What should be planned before website development begins?",
+    answer: "Before development, define the business objective, audience, page structure, content ownership, required integrations, CMS needs, analytics, SEO requirements, security expectations and launch responsibilities. Wireframes or prototypes can help resolve user journeys before coding starts. Clear planning reduces late-stage changes and helps design, content and development teams work from the same priorities."
+  },
+  {
+    question: "Why work with a development agency that also handles design and digital marketing?",
+    answer: "A connected team can consider UX, content, SEO, analytics and campaign needs while the website is being built rather than after launch. This helps avoid situations where a technically functional website is difficult to market, measure or update. An integrated agency can also coordinate future landing pages, campaigns and maintenance with the original platform architecture."
+  }
+];
+
+export const aiExcellenceServicesFaqs = [
+  {
+    question: "What is an AI creative agency?",
+    answer: "An AI creative agency combines human strategy, creativity and brand thinking with artificial intelligence to develop content faster and explore new creative possibilities. At Digital Latte, AI supports the creative process across video, visuals, characters, product imagery and audio, while human teams continue to direct, curate and refine the final output."
+  },
+  {
+    question: "What AI creative services does Digital Latte offer?",
+    answer: "Digital Latte's AI Excellence offering includes AI Video Production, Generative AI, AI Character Development, AI Product Visualisation, and AI Audio Production. Together, these capabilities help brands create films, campaign visuals, digital characters, product imagery, voiceovers, sound and scalable content across platforms and markets."
+  },
+  {
+    question: "How can brands use AI in marketing and creative campaigns?",
+    answer: "Brands can use AI to create campaign visuals, advertising films, social content, product imagery, digital characters, multilingual voiceovers and multiple creative adaptations. AI also makes it possible to explore concepts and visual worlds that may be difficult or expensive to produce conventionally, while allowing approved ideas to scale across formats and audiences."
+  },
+  {
+    question: "Does AI replace human creativity in advertising and marketing?",
+    answer: "No. AI expands what creative teams can explore and produce, but strategy, storytelling, taste and judgment still require human direction. Digital Latte follows a Human + AI approach where ideas and brand objectives lead the process, while AI helps bring those ideas to life in new and more scalable ways."
+  },
+  {
+    question: "How do you ensure AI-generated content stays consistent with a brand?",
+    answer: "We start with the brand rather than the AI tool. Existing identity, visual language, tone, audience, product details and campaign objectives guide the creative direction. Every output is then selected, refined and quality-checked so that the work feels intentionally designed for the brand rather than looking like generic AI-generated content."
+  },
+  {
+    question: "Why work with an AI-powered digital marketing agency in Mumbai, India?",
+    answer: "Working with an AI-powered digital marketing agency gives brands access to creative strategy, digital expertise and AI production within one integrated team. Digital Latte combines its experience across digital marketing, design and content production with AI capabilities to help brands create, adapt and scale high-quality creative across India and global markets."
+  }
+];
+
 export const serviceCategories = [
   {
     slug: "digital-services",
@@ -13,6 +121,7 @@ export const serviceCategories = [
       "With expertise across every platform, every device, and every manner to communicate and connect with audiences online, We'll help you understand the complexity of our ever-changing digital world and simplify it for optimal impact. We create engaging content, use consumer insights to connect with your customers, build your brand, drive commerce and craft digital first experiences to help you create sustainable influence for engaging your audience and energising your organisation to thrive and grow.",
       "Explore our Digital Marketing Services & embrace the Digital First approach to transform your brand.",
     ],
+    faqs: digitalServicesFaqs,
     subServices: [
       {
         slug: "social-media-marketing",
@@ -24,9 +133,9 @@ export const serviceCategories = [
       {
         slug: "seo",
         title: "Search Engine Optimization",
-        description: "If you regularly use Google then you've probably realised that when you search for something you don't typically scroll...",
+        description: "Boost your organic visibility with Technical SEO, AEO, GEO (Generative Engine Optimization), Structured Data, and AI Search discoverability.",
         metaTitle: "SEO Services in Mumbai | Search Engine Optimization Company",
-        metaDescription: "Rank on the first page of Google with the best SEO Services in Mumbai. Drive organic traffic and boost sales with expert SEO solutions.",
+        metaDescription: "Rank on the first page of Google and AI search engines with technical SEO, AEO, GEO, structured data, and content optimization from Digital Latte Mumbai.",
       },
       {
         slug: "digital-media-planning",
@@ -136,6 +245,7 @@ export const serviceCategories = [
     ],
     clientsTitle: "OUR CLIENTS",
     showClients: true,
+    faqs: digitalServicesFaqs,
     metaTitle: "Digital Services & Marketing | Digital Latte",
     metaDescription: "We are a full-service creative digital marketing agency offering social media marketing, online media planning, SEO, content creation, influencer marketing.",
     order: 1,
@@ -242,6 +352,7 @@ export const serviceCategories = [
     ],
     clientsTitle: "OUR CLIENTS",
     showClients: true,
+    faqs: designServicesFaqs,
     metaTitle: "Creative Design Services & Branding | Digital Latte",
     metaDescription: "We are a Creative Digital Agency in Mumbai, India dedicated to create amazing design experience through User Experience, Digital & Print Designs, Branding.",
     order: 2,
@@ -343,6 +454,7 @@ export const serviceCategories = [
     ],
     clientsTitle: "OUR CLIENTS",
     showClients: true,
+    faqs: webDevelopmentServicesFaqs,
     metaTitle: "Best Web Development Company | Website Design Mumbai | Digital Latte",
     metaDescription: "We are a creative digital agency in Mumbai, India coding best web & mobile products through website development, mobile application, Ecommerce solutions.",
     order: 3,
@@ -460,6 +572,7 @@ export const serviceCategories = [
     slug: "ai-excellence",
     name: "AI Excellence",
     icon: "robot",
+    faqs: aiExcellenceServicesFaqs,
     description: "Scale your brand with AI video production, generative design, character avatars, and synthetic voiceovers.",
     heroHeading: "TURNING <span class='font-bold'>IMAGINATION</span> INTO <br class='hidden md:block' />EXTRAORDINARY <span class='font-bold'>POSSIBILITIES</span>,<br class='hidden md:block' /> POWERED BY <span class='font-bold'>AI</span>.",
     heroImage: "/img/services/brain-bg.webp",

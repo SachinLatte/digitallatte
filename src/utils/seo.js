@@ -16,13 +16,23 @@ export function constructMetadata({
   const fullUrl = url.startsWith("http") ? url : `${SITE_URL}${url.startsWith("/") ? url : `/${url}`}`;
   const fullImage = image.startsWith("http") ? image : `${SITE_URL}${image.startsWith("/") ? image : `/${image}`}`;
 
-  const metaTitle = title
-    ? `${title} | ${SITE_NAME}`
+  const rawTitle = title
+    ? title.trim()
     : "Best Digital Agency Mumbai | Social Media Marketing | India";
+
+  // Clean any multiple or trailing repeated occurrences of "Digital Latte"
+  const cleanedTitle = rawTitle.replace(/(?:\s*[|\-–—]\s*Digital Latte)+$/gi, "").trim();
+
+  // Ensure exactly one single clean brand suffix
+  const metaTitle = `${cleanedTitle} | ${SITE_NAME}`;
   
   const metaDescription =
     description ||
     "Digital Latte is a full-service Creative Digital Marketing Agency in Mumbai, India. Get the best digital experts to boost your social media & digital presence.";
+
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  const isStaging = basePath.includes("test_link") || process.env.NEXT_PUBLIC_IS_STAGING === "true";
+  const shouldNoIndex = noIndex || isStaging;
 
   return {
     title: metaTitle,
@@ -56,7 +66,7 @@ export function constructMetadata({
       description: metaDescription,
       images: [fullImage],
     },
-    robots: noIndex
+    robots: shouldNoIndex
       ? {
           index: false,
           follow: false,

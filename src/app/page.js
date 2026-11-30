@@ -159,11 +159,11 @@ export default function Home() {
                 return (
                   <div key={cat.key} className={`${cat.bgClass} text-white py-12 w1367:py-10 px-8 w1367:px-5 text-center flex flex-col items-center`}>
                     <Image src={getAssetPath(cat.icon)} alt={`${cat.title} Services`} width={48} height={48} className="h-12 w-12 object-contain" />
-                    <h1 className="mb-5 mt-2">
+                    <h3 className="mb-5 mt-2">
                       <Link href={`/our-expertise/${cat.key}`} className="text-[#e07f2a] hover:text-white transition duration-300 text-xl font-bold uppercase tracking-[2px]">
                         {cat.title}
                       </Link>
-                    </h1>
+                    </h3>
                     <ul className="space-y-3 flex-1 flex flex-col justify-start">
                       {items.map((item) => {
                         const href = item.href ?? `/our-expertise/${cat.key}/${item.slug}`;

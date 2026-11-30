@@ -31,20 +31,20 @@ export const recentWork = [
 ];
 
 export const carouselImages = [
-  { src: `${basePath}/img/digital/social-meida-creatives/square-size/3-small.webp`, title: "Social Media Creative 3" },
-  { src: `${basePath}/img/digital/social-meida-creatives/full-size/4-big.webp`, title: "Social Media Creative 4" },
-  { src: `${basePath}/img/digital/social-meida-creatives/full-size/5-big.webp`, title: "Social Media Creative 5" },
-  { src: `${basePath}/img/digital/social-meida-creatives/full-size/6-big.webp`, title: "Social Media Creative 6" },
-  { src: `${basePath}/img/digital/social-meida-creatives/full-size/7-big.webp`, title: "Social Media Creative 7" },
-  { src: `${basePath}/img/digital/social-meida-creatives/full-size/8-big.webp`, title: "Social Media Creative 8" },
-  { src: `${basePath}/img/digital/social-meida-creatives/full-size/9-big.webp`, title: "Social Media Creative 9" },
-  { src: `${basePath}/img/digital/social-meida-creatives/full-size/10-big.webp`, title: "Social Media Creative 10" },
-  { src: `${basePath}/img/digital/social-meida-creatives/full-size/12-big.webp`, title: "Social Media Creative 12" },
-  { src: `${basePath}/img/digital/social-meida-creatives/full-size/13-big.webp`, title: "Social Media Creative 13" },
-  { src: `${basePath}/img/digital/social-meida-creatives/full-size/11-big.webp`, title: "Social Media Creative 11" },
-  { src: `${basePath}/img/digital/social-meida-creatives/full-size/14-big.webp`, title: "Social Media Creative 14" },
-  { src: `${basePath}/img/digital/social-meida-creatives/full-size/15-big.webp`, title: "Social Media Creative 15" },
-  { src: `${basePath}/img/digital/social-meida-creatives/full-size/1-big.webp`, title: "Social Media Creative 1" },
-  { src: `${basePath}/img/digital/social-meida-creatives/full-size/2-big.webp`, title: "Social Media Creative 2" }
+  { src: `${basePath}/img/digital/social-meida-creatives/square-size/3-small.webp`, title: "Hell Energy Drink Active Social Engagement Creative" },
+  { src: `${basePath}/img/digital/social-meida-creatives/full-size/4-big.webp`, title: "Haldiram Quick Commerce Product Campaign" },
+  { src: `${basePath}/img/digital/social-meida-creatives/full-size/5-big.webp`, title: "Times Fashion Week Digital Runway Creative" },
+  { src: `${basePath}/img/digital/social-meida-creatives/full-size/6-big.webp`, title: "Cadini Italy Autumn-Winter Menswear Social Visual" },
+  { src: `${basePath}/img/digital/social-meida-creatives/full-size/7-big.webp`, title: "Goldiee Masale Traditional Spices Recipe Creative" },
+  { src: `${basePath}/img/digital/social-meida-creatives/full-size/8-big.webp`, title: "DCB Bank Smart Banking Solutions Social Post" },
+  { src: `${basePath}/img/digital/social-meida-creatives/full-size/9-big.webp`, title: "Hockey India International Tournament Campaign" },
+  { src: `${basePath}/img/digital/social-meida-creatives/full-size/10-big.webp`, title: "Kaziranga University Student Experience Creative" },
+  { src: `${basePath}/img/digital/social-meida-creatives/full-size/12-big.webp`, title: "Puneri Paltan Pro Kabaddi Fan Cheer Campaign" },
+  { src: `${basePath}/img/digital/social-meida-creatives/full-size/13-big.webp`, title: "Patna Pirates Matchday Highlights Creative" },
+  { src: `${basePath}/img/digital/social-meida-creatives/full-size/11-big.webp`, title: "Suhana Masale Flavour Stories Social Creative" },
+  { src: `${basePath}/img/digital/social-meida-creatives/full-size/14-big.webp`, title: "PINC Wealth Advisory Investment Solutions Post" },
+  { src: `${basePath}/img/digital/social-meida-creatives/full-size/15-big.webp`, title: "Parry's Pure Refined Sugar Festive Cooking Post" },
+  { src: `${basePath}/img/digital/social-meida-creatives/full-size/1-big.webp`, title: "Tim Hortons Fresh Brew & Coffee Launch Creative" },
+  { src: `${basePath}/img/digital/social-meida-creatives/full-size/2-big.webp`, title: "Bengal Warriors Pro Kabaddi Stadium Campaign" }
 ];
 
