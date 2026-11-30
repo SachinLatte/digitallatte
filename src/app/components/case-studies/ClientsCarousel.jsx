@@ -11,8 +11,6 @@ import { clients } from "../../../data/clientele";
 import "swiper/css";
 
 export default function ClientsCarousel({ title = "OUR CLIENTS" }) {
-  const clientLogos = clients.map((c) => c.logo);
-
   const renderTitle = () => {
     if (!title) return null;
     const parts = title.trim().split(" ");
@@ -75,11 +73,11 @@ export default function ClientsCarousel({ title = "OUR CLIENTS" }) {
           }}
           className="w-full flex items-center justify-center pointer-events-none"
         >
-          {clientLogos.map((logo, index) => (
-            <SwiperSlide key={index} className="flex justify-center items-center h-[90px] w501:h-[70px]">
+          {clients.map((client, index) => (
+            <SwiperSlide key={client.name || index} className="flex justify-center items-center h-[90px] w501:h-[70px]">
               <Image
-                src={getAssetPath(logo)}
-                alt="Client Logo"
+                src={getAssetPath(client.logo)}
+                alt={`${client.name} Logo`}
                 width={160}
                 height={60}
                 className="max-h-[60px] max-w-[160px] w-auto h-auto object-contain select-none transition-transform duration-300"

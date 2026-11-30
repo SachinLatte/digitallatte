@@ -1,7 +1,6 @@
 import { getAssetPath } from "../utils/assetPath";
 import Link from "next/link";
 import Image from "next/image";
-import Button from "./components/ui/Button";
 import SectionHeading from "./components/ui/SectionHeading";
 import StatsCounter from "./components/home/StatsCounter";
 import ContactSection from "./components/common/ContactSection";
@@ -11,6 +10,7 @@ import { BsArrowRight } from "react-icons/bs";
 import { caseStudies } from "../data/caseStudies";
 import { clients } from "../data/clientele";
 import HomeTopBrands from "./components/home/HomeTopBrands";
+import HomeHeroVideoSection, { HomeCoffeeCupVideo, HomeExpertiseVideo } from "./components/home/HomeHeroVideoSection";
 
 
 import { constructMetadata } from "../utils/seo";
@@ -40,27 +40,12 @@ export default function Home() {
             <p className="text-neutral-700 text-[16px] md:text-[20px] w1101:text-[17px] font-medium leading-[1.6] max-w-2xl mt-6">
               Boost your social media & digital marketing strategies with beautiful designs, superior content, and engaging experiences.
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Button href="/who-we-are" variant="solid">
-                Watch Video
-              </Button>
-            </div>
+            <HomeHeroVideoSection />
           </div>
 
           {/* Right Side: Video Container */}
-          <div className="flex justify- order-2 w769:order-1 w-full max-w-[500px] w1536:max-w-[445px] w1367:max-w-[440px] w1101:MSX-w-[400px] w1025:max-w-[400px] w769:max-w-[450px] w501:max-w-[350px] mx-auto">
-            <div className="w-full flex justify-center items-center">
-              <video
-                muted
-                playsInline
-                autoPlay
-                loop
-                preload="metadata"
-                className="w-full h-auto object-contain"
-              >
-                <source src={`${basePath}/img/home/coffee-cup.mp4`} type="video/mp4" />
-              </video>
-            </div>
+          <div className="flex justify-center order-2 w769:order-1 w-full max-w-[500px] w1536:max-w-[445px] w1367:max-w-[440px] w1101:max-w-[400px] w1025:max-w-[400px] w769:max-w-[450px] w501:max-w-[350px] mx-auto">
+            <HomeCoffeeCupVideo />
           </div>
 
         </div>
@@ -131,11 +116,7 @@ export default function Home() {
             </p>
 
             {/* Centered Loop Video */}
-            <div className="mt-8 w-full md:w-[85%] w1101:w-[90%] mx-auto rounded-2xl overflow-hidden">
-              <video muted playsInline autoPlay loop preload="metadata" className="w-full h-auto w769:h-[100px] w501:h-[70px] object-cover block">
-                <source src={`${basePath}/img/home/text.mp4`} type="video/mp4" />
-              </video>
-            </div>
+            <HomeExpertiseVideo />
           </div>
 
           {/* Skills Grid */}

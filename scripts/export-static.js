@@ -93,4 +93,45 @@ copyDirRecursive(nextStaticDir, outNextStatic);
 console.log("Processing HTML pages...");
 processHtmlFiles(nextServerAppDir);
 
+// 5. Generate legacy redirects for case studies
+console.log("Generating legacy case study static aliases...");
+const legacySlugs = [
+  "digital-marketing-case-study-tim-hortons-branding",
+  "digital-marketing-case-study-kaziranga-university-branding",
+  "digital-marketing-case-study-puneri-paltan-branding",
+  "digital-marketing-case-study-kumar-resorts",
+  "digital-marketing-case-study-patna-pirates",
+  "digital-marketing-case-study-puneri-paltan",
+  "digital-marketing-case-study-paltan-sobat-aarti",
+  "digital-marketing-instagram-ar-filter-case-study",
+  "digital-marketing-ugc-case-study-thanks-to-suhana",
+  "social-media-case-study-ipl-indian-food-league-campaign",
+  "digital-marketing-case-study-bengal-warriors",
+  "digital-marketing-case-study-readify",
+  "digital-marketing-case-study-reevive",
+  "digital-marketing-case-study-colors-of-freedom",
+  "digital-marketing-case-study-shades-of-summer",
+];
+
+for (const slug of legacySlugs) {
+  const slugDir = path.join(outDir, slug);
+  if (!fs.existsSync(slugDir)) {
+    fs.mkdirSync(slugDir, { recursive: true });
+  }
+  const redirectHtml = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting...</title>
+  <meta http-equiv="refresh" content="0; url=/case-studies/${slug}/">
+  <script>window.location.replace("/case-studies/${slug}/");</script>
+</head>
+<body>
+  <p>Redirecting to <a href="/case-studies/${slug}/">/case-studies/${slug}/</a>...</p>
+</body>
+</html>`;
+  fs.writeFileSync(path.join(slugDir, "index.html"), redirectHtml);
+  fs.writeFileSync(path.join(outDir, `${slug}.html`), redirectHtml);
+}
+
 console.log("\n✅ Static Export Complete! All updated files are in the 'out/' folder.");

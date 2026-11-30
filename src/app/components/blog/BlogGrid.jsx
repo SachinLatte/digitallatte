@@ -7,7 +7,8 @@ const postsPerPage = 6;
 const listingPath = "/digital-marketing-blog/";
 
 function getPageHref(page) {
-  return `${listingPath}${page > 1 ? `?page=${page}` : ""}#blog-posts`;
+  if (page <= 1) return `${listingPath}#blog-posts`;
+  return `${listingPath}page/${page}/#blog-posts`;
 }
 
 export default function BlogGrid({ posts, pageParam }) {
@@ -104,7 +105,7 @@ export default function BlogGrid({ posts, pageParam }) {
                     <div className="relative w-full aspect-[16/10] bg-neutral-50 overflow-hidden">
                       <Image
                         src={getAssetPath(post.image || "/img/og-img.png")}
-                        alt=""
+                        alt={post.title}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 33vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"

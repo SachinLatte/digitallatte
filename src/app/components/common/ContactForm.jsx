@@ -11,6 +11,7 @@ export default function ContactForm({ sourcePage = "Contact Us", submitLabel = "
   const pathname = usePathname();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [submitSuccess, setSubmitSuccess] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     contact: "",
@@ -28,11 +29,13 @@ export default function ContactForm({ sourcePage = "Contact Us", submitLabel = "
     }
     setFormData((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
+    if (submitSuccess) setSubmitSuccess("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitError("");
+    setSubmitSuccess("");
 
     // Frontend validations
     const newErrors = {};
@@ -67,7 +70,7 @@ export default function ContactForm({ sourcePage = "Contact Us", submitLabel = "
       const useLegacyEndpoint = legacyEndpoint && (host === "digitallatte.in" || host === "www.digitallatte.in");
       const res = useLegacyEndpoint
         ? await fetch(legacyEndpoint, { method: "POST", body: new URLSearchParams(formData) })
-        : await fetch(getAssetPath("/api/contact"), {
+        : await fetch(getAssetPath("/api/contact/"), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ ...formData, sourcePage }),
@@ -79,12 +82,16 @@ export default function ContactForm({ sourcePage = "Contact Us", submitLabel = "
       if (!res.ok || !accepted) {
         setSubmitError(data.message || "Failed to submit. Please try again.");
       } else {
+        const successMsg = data.message || "Thank you! Your message has been received.";
+        setSubmitSuccess(successMsg);
         setFormData({ name: "", contact: "", email: "", message: "" });
         setErrors({});
         if (typeof window !== "undefined") {
-          sessionStorage.setItem("thank_you_from", pathname || "/contact-us");
+          sessionStorage.setItem("thank_you_from", pathname || "/");
         }
-        router.push("/thank-you");
+        setTimeout(() => {
+          router.push("/thank-you");
+        }, 1200);
       }
     } catch (err) {
       console.error("Submission error:", err);
@@ -133,7 +140,7 @@ export default function ContactForm({ sourcePage = "Contact Us", submitLabel = "
   }
 
   return (
-    <form onSubmit={handleSubmit} className="w-full">
+    <form onSubmit={handleSubmit} noValidate className="w-full">
       <div className={isDialog ? "space-y-4 text-left sm:space-y-[25px]" : "relative w-full py-4 pr-2 pl-8 text-left md:pr-0 md:pb-8 md:pl-12 w991:pl-6"}>
         {renderField({ name: "name", label: "Name", placeholder: "Name*", icon: FaRegUser, type: "text" })}
         <div className={isDialog ? "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-3" : "grid grid-cols-1 gap-x-8 md:grid-cols-2"}>
@@ -145,6 +152,18 @@ export default function ContactForm({ sourcePage = "Contact Us", submitLabel = "
         {submitError && (
           <div role="alert" className={`mb-4 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-left text-xs ${isDialog ? "text-red-700" : "text-red-400"}`}>
             {submitError}
+          </div>
+        )}
+
+        {submitSuccess && (
+          <div
+            role="status"
+            aria-live="polite"
+            className={`mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-left text-sm font-medium ${
+              isDialog ? "text-emerald-700" : "text-emerald-400"
+            }`}
+          >
+            {submitSuccess}
           </div>
         )}
 

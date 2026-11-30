@@ -5,7 +5,7 @@ import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 
 function CounterItem({ icon, title, target }) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(target);
   const ref = useRef(null);
   useEffect(() => {
     let animationFrameId;
@@ -39,6 +39,7 @@ function CounterItem({ icon, title, target }) {
           if (animationFrameId) {
             cancelAnimationFrame(animationFrameId);
           }
+          setCount(0);
           animationFrameId = requestAnimationFrame(animate);
         } else {
           setCount(0);
@@ -80,7 +81,10 @@ function CounterItem({ icon, title, target }) {
       <h3 className="font-sans text-[16px] w1367:text-[15px] uppercase tracking-[2px] text-neutral-300 mb-2 w501:mb-0 font-semibold">
         {title}
       </h3>
-      <h4 className="font-sans text-[55px] w1367:text-[45px] w1025:text-[38px] font-bold text-white tracking-[2px]">
+      <h4
+        aria-label={`${target.toLocaleString()} ${title}`}
+        className="font-sans text-[55px] w1367:text-[45px] w1025:text-[38px] font-bold text-white tracking-[2px]"
+      >
         {count.toLocaleString()}
       </h4>
     </div>

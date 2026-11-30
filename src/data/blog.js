@@ -916,7 +916,7 @@ export const blogPosts = [
   },
   {
     "slug": "linkedin-launches-new-feature-polls",
-    "title": "LinkedIn launches new feature - Polls",
+    "title": "LinkedIn launches new feature – Polls",
     "excerpt": "After testing the feature for the last couple of months, LinkedIn has globally introduced the new ‘Polls’ feature.",
     "date": "Jun 12, 2020",
     "day": "12",
@@ -1511,7 +1511,7 @@ export const blogPosts = [
   },
   {
     "slug": "new-website-launch-for-the-agency",
-    "title": "Introducing the all new - www.digitallatte.in",
+    "title": "Introducing the all new – www.digitallatte.in",
     "excerpt": "Over the past few months, we've been beavering away creating a brand new website. Today, we are delighted to officially announce the launch of the all new digitallatte.in\nOur goal with this new website is to provide our visitors an easier way to learn about Digital Latte's services & offerings",
     "date": "Apr 15, 2019",
     "day": "15",

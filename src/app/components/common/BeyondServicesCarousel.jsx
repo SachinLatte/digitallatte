@@ -38,11 +38,8 @@ export default function BeyondServicesCarousel({
     return beyondPillars;
   }, [categories, currentCategory, filterCurrent]);
 
-  const canLoop = items.length > 1;
-  // Repeat whole sets so the card order stays consistent across the loop boundary.
-  const slides = canLoop && items.length < minimumLoopSlides
-    ? Array.from({ length: Math.ceil(minimumLoopSlides / items.length) }, () => items).flat()
-    : items;
+  const canLoop = items.length > 3;
+  const slides = items;
 
   return (
     <section data-beyond-services className={`w-full bg-white pt-20 pb-24 font-sans font-normal select-none overflow-hidden ${className}`}>
@@ -89,8 +86,8 @@ export default function BeyondServicesCarousel({
             }}
             className="w-full !overflow-visible"
           >
-            {slides.map((pillar, index) => (
-              <SwiperSlide key={`${pillar.category}-${Math.floor(index / items.length)}`} className="h-auto">
+            {slides.map((pillar) => (
+              <SwiperSlide key={pillar.category} className="h-auto">
                 <div className="relative rounded-[16px] overflow-hidden bg-[#ebebeb] w-full group cursor-pointer shadow-sm hover:shadow-md transition-shadow">
                   {/* Background Image */}
                   <Image

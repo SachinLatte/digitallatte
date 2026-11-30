@@ -948,6 +948,11 @@ export const otherCaseStudies = [
     image: "/img/case-studies/puneri-paltan-branding/puneri-paltan-case-study-thumb.webp"
   },
   {
+    slug: "/case-studies/digital-marketing-case-study-puneri-paltan",
+    title: "ABC OF KABADDI",
+    image: "/img/pune-study.webp"
+  },
+  {
     slug: "/case-studies/digital-marketing-case-study-colors-of-freedom",
     title: "Colours Of Freedom",
     image: "/img/indigo-case-study.webp"
