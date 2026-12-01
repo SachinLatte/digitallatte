@@ -35,7 +35,7 @@ export default function CareersPage() {
           <div className="hidden w769:block w-full mb-8">
             <Image
               src={`${basePath}/img/career-bg.webp`}
-              alt="Careers at Digital Latte"
+              alt="Careers in Digital Marketing, Design and Web Development at Digital Latte Mumbai"
               width={400}
               height={300}
               className="w-[60%] w501:w-[75%] mx-auto object-contain h-auto"

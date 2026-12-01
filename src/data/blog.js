@@ -125,7 +125,7 @@ export const blogPosts = [
       },
       {
         "type": "paragraph",
-        "html": "This isn't the first time LinkedIn is experimenting with a popular post format. Earlier in 2020, <a href=\"https://www.digitallatte.in/digital-marketing-blog/linkedin-launches-stories-in-india/\" target=\"_blank\" class=\"text-[#ff9000] font-medium hover:underline\">LinkedIn launched Stories</a> which was subsequently shut down in September 2021."
+        "html": "This isn't the first time LinkedIn is experimenting with a popular post format. Earlier in 2020, <a href=\"/digital-marketing-blog/linkedin-launches-stories-in-india/\" class=\"text-[#ff9000] font-medium hover:underline\">LinkedIn launched Stories</a> which was subsequently shut down in September 2021."
       },
       {
         "type": "paragraph",
@@ -264,7 +264,7 @@ export const blogPosts = [
       },
       {
         "type": "paragraph",
-        "html": "Instagram Reels, <a href=\"https://www.digitallatte.in/digital-marketing-blog/instagram-launches-reels-new-short-form-video-sharing-feature/\" class=\"text-[#ff9000] font-medium hover:underline\">the short-format video sharing feature launched last year in July</a> soon became the content creators' & marketers' favorite tool. However, the only insight available was the total number of views."
+        "html": "Instagram Reels, <a href=\"/digital-marketing-blog/instagram-launches-reels-new-short-form-video-sharing-feature/\" class=\"text-[#ff9000] font-medium hover:underline\">the short-format video sharing feature launched last year in July</a> soon became the content creators' & marketers' favorite tool. However, the only insight available was the total number of views."
       },
       {
         "type": "paragraph",

@@ -182,7 +182,7 @@ export default function AmazonEnhancedBrandContent() {
           </Link>
           <Image
             src={`${basePath}/img/right_arrow_new.webp`}
-            alt="arrow"
+            alt=""
             width={10}
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
@@ -195,7 +195,7 @@ export default function AmazonEnhancedBrandContent() {
           </Link>
           <Image
             src={`${basePath}/img/right_arrow_new.webp`}
-            alt="arrow"
+            alt=""
             width={10}
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
@@ -217,11 +217,14 @@ export default function AmazonEnhancedBrandContent() {
           <div className="font-libre text-[#16110f] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 font-light mx-auto text-justify md:text-center">
             <p>
               With Amazon A+ Content, also known as Enhanced Brand Content
-              (EBC), your brand can do more than just list. A+ pages combine
-              visuals, comparison modules, and storytelling to build trust and
-              drive sales. Whether you&apos;re launching a new product or
-              scaling on e-commerce or quick commerce platforms, we help you
-              create content that performs beautifully and effectively.
+              (EBC), your brand can do more than just list. Amazon A+ pages
+              combine custom Brand Story modules, product comparison tables,
+              lifestyle infographics, and search-ready copy to build shopper
+              trust and drive conversions. Whether you&apos;re launching a new
+              product on Amazon Seller/Vendor Central or expanding marketplace
+              visibility alongside separate Quick Commerce &amp; E-commerce
+              Marketing storefront campaigns, we craft tailored Amazon A+
+              modules built specifically for marketplace performance.
             </p>
           </div>
         </div>
@@ -243,9 +246,11 @@ export default function AmazonEnhancedBrandContent() {
                 turns into a full-fledged brand experience.
               </p>
               <p className="font-libre text-[#4a4a4a] text-[15px] leading-[1.8] mb-8">
-                Whether on Amazon or quick commerce platforms, EBC helps reduce
-                bounce rates, increase product understanding, and improve
-                conversion rates, especially in competitive categories.
+                Designed specifically for Amazon product detail pages (with
+                distinct creative formats compared to quick commerce PDP
+                packshots handled under our E-commerce Marketing scope), A+
+                Content reduces bounce rates, clarifies key product benefits,
+                and lifts conversion rates in competitive categories.
               </p>
 
               <ul className="flex flex-col space-y-3.5">
@@ -350,7 +355,7 @@ export default function AmazonEnhancedBrandContent() {
                     >
                       <Image
                         src={getAssetPath(img)}
-                        alt={`Shilajit Creative ${idx + 1}`}
+                        alt={`House of Veda Shilajit Resin Amazon A+ Enhanced Brand Content Module ${idx + 1}`}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500 rounded-xl"
@@ -421,7 +426,7 @@ export default function AmazonEnhancedBrandContent() {
                     >
                       <Image
                         src={getAssetPath(img)}
-                        alt={`Coconut Oil Creative ${idx + 1}`}
+                        alt={`House of Veda Virgin Coconut Oil Amazon A+ Brand Content Module ${idx + 1}`}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500 rounded-xl"
@@ -491,7 +496,7 @@ export default function AmazonEnhancedBrandContent() {
                     >
                       <Image
                         src={getAssetPath(img)}
-                        alt={`Suhana Spices Creative ${idx + 1}`}
+                        alt={`Suhana Spices Amazon A+ Enhanced Brand Content Module ${idx + 1}`}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500 rounded-xl"

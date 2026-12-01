@@ -9,7 +9,7 @@ const services = {
     },
     {
       slug: "seo",
-      title: "Search Engine Optimization",
+      title: "Search Engine Optimization(SEO)",
       component: "SeoServices",
       metaTitle: "SEO Services in Mumbai | Search Engine Optimization Company",
       metaDescription: "Rank on the first page of Google with the best SEO Services in Mumbai. Drive organic traffic and boost sales with expert SEO solutions.",
@@ -23,7 +23,7 @@ const services = {
     },
     {
       slug: "amazon-enhanced-brand-content",
-      title: "Enhanced Brand Content",
+      title: "Enhanced Brand Content (A+ Content)",
       component: "AmazonEnhancedBrandContent",
       metaTitle: "Amazon A+ Enhanced Brand Content Design | Mumbai",
       metaDescription: "Increase conversion rates on Amazon with customized A+ Enhanced Brand Content. Creative Amazon product page designs.",
@@ -34,13 +34,6 @@ const services = {
       component: "InfluencerMarketing",
       metaTitle: "Top Influencer Marketing Agency | Celebrity Promotion | India",
       metaDescription: "Leading influencer marketing agency in Mumbai, India helping brands launch campaigns with top social media influencers on Instagram, YouTube, Facebook.",
-    },
-    {
-      slug: "ecommerce-solutions",
-      title: "Ecommerce Solutions",
-      component: "EcommerceSolutions",
-      metaTitle: "Ecommerce Design Development Solutions | Website Development",
-      metaDescription: "We offer eCommerce design & development solutions to optimize user interface, sales & over all experience of your eCommerce website & Mobile Apps.",
     },
     {
       slug: "digital-strategy-consulting",
@@ -55,6 +48,30 @@ const services = {
       component: "GoogleAnalytics",
       metaTitle: "Google Analytics | Digital Marketing Services | India",
       metaDescription: "Harness the power of Google Analytics with the India's leading analytics & Creative Digital Agency. Google Analytics implementation, audits & optimization.",
+    },
+    {
+      slug: "ecommerce-solutions",
+      title: "Ecommerce & Quick Commerce Marketing",
+      showOnHome: false,
+      component: "EcommerceSolutions",
+      metaTitle: "Ecommerce & Quick Commerce Marketing Agency | Digital Latte",
+      metaDescription: "Drive traffic, conversions and marketplace sales across D2C E-commerce stores and Quick Commerce platforms with Digital Latte.",
+    },
+    {
+      slug: "video-content-creation",
+      title: "Video Content Creation",
+      showOnHome: false,
+      component: "VideoContentCreation",
+      metaTitle: "Video Creation Company | Full Service Digital Agency | India",
+      metaDescription: "We are a Video Creation company & full service Creative Digital Marketing Agency based in Mumbai, India, helping businesses & brands to achieve more with video.",
+    },
+    {
+      slug: "content-marketing",
+      title: "Content Marketing",
+      showOnHome: false,
+      component: "ContentMarketing",
+      metaTitle: "Best Content Marketing | Creative Digital Agency | Mumbai",
+      metaDescription: "We are a full service Creative Digital Agency based in Mumbai, India offering best Digital Content Marketing Strategy for your brand.",
     },
   ],
 
@@ -89,7 +106,7 @@ const services = {
     },
     {
       slug: "logo-design",
-      title: "Logo Design",
+      title: "Logo Designing",
       component: "LogoDesing",
       metaTitle: "Best Logo Design Company | Creative Digital Agency Mumbai",
       metaDescription: "Leading Logo Design Company & a Creative Digital Marketing Agency in Mumbai, we specialize in Custom Logo Design & Branding services for your business.",
@@ -113,7 +130,7 @@ const services = {
     },
     {
       slug: "content-management-systems",
-      title: "Content Management Systems",
+      title: "Content Management Systems (CMS)",
       component: "ContentManagementSystems",
       metaTitle: "Content Management System (CMS) | Best Web Development Company",
       metaDescription: "Leading Content Management System (CMS) development & full service creative digital company in Mumbai, India, developing customized backend for your website.",
@@ -128,6 +145,7 @@ const services = {
     {
       slug: "ecommerce-solutions-dev",
       title: "E-commerce Solutions",
+      showOnHome: false,
       component: "EcommerceSolutionsDev",
       metaTitle: "Ecommerce Design Development Solutions | Website Development",
       metaDescription: "We offer eCommerce design & development solutions to optimize user interface, sales & over all experience of your eCommerce website & Mobile Apps.",
@@ -169,7 +187,7 @@ const services = {
     },
     {
       slug: "ecommerce-photography",
-      title: "E-commerce Photography",
+      title: "Ecommerce Photography",
       href: "/our-expertise/production/ecommerce-photography",
       component: "EcommercePhotography",
       metaTitle: "Product Photography for Amazon, Flipkart & Shopify",

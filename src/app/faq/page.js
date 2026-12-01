@@ -77,7 +77,7 @@ export default function FaqPage() {
           </Link>
           <Image
             src={`${basePath}/img/right_arrow_new.webp`}
-            alt="arrow"
+            alt=""
             width={10}
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"

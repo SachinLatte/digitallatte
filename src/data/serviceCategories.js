@@ -148,15 +148,15 @@ export const serviceCategories = [
         slug: "video-content-creation",
         title: "Video Content Creation",
         description: "Faster data speed, upgraded smart phones and the rise of content distribution network (CDN) have changed the way...",
-        metaTitle: "Video Content Creation | Social Media Video Agency Mumbai",
-        metaDescription: "Create thumb-stopping vertical videos, reels, and video storytelling assets.",
+        metaTitle: "Video Creation Company | Full Service Digital Agency | India",
+        metaDescription: "We are a Video Creation company & full service Creative Digital Marketing Agency based in Mumbai, India, helping businesses & brands to achieve more with video.",
       },
       {
         slug: "content-marketing",
         title: "Content Marketing",
         description: "In the age of Digital, there is so much content being created every minute that even great content can be lost in...",
-        metaTitle: "Content Marketing Agency Mumbai | Brand Storytelling",
-        metaDescription: "Drive organic loyalty and customer trust through compelling content marketing.",
+        metaTitle: "Best Content Marketing | Creative Digital Agency | Mumbai",
+        metaDescription: "We are a full service Creative Digital Agency based in Mumbai, India offering best Digital Content Marketing Strategy for your brand.",
       },
       {
         slug: "google-analytics",
@@ -182,9 +182,9 @@ export const serviceCategories = [
       {
         slug: "ecommerce-solutions",
         title: "Ecommerce & Quick Commerce Solutions",
-        description: "Grow your online sales with our comprehensive eCommerce and Quick Commerce solutions. We optimize your store for maximum...",
-        metaTitle: "Ecommerce Design Development Solutions | Website Development",
-        metaDescription: "We offer eCommerce design & development solutions to optimize user interface, conversions and overall performance of your eCommerce website & Mobile Apps.",
+        description: "Grow your online sales with our comprehensive eCommerce and Quick Commerce marketing solutions across marketplaces and D2C channels.",
+        metaTitle: "Ecommerce & Quick Commerce Marketing Agency | Digital Latte",
+        metaDescription: "Drive qualified traffic, higher conversion rates, and marketplace growth across D2C E-commerce stores and Quick Commerce platforms with Digital Latte.",
       },
       {
         slug: "amazon-enhanced-brand-content",

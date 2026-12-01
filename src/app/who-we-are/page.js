@@ -31,7 +31,7 @@ export default function Page() {
           <div className="hidden w769:block w-full mb-8">
             <Image
               src={`${basePath}/img/who_we_are_mobile-bg.webp`}
-              alt="Who We Are"
+              alt="Who We Are - Digital Latte Full-Service Creative Digital Agency in Mumbai"
               width={400}
               height={300}
               className="w-[60%] w501:w-[75%] mx-auto object-contain h-auto"

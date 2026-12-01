@@ -122,7 +122,7 @@ export default function WebsiteMicrosite() {
           </Link>
           <Image
             src={`${basePath}/img/right_arrow_new.webp`}
-            alt="arrow"
+            alt=""
             width={10}
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
@@ -135,7 +135,7 @@ export default function WebsiteMicrosite() {
           </Link>
           <Image
             src={`${basePath}/img/right_arrow_new.webp`}
-            alt="arrow"
+            alt=""
             width={10}
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
@@ -170,10 +170,11 @@ export default function WebsiteMicrosite() {
               estate.
             </p>
             <p>
-              Our developers are experienced across a variety of platforms &amp;
-              technologies including PHP, Wordpress, Woocommerce etc., and can
-              help you conceptualise, design and develop scalable digital
-              solutions.
+              Our developers are experienced across a wide range of modern
+              frameworks, platforms, and technologies including React, Next.js,
+              HTML5, CSS3, Node.js, PHP, WordPress, WooCommerce, and Shopify,
+              enabling us to conceptualise, architect, and build scalable
+              digital solutions.
             </p>
           </div>
         </div>

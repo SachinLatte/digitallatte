@@ -81,7 +81,7 @@ export default function Home() {
               <div className="relative w-full overflow-hidden  bg-[#ececec] shadow-md hover:scale-[1.02] transition-transform duration-500 pt-4 sm:pt-6 flex items-center justify-center">
                 <Image
                   src={`${basePath}/img/home/who-we-are-1.webp`}
-                  alt="Digital Latte Coffee Character Caricature"
+                  alt="Digital Latte Creative Digital Marketing Agency Mumbai Character Illustration"
                   width={299}
                   height={486}
                   className="w-full h-auto object-contain mx-auto"
@@ -90,7 +90,7 @@ export default function Home() {
               <div className="relative w-full overflow-hidden  bg-[#ececec] shadow-md hover:scale-[1.02] transition-transform duration-500 flex items-center justify-center">
                 <Image
                   src={`${basePath}/img/home/who-we-are-2.webp`}
-                  alt="Digital Latte Creative Brain Lightbulb"
+                  alt="Digital Latte Creative Ideas and Digital Strategy Lightbulb Artwork"
                   width={300}
                   height={515}
                   className="w-full h-auto  object-contain mx-auto"
@@ -155,7 +155,7 @@ export default function Home() {
                 }
 
               ].map((cat) => {
-                const items = services[cat.key] || [];
+                const items = (services[cat.key] || []).filter((item) => item.showOnHome !== false);
                 return (
                   <div key={cat.key} className={`${cat.bgClass} text-white py-12 w1367:py-10 px-8 w1367:px-5 text-center flex flex-col items-center`}>
                     <Image src={getAssetPath(cat.icon)} alt={`${cat.title} Services`} width={48} height={48} className="h-12 w-12 object-contain" />
@@ -225,7 +225,7 @@ export default function Home() {
                 >
                   <Image
                     src={`${basePath}/img/case-studies/kaziranga-university/kaziranga-case-study-thumb.webp`}
-                    alt="It all starts at Kaziranga University"
+                    alt="Kaziranga University Digital Marketing and Branding Case Study by Digital Latte"
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover transition duration-500 group-hover:scale-105 group-hover:grayscale"
@@ -287,7 +287,7 @@ export default function Home() {
                 >
                   <Image
                     src={`${basePath}/img/case-studies/tim-hortons/tim-hortons-case-study-thumb.webp`}
-                    alt="Tim Hortons"
+                    alt="Tim Hortons India Visual Identity, Storefront Branding and Design Case Study"
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover transition duration-500 group-hover:scale-105 group-hover:grayscale"

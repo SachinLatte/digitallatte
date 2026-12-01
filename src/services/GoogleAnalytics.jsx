@@ -96,7 +96,7 @@ export default function GoogleAnalytics() {
           </Link>
           <Image
             src={`${basePath}/img/right_arrow_new.webp`}
-            alt="arrow"
+            alt=""
             width={10}
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
@@ -109,7 +109,7 @@ export default function GoogleAnalytics() {
           </Link>
           <Image
             src={`${basePath}/img/right_arrow_new.webp`}
-            alt="arrow"
+            alt=""
             width={10}
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
@@ -137,14 +137,17 @@ export default function GoogleAnalytics() {
               insights.
             </p>
             <p>
-              Leverage Google Analytics to provide meaningful data to help you
-              make more informed decisions. It doesn’t matter how large or small
-              your business is, we can help you with training, implementation,
-              customisation, and consulting services to make your websites and
-              marketing campaigns more effective.
+              Leverage Google Analytics 4 (GA4) and Google Tag Manager (GTM) to
+              capture reliable, meaningful data that helps you make informed
+              decisions. No matter the size of your business, we support you
+              with GA4 implementation, GTM tag configuration, custom event and
+              conversion tracking, attribution setup, and interactive reporting
+              dashboards in Looker Studio to make your websites and marketing
+              campaigns more effective.
             </p>
             <p>
-              Connect with our analytics experts to transform your data into
+              Connect with our analytics experts for training, audits,
+              customisation, and ongoing reporting that turns raw metrics into
               actionable insights.
             </p>
           </div>

@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { getAssetPath } from "../../../utils/assetPath";
 import { leftColumnProjects, rightColumnProjects } from "../../../data/caseStudies";
@@ -51,7 +51,7 @@ function CaseStudyPreview({ project, additional, id }) {
     >
       <Image
         src={getAssetPath(project.image)}
-        alt=""
+        alt={`${project.title} - Digital Marketing Case Study by Digital Latte`}
         width={600}
         height={400}
         sizes="(max-width: 769px) 92vw, 42vw"

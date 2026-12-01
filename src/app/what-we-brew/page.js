@@ -54,7 +54,7 @@ export default function WhatWeBrewPage() {
         <div className="hidden w769:block w-full px-6 mb-8">
           <Image
             src={`${basePath}/img/services/service-bg.webp`}
-            alt="Our Expertise banner illustration"
+            alt="Digital Latte Expertise in Digital Marketing, Design, Web Development, Production and AI"
             width={400}
             height={300}
             className="w-[45%] w501:w-[60%] mx-auto block object-contain h-auto"
@@ -91,7 +91,7 @@ export default function WhatWeBrewPage() {
                 <Link href={categoryLink} className="block w-full h-full relative">
                   <Image
                     src={getAssetPath(categoryImages[category] || "/img/services/brain-bg.webp")}
-                    alt={categoryTitles[category] || category}
+                    alt={`${categoryTitles[category] || category} Services by Digital Latte Creative Agency`}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="w-full h-full object-cover"

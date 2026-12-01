@@ -55,7 +55,7 @@ export default function HomeTopBrands({ initialClients = defaultClients }) {
           >
             <Image
               src={getAssetPath(brand.logo)}
-              alt={brand.name}
+              alt={`${brand.name} Client Logo - Digital Latte`}
               width={180}
               height={100}
               className="max-h-[140px] max-w-[80%] w-auto h-auto object-contain transition duration-500 group-hover:scale-105"

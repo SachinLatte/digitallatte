@@ -31,7 +31,7 @@ export default async function CaseStudiesPage() {
           <div className="hidden w769:block w-full mb-8">
             <Image
               src={`${basePath}/img/case-study-bg.webp`}
-              alt="Case Studies"
+              alt="Digital Marketing, Branding and Web Development Case Studies by Digital Latte"
               width={400}
               height={300}
               className="w-[60%] w501:w-[75%] mx-auto object-contain h-auto"

@@ -74,7 +74,7 @@ export default function RelatedServiceSpotlight({ title, items, showCaption = tr
             <div className="relative w-full max-w-[420px] aspect-[4/3] rounded-[16px] overflow-hidden border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_30px_rgba(255,144,0,0.15)] bg-[#111] transition-all duration-500">
               <Image
                 src={getAssetPath(items[activeIndex]?.image)}
-                alt={items[activeIndex]?.title || "AI Service"}
+                alt={items[activeIndex]?.title ? `${items[activeIndex].title} Service Showcase by Digital Latte` : "AI Service Showcase by Digital Latte"}
                 fill
                 sizes="420px"
                 className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"

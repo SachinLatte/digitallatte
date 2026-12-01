@@ -95,7 +95,7 @@ export default function DigitalMediaPlanning() {
           </Link>
           <Image
             src={`${basePath}/img/right_arrow_new.webp`}
-            alt="arrow"
+            alt=""
             width={10}
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
@@ -108,7 +108,7 @@ export default function DigitalMediaPlanning() {
           </Link>
           <Image
             src={`${basePath}/img/right_arrow_new.webp`}
-            alt="arrow"
+            alt=""
             width={10}
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
@@ -134,12 +134,14 @@ export default function DigitalMediaPlanning() {
             </p>
             <p>
               We strive to create the most relevant ads, &apos;search engine
-              friendly&apos; landing pages for higher quality scores, and get
-              you the optimise your cost per click and maximise conversions. Our
+              friendly&apos; landing pages for higher quality scores, and help
+              optimise your cost per click while maximising conversions. Our
               Digital Media Buying &amp; Planning team not only makes every
-              penny count, but also tracks its performance. Looking to run an
-              effective Digital media campaign on Facebook, Google Search/
-              Display network? Get in touch with us!
+              penny count, but also tracks performance across full-funnel
+              campaigns. Looking to run an effective digital media campaign on
+              Google Search, Display &amp; YouTube, Meta (Facebook &amp;
+              Instagram), LinkedIn, programmatic media, or marketplace ad
+              networks? Get in touch with us!
             </p>
           </div>
         </div>

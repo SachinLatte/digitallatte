@@ -50,7 +50,7 @@ export default function BlogGrid({ posts, pageParam }) {
           <div className="hidden w769:block w-full mb-8">
             <Image
               src={getAssetPath("/img/blog/blog-mobile.webp")}
-              alt="What's Fresh"
+              alt="What's Fresh - Digital Marketing, SEO and Social Media Blog by Digital Latte"
               width={350}
               height={350}
               className="w-[60%] w501:w-[75%] mx-auto object-contain"

@@ -66,7 +66,7 @@ export default function ContactUsPage() {
             <div className="hidden w769:block w-full mb-8">
               <Image
                 src={`${basePath}/img/contact-us-bg.webp`}
-                alt="Say Hello"
+                alt="Contact Digital Latte Digital Marketing and Web Development Agency in Mumbai"
                 width={400}
                 height={300}
                 className="w-[60%] w501:w-[75%] mx-auto object-contain h-auto"
@@ -130,7 +130,7 @@ export default function ContactUsPage() {
               <div className="flex flex-col items-start">
                 <Image
                   src={`${basePath}/img/location-pin.webp`}
-                  alt="Location Pin Icon"
+                  alt="Digital Latte Mumbai Office Location Map Pin Icon"
                   width={40}
                   height={40}
                   className="w-10 h-auto mb-4 object-contain"
@@ -159,7 +159,7 @@ export default function ContactUsPage() {
               <div className="flex flex-col items-start mt-12">
                 <Image
                   src={`${basePath}/img/call-img.webp`}
-                  alt="Call Us Icon"
+                  alt="Contact Digital Latte Mumbai Phone Enquiries Icon"
                   width={40}
                   height={40}
                   className="w-10 h-auto mb-4 object-contain"

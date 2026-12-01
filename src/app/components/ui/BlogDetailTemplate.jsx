@@ -23,7 +23,7 @@ export default function BlogDetailTemplate({ post, otherBlogs = [] }) {
           <div className="hidden w769:block w-full mb-6">
             <Image
               src={`${basePath}/img/blog/blog-mobile.webp`}
-              alt="What's Fresh"
+              alt={`${post.title} - Digital Latte Digital Marketing Blog`}
               width={300}
               height={200}
               className="w-[50%] w501:w-[70%] mx-auto object-contain h-auto"

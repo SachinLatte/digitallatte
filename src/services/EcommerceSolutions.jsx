@@ -95,7 +95,7 @@ export default function EcommerceSolutions() {
           </Link>
           <Image
             src={`${basePath}/img/right_arrow_new.webp`}
-            alt="arrow"
+            alt=""
             width={10}
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
@@ -108,7 +108,7 @@ export default function EcommerceSolutions() {
           </Link>
           <Image
             src={`${basePath}/img/right_arrow_new.webp`}
-            alt="arrow"
+            alt=""
             width={10}
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
@@ -123,25 +123,22 @@ export default function EcommerceSolutions() {
       <section className="w-full bg-white py-20 select-none">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-4 flex flex-col text-center">
           <h2 className="font-sans text-[36px] w769:text-[24px] text-[#16110f] tracking-normal mb-8 leading-snug font-medium">
-            <span>A wonderful shopping experience online</span>
+            <span>Turn product discovery into</span>
             <br className="hidden sm:inline" />
-            <span> always keeps customers coming back</span>
+            <span> scalable digital commerce growth</span>
           </h2>
           <div className="font-libre text-[#16110f] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 font-light mx-auto text-justify md:text-center">
             <p>
-              Selecting the right e-commerce platform, simplifying processes,
-              doing a complete systems integration, providing engaging customer
-              experiences and driving conversions, can be an overwhelming
-              experience. This is not an aspect of your business where you can
-              afford to go wrong. We focus on creating beautiful,
-              conversion-optimised e-commerce solutions that help brands tell
-              their story, engage with their customers and increase sales.
+              Winning in E-commerce and Quick Commerce requires more than having
+              an online storefront. From high-intent search visibility and
+              marketplace advertising to conversion-focused product pages and
+              retention funnels, every touchpoint must be built to convert shoppers.
             </p>
             <p>
-              Struggling to grow your business online? Talk to our team today
-              about how we can drive the right traffic, increase sales, create a
-              holistic user experience and increase loyalty for your E-Commerce
-              Website and Quick Commerce channels.
+              Whether you sell through a D2C store or quick-commerce platforms
+              such as Amazon, Flipkart, Blinkit, Zepto, and Swiggy Instamart, our
+              marketing specialists combine performance media, catalog content,
+              and analytics to lower acquisition costs and grow repeat orders.
             </p>
           </div>
         </div>

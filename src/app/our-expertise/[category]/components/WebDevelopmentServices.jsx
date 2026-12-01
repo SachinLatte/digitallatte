@@ -113,7 +113,7 @@ export default function WebDevelopmentServices({ data, categoryKey }) {
         <div className="hidden w769:block w-full px-6 mb-8">
           <Image
             src={getAssetPath(heroImage)}
-            alt={`${categoryName} Banner Illustration`}
+            alt={`${categoryName} - Website, Mobile App and E-commerce Development by Digital Latte Mumbai`}
             width={400}
             height={300}
             className="w-[45%] w501:w-[60%] mx-auto block object-contain h-auto"
@@ -148,7 +148,7 @@ export default function WebDevelopmentServices({ data, categoryKey }) {
           </Link>
           <Image
             src={`${basePath}/img/right_arrow_new.webp`}
-            alt="arrow"
+            alt=""
             width={10}
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"

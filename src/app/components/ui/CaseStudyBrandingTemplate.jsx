@@ -138,7 +138,7 @@ export default function CaseStudyBrandingTemplate({
           </Link>
           <Image
             src={`${basePath}/img/right_arrow_new.webp`}
-            alt="arrow"
+            alt=""
             width={10}
             height={10}
             className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-2"
@@ -254,7 +254,7 @@ export default function CaseStudyBrandingTemplate({
                   >
                     <Image
                       src={getAssetPath(multiPointStory.videoImage)}
-                      alt="Campaign Video Story"
+                      alt={`${client || title} Campaign Video Story`}
                       fill
                       sizes="(max-width: 768px) 100vw, 420px"
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-500 rounded-2xl"
@@ -341,7 +341,7 @@ export default function CaseStudyBrandingTemplate({
                   >
                     <Image
                       src={getAssetPath(insightAndIdea.videoImage)}
-                      alt="Campaign Video Story"
+                      alt={`${client || title} Insight and Campaign Video`}
                       fill
                       sizes="(max-width: 768px) 100vw, 420px"
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-500 rounded-2xl"
@@ -386,7 +386,7 @@ export default function CaseStudyBrandingTemplate({
                 <div className="w-full rounded-xl overflow-hidden shadow-sm pt-2">
                   <Image
                     src={getAssetPath(sustainedStrategy.playerAnnouncements.image)}
-                    alt="Player Announcements"
+                    alt={`${client || title} Player Announcements Campaign`}
                     width={1200}
                     height={900}
                     sizes="100vw"
@@ -414,7 +414,7 @@ export default function CaseStudyBrandingTemplate({
                     >
                       <Image
                         src={getAssetPath(card.src)}
-                        alt={`Countdown Card ${cIdx + 1}`}
+                        alt={`${client || title} Countdown Series ${cIdx + 1}`}
                         fill
                         sizes="(max-width: 640px) 100vw, 33vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500 rounded-xl"
@@ -473,7 +473,7 @@ export default function CaseStudyBrandingTemplate({
                 <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden shadow-sm">
                   <Image
                     src={getAssetPath(successStories.row1Right.image)}
-                    alt="Success Story Graphic"
+                    alt={`${client || title} Campaign Success Story Graphic`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 66vw"
                     className="object-cover rounded-xl"
@@ -492,7 +492,7 @@ export default function CaseStudyBrandingTemplate({
                 <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden shadow-sm">
                   <Image
                     src={getAssetPath(successStories.row2Left.image)}
-                    alt="Newspaper coverage"
+                    alt={`${client || title} Press and Newspaper Coverage`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover rounded-xl"
@@ -731,7 +731,7 @@ export default function CaseStudyBrandingTemplate({
                       >
                         <Image
                           src={getAssetPath(img.src)}
-                          alt={img.alt || "Creative Asset"}
+                          alt={img.alt || `${client || title} Creative Asset ${imgIdx + 1}`}
                           fill
                           sizes="(max-width: 640px) 100vw, 33vw"
                           className="object-cover object-center group-hover:scale-105 transition-transform duration-500 block rounded-xl"
@@ -766,7 +766,7 @@ export default function CaseStudyBrandingTemplate({
                       >
                         <Image
                           src={getAssetPath(img.src)}
-                          alt={img.alt || "Creative Asset"}
+                          alt={img.alt || `${client || title} Creative Asset ${imgIdx + 1}`}
                           fill
                           sizes="(max-width: 640px) 100vw, 50vw"
                           className="object-cover object-center group-hover:scale-105 transition-transform duration-500 block rounded-xl"
@@ -797,7 +797,7 @@ export default function CaseStudyBrandingTemplate({
                     >
                       <Image
                         src={getAssetPath(img.src)}
-                        alt={img.alt || "Creative Asset"}
+                        alt={img.alt || `${client || title} Creative Asset ${imgIdx + 1}`}
                         fill
                         sizes="100vw"
                         className="object-cover object-center group-hover:scale-105 transition-transform duration-500 block rounded-xl"

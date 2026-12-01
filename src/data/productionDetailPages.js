@@ -3,8 +3,6 @@ import { generativeAiRecentImages } from "./aiDetailImages";
 const HERO_IMAGE = "/img/ai-excellence-bg.webp";
 const EDITORIAL_IMAGE = "/img/production/concept-shoot/editorial.webp";
 const DIRECTION_IMAGE = "/img/ai-excellence/ai-video-production/ai_service_video.webp";
-const EDITORIAL_COPY = "Lorem Ipsum is a scrambled, pseudo-Latin placeholder text used.";
-const PROCESS_COPY = "Lorem Ipsum is a scrambled, pseudo-Latin placeholder text used in printing, graphic design, and web development to showcase layouts without reader distraction from readable content.";
 
 export const productionDetailPages = {
   "concept-shoot": {
@@ -38,37 +36,37 @@ export const productionDetailPages = {
         ]
       ],
       image: EDITORIAL_IMAGE,
-      imageAlt: "Generative AI",
+      imageAlt: "Concept Shoot production and visual direction",
       items: [
         {
           title: "Campaign key visuals",
-          desc: EDITORIAL_COPY
+          desc: "Hero frames art-directed around a central campaign thought for digital banners, print, and outdoor launches."
         },
         {
           title: "Product and lifestyle shoots",
-          desc: EDITORIAL_COPY
+          desc: "Styled studio and on-location setups that show your product in real, aspirational consumer contexts."
         },
         {
           title: "Social-first photography and video",
-          desc: EDITORIAL_COPY
+          desc: "Vertical and square visual assets framed intentionally for reels, stories, carousels, and social feeds."
         },
         {
           title: "Seasonal and topical content",
-          desc: EDITORIAL_COPY
+          desc: "Festive, tactical, and occasion-led creative shoots planned cleanly around upcoming calendar moments."
         },
         {
           title: "Talent-led brand shoots",
-          desc: EDITORIAL_COPY
+          desc: "Model, founder, and creator-led productions covering casting, wardrobe styling, hair and makeup direction."
         },
         {
           title: "Multi-format asset libraries",
-          desc: EDITORIAL_COPY
+          desc: "Coordinated shot lists that deliver hero stills, motion snippets, and cutdowns from a single shoot day."
         }
       ]
     },
     process: {
       title: "From moodboard to final frame.",
-      description: PROCESS_COPY,
+      description: "Every shoot moves through a structured six-stage workflow so creative ambition, production budgets, and platform aspect ratios stay aligned before cameras roll.",
       stages: [
         {
           title: "Brief & objective",
@@ -191,19 +189,19 @@ export const productionDetailPages = {
         ["Built for product pages and", "marketplaces.", ""]
       ],
       image: EDITORIAL_IMAGE,
-      imageAlt: "Generative AI",
+      imageAlt: "Ecommerce product photography and catalogue image production",
       items: [
-        { title: "White-background catalogue photography", desc: EDITORIAL_COPY },
-        { title: "Multi-angle product images", desc: EDITORIAL_COPY },
-        { title: "Detail and macro shots", desc: EDITORIAL_COPY },
-        { title: "Scale and feature imagery", desc: EDITORIAL_COPY },
-        { title: "Lifestyle photography", desc: EDITORIAL_COPY },
-        { title: "Large-catalogue image systems", desc: EDITORIAL_COPY }
+        { title: "White-background catalogue photography", desc: "Crisp, evenly lit packshots meeting strict marketplace upload specifications for Amazon, Flipkart, and brand stores." },
+        { title: "Multi-angle product images", desc: "Front, back, side, top, and packaging views that let online shoppers inspect every side of the SKU." },
+        { title: "Detail and macro shots", desc: "Close-up frames highlighting fabric weave, surface finishes, ingredient textures, controls, and build quality." },
+        { title: "Scale and feature imagery", desc: "In-hand and dimension-callout visuals that clarify size, capacity, compatibility, and key product specifications." },
+        { title: "Lifestyle photography", desc: "Context-rich scenes showing the product in real-world use so shoppers can picture ownership immediately." },
+        { title: "Large-catalogue image systems", desc: "Standardised lighting rigs, naming conventions, and retouching presets built for multi-SKU seasonal rollouts." }
       ]
     },
     process: {
       title: "Consistency at catalogue scale.",
-      description: PROCESS_COPY,
+      description: "We follow a repeatable six-step studio pipeline built around marketplace specs so large SKU batches stay uniform, sharp, and conversion-ready.",
       stages: [
         { title: "Product & platform review", desc: "Review products and marketplace specifications." },
         { title: "Shot list & visual standard", desc: "Build the shot list and visual standard." },
@@ -276,19 +274,19 @@ export const productionDetailPages = {
         ["Motion built around the", "brand", "."]
       ],
       image: EDITORIAL_IMAGE,
-      imageAlt: "Generative AI",
+      imageAlt: "Custom logo reveal motion design and animated brand stings",
       items: [
-        { title: "Logo reveal films", desc: EDITORIAL_COPY },
-        { title: "Animated logo stings", desc: EDITORIAL_COPY },
-        { title: "Intro and outro sequences", desc: EDITORIAL_COPY },
-        { title: "Transparent logo overlays", desc: EDITORIAL_COPY },
-        { title: "Event screen animations", desc: EDITORIAL_COPY },
-        { title: "Social and video brand idents", desc: EDITORIAL_COPY }
+        { title: "Logo reveal films", desc: "Bespoke hero animations that introduce your brand mark with purposeful pacing, texture, and storytelling." },
+        { title: "Animated logo stings", desc: "Punchy two-to-five-second idents crafted to hook viewers at the opening or closing of digital content." },
+        { title: "Intro and outro sequences", desc: "Consistent branded bumpers for YouTube channels, podcasts, webinars, and recurring video series." },
+        { title: "Transparent logo overlays", desc: "Alpha-channel motion exports ready to drop cleanly onto live-action footage, reels, and event screens." },
+        { title: "Event screen animations", desc: "High-resolution widescreen and LED-wall reveals engineered to hold impact across large stage venues." },
+        { title: "Social and video brand idents", desc: "Vertical and square motion signatures designed to reinforce brand recall even in sound-off feeds." }
       ]
     },
     process: {
       title: "From identity to motion.",
-      description: PROCESS_COPY,
+      description: "We deconstruct your brand geometry, typography, and tone before keyframing so the final animation feels native to your visual identity.",
       stages: [
         { title: "Study the identity", desc: "Understand geometry, meaning and brand tone." },
         { title: "Motion concept", desc: "Define how the logo should enter, transform or resolve." },
@@ -361,19 +359,19 @@ export const productionDetailPages = {
         ["Film for", "brands", ", campaigns and products."]
       ],
       image: EDITORIAL_IMAGE,
-      imageAlt: "Generative AI",
+      imageAlt: "Digital brand film production and post-production studio",
       items: [
-        { title: "Brand films", desc: EDITORIAL_COPY },
-        { title: "Campaign films", desc: EDITORIAL_COPY },
-        { title: "Social-first films", desc: EDITORIAL_COPY },
-        { title: "Founder and corporate stories", desc: EDITORIAL_COPY },
-        { title: "Product films", desc: EDITORIAL_COPY },
-        { title: "Digital commercials and cutdowns", desc: EDITORIAL_COPY }
+        { title: "Brand films", desc: "Long-form and flagship stories that articulate your brand purpose, heritage, and point of view." },
+        { title: "Campaign films", desc: "Launch and seasonal digital commercials built to anchor integrated marketing rollouts across channels." },
+        { title: "Social-first films", desc: "Thumb-stopping vertical and short-form narratives structured around fast three-second hooks and pacing." },
+        { title: "Founder and corporate stories", desc: "Authentic leadership, culture, and behind-the-scenes films that build credibility with customers and partners." },
+        { title: "Product films", desc: "Cinematic product showcases combining macro lighting, motion control, and lifestyle demonstration." },
+        { title: "Digital commercials and cutdowns", desc: "Modular edits delivered in 6s, 15s, 30s, and multi-ratio versions optimised for paid performance placements." }
       ]
     },
     process: {
       title: "From script to screen.",
-      description: PROCESS_COPY,
+      description: "Our end-to-end film pipeline connects audience insight, storyboarding, direction, and multi-format post-production in one unified workflow.",
       stages: [
         { title: "Discover", desc: "Clarify objective and audience." },
         { title: "Concept & script", desc: "Develop the central story." },
@@ -445,19 +443,19 @@ export const productionDetailPages = {
         ["Explain. Demonstrate.", "Convert.", ""]
       ],
       image: EDITORIAL_IMAGE,
-      imageAlt: "Generative AI",
+      imageAlt: "Product explainer video scripting, motion graphics, and production",
       items: [
-        { title: "Product demos", desc: EDITORIAL_COPY },
-        { title: "Service explainers", desc: EDITORIAL_COPY },
-        { title: "SaaS and platform walkthroughs", desc: EDITORIAL_COPY },
-        { title: "Feature videos", desc: EDITORIAL_COPY },
-        { title: "Onboarding videos", desc: EDITORIAL_COPY },
-        { title: "Sales and website explainers", desc: EDITORIAL_COPY }
+        { title: "Product demos", desc: "Guided demonstrations showing physical or digital products solving real customer pain points step by step." },
+        { title: "Service explainers", desc: "Clear conceptual storytelling that makes intangible service offerings easy to grasp and evaluate." },
+        { title: "SaaS and platform walkthroughs", desc: "Motion-enhanced UI captures that spotlight key workflows, dashboards, and time-saving product features." },
+        { title: "Feature videos", desc: "Short, focused clips unpacking individual capabilities for product pages, social launches, and sales decks." },
+        { title: "Onboarding videos", desc: "Welcoming instructional videos that help new customers or teams get started quickly with fewer support tickets." },
+        { title: "Sales and website explainers", desc: "Conversion-focused overview films tailored for landing pages, marketplace listings, and B2B pitch decks." }
       ]
     },
     process: {
       title: "From complex to clear.",
-      description: PROCESS_COPY,
+      description: "We distil product complexity into a clear script and choose between live action, UI motion, or hybrid animation before entering production.",
       stages: [
         { title: "Audience question", desc: "Define the audience question." },
         { title: "Information hierarchy", desc: "Build the information hierarchy." },
@@ -529,19 +527,19 @@ export const productionDetailPages = {
         ["Illustrated stories in", "motion.", ""]
       ],
       image: EDITORIAL_IMAGE,
-      imageAlt: "Generative AI",
+      imageAlt: "2D animation and custom brand illustration in motion",
       items: [
-        { title: "2D explainers", desc: EDITORIAL_COPY },
-        { title: "Motion graphics", desc: EDITORIAL_COPY },
-        { title: "Character animation", desc: EDITORIAL_COPY },
-        { title: "Product and service animations", desc: EDITORIAL_COPY },
-        { title: "Social media animations", desc: EDITORIAL_COPY },
-        { title: "Internal and corporate communication", desc: EDITORIAL_COPY }
+        { title: "2D explainers", desc: "Custom-illustrated stories that break down complex concepts, workflows, and propositions cleanly." },
+        { title: "Motion graphics", desc: "Kinetic typography, data visualisation, and branded graphic systems engineered for clarity and pace." },
+        { title: "Character animation", desc: "Expressive original characters and brand mascots animated to build warmth and narrative continuity." },
+        { title: "Product and service animations", desc: "Stylised visual sequences highlighting benefits that are difficult or costly to capture on camera." },
+        { title: "Social media animations", desc: "Looping stories, carousels, and animated campaign assets designed for thumb-stopping social engagement." },
+        { title: "Internal and corporate communication", desc: "Accessible training, policy, and culture animations built for effortless comprehension across teams." }
       ]
     },
     process: {
       title: "From storyboard to motion.",
-      description: PROCESS_COPY,
+      description: "We lock scripts, storyboards, and illustrated style frames upfront so every character, icon, and transition animates seamlessly on brand.",
       stages: [
         { title: "Brief & script", desc: "Define the message and pace." },
         { title: "Storyboard", desc: "Map the narrative scene by scene." },

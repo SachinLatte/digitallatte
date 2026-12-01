@@ -888,7 +888,7 @@ export default function AiExcellenceServices() {
                 src={getAssetPath(
                   "/img/ai-excellence/ai_clients_astronaut.webp",
                 )}
-                alt="Creative Advantage"
+                alt="Astronaut playing guitar representing Human and AI Creative Advantage at Digital Latte"
                 fill
                 sizes="(max-width: 992px) 96vw, 32vw"
                 className="w-full h-full object-cover rounded-[20px] transition-transform duration-700 hover:scale-105"

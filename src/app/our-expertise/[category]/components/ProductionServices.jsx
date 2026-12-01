@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { LuChevronRight } from "react-icons/lu";
 import ContactSection from "@/app/components/common/ContactSection";
@@ -66,7 +66,7 @@ export default function ProductionServices() {
               <Link key={title} href={href} prefetch={false} className="group relative isolate flex min-h-[400px] flex-col justify-end overflow-hidden rounded-2xl bg-neutral-950 p-6 text-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a85000] min-[768px]:min-h-[450px] min-[992px]:min-h-[580px] xl:p-8">
                 <Image
                   src={getAssetPath(image)}
-                  alt=""
+                  alt={`${title} Creative Photo and Video Production Services by Digital Latte`}
                   fill
                   sizes="(max-width: 767px) 92vw, (max-width: 991px) 45vw, 30vw"
                   className="-z-20 object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"

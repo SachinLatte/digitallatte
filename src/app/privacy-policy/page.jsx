@@ -32,11 +32,13 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p className="text-[#333333] text-[16px] md:text-[17px] leading-[1.85] font-libre font-light mb-6">
               We collect information that you provide us. To take advantage of
-              certain portions of our standardise site capitalisation (for
-              example, to use our services or submit a job application), we may
-              require that you furnish certain information. We collect
-              information from you, such as your name, address, telephone
-              number, e-mail address, when you voluntarily provide it to us.
+              certain portions of our Site (for example, to submit a business
+              enquiry through our contact forms, post a blog comment, or submit
+              a job application with your resume and photograph), we may require
+              that you furnish certain information. We collect information from
+              you, such as your name, company or organisation, address,
+              telephone number, e-mail address, career details, and uploaded
+              documents when you voluntarily provide them to us.
             </p>
             <p className="text-[#333333] text-[16px] md:text-[17px] leading-[1.85] font-libre font-light mb-6">
               We may collect information passively. Information we collect from
@@ -44,16 +46,17 @@ export default function PrivacyPolicyPage() {
               information, such as IP address, device information, screen
               resolution, operating system version, Internet browser,
               demographic data (for example your country), as well as
-              information collected through the use of cookies and other similar
-              technologies and by observing browser functions and the pages you
-              access to facilitate your ongoing use of our standardise site
-              capitalisation.
+              information collected through the use of cookies, tags, pixels,
+              and similar measurement technologies (including Google Tag
+              Manager, Google Analytics 4, Meta Pixel, and LinkedIn Insight
+              Tag) and by observing browser functions and the pages you access
+              to facilitate and measure your ongoing use of our Site.
             </p>
             <p className="text-[#333333] text-[16px] md:text-[17px] leading-[1.85] font-libre font-light mb-6">
               You may set your browser to block all cookies, including cookies
-              associated with our standardise site capitalisation, or to
-              indicate when a cookie is being set by us. However, our services
-              may not function properly if your cookies are disabled.
+              associated with our Site, or to indicate when a cookie is being
+              set by us. However, some features of our services may not function
+              properly if your cookies are disabled.
             </p>
             <p className="text-[#333333] text-[16px] md:text-[17px] leading-[1.85] font-libre font-light mb-6">
               We collect information about you from third parties. For example,
@@ -75,13 +78,13 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p className="text-[#333333] text-[16px] md:text-[17px] leading-[1.85] font-libre font-light">
               We may use information for the purpose for which it was provided
-              (such as responding to your inquiries or in connection with a job
-              application), to facilitate the use of our standardise site
-              capitalisation, to improve our standardise site capitalisation,
-              for sharing with third parties (including our business partners,
-              affiliates and third-party services in connection with the
-              standardise site capitalisation operation), and for any other
-              legal purpose.
+              (such as responding to your project or service inquiries, evaluating
+              career applications and resumes, or moderating blog interactions),
+              to facilitate the use of our Site, to measure traffic and campaign
+              performance, to improve our Site, for sharing with trusted
+              service providers (including email delivery, cloud hosting,
+              analytics, business partners, and affiliates supporting our Site
+              operation), and for any other legal purpose.
             </p>
           </div>
 
@@ -94,12 +97,10 @@ export default function PrivacyPolicyPage() {
               The Policy does not address, and we are not responsible for, the
               privacy, information or other practices of any third parties,
               including without limitation any of our affiliates and any third
-              party operating any standardise site capitalisation to which this
-              standardise site capitalisation contains a link. The inclusion of
-              a link on the standardise site capitalisation does not imply
-              endorsement of the linked standardise site capitalisation by us or
-              by our affiliates. Read other companies privacy policies
-              carefully.
+              party operating any website or service to which this Site contains
+              a link. The inclusion of a link on the Site does not imply
+              endorsement of the linked site by us or by our affiliates. Read
+              other companies&apos; privacy policies carefully.
             </p>
             <p className="text-[#333333] text-[16px] md:text-[17px] leading-[1.85] font-libre font-light mb-6">
               <strong>Retention Period:</strong> We will retain your Personal
@@ -116,14 +117,12 @@ export default function PrivacyPolicyPage() {
             </p>
             <p className="text-[#333333] text-[16px] md:text-[17px] leading-[1.85] font-libre font-light mb-6">
               <strong>
-                Regarding the Use of the standardise site capitalisation by
-                Children:
+                Regarding the Use of the Site by Children:
               </strong>{" "}
-              The standardise site capitalisation is not directed to individuals
-              under the age of thirteen (13), we do not knowingly collect
-              information from children under 13. If you are a parent or legal
-              guardian and think your child under 13 has given us information,
-              you can contact us.
+              The Site is not directed to individuals under the age of thirteen
+              (13), and we do not knowingly collect information from children
+              under 13. If you are a parent or legal guardian and think your
+              child under 13 has given us information, you can contact us.
             </p>
             <p className="text-[#333333] text-[16px] md:text-[17px] leading-[1.85] font-libre font-light">
               <strong>Contacting Us:</strong> If you have any questions

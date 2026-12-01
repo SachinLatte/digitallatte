@@ -48,7 +48,7 @@ export default function MottoPage() {
             {/* Desktop Graphic */}
             <Image
               src={`${basePath}/img/who-we-are-motto.webp`}
-              alt="Digital Latte Motto Graphic"
+              alt="Digital Latte Core Values and Creative Digital Agency Work Motto Infographic"
               width={1000}
               height={1400}
               className="block w769:hidden mx-auto max-w-[85%] lg:max-w-[70%] h-auto object-contain transition-all duration-300"
@@ -56,7 +56,7 @@ export default function MottoPage() {
             {/* Mobile Graphic */}
             <Image
               src={`${basePath}/img/who-we-are-motto-mob.webp`}
-              alt="Digital Latte Motto Graphic Mobile"
+              alt="Digital Latte Core Values and Creative Digital Agency Work Motto Infographic"
               width={600}
               height={1200}
               className="hidden w769:block mx-auto max-w-[90%] w501:max-w-full h-auto object-contain transition-all duration-300"
