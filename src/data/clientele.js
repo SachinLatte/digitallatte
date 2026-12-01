@@ -9,15 +9,15 @@ export const sectors = [
 ];
 
 export const clients = [
-  { name: "Hell Energy Drinks", logo: `${basePath}/img/clientele/top_brands/hell-energy-logo.webp`, sector: "fmcg" },
+  { name: "HELL Energy", logo: `${basePath}/img/clientele/top_brands/hell-energy-logo.webp`, sector: "fmcg" },
   { name: "Murugappa Group", logo: `${basePath}/img/clientele/top_brands/murugappa-logo.webp`, sector: "corporate" },
   { name: "Tim Hortons", logo: `${basePath}/img/clientele/top_brands/tim_hortons.webp`, sector: "fmcg" },
-  { name: "EPL Global", logo: `${basePath}/img/clientele/top_brands/essel.webp`, sector: "corporate" },
+  { name: "EPL Limited", logo: `${basePath}/img/clientele/top_brands/essel.webp`, sector: "corporate" },
   { name: "Goldiee Group", logo: `${basePath}/img/clientele/top_brands/goldiee_logo.webp`, sector: "fmcg" },
   { name: "Puneri Paltan", logo: `${basePath}/img/clientele/top_brands/puneripaltan_logo.webp`, sector: "hospitality" },
   { name: "Hockey India", logo: `${basePath}/img/clientele/top_brands/hockey-india.webp`, sector: "hospitality" },
-  { name: "Times Fashion Week", logo: `${basePath}/img/clientele/top_brands/times-fashion-week-logo.webp`, sector: "corporate" },
-  { name: "Haldiram", logo: `${basePath}/img/clientele/top_brands/haldiram-logo.webp`, sector: "fmcg" },
+  { name: "Bombay Times Fashion Week", logo: `${basePath}/img/clientele/top_brands/times-fashion-week-logo.webp`, sector: "corporate" },
+  { name: "Haldiram's", logo: `${basePath}/img/clientele/top_brands/haldiram-logo.webp`, sector: "fmcg" },
   { name: "Parry's", logo: `${basePath}/img/clientele/top_brands/parrys-logo.webp`, sector: "fmcg" },
   { name: "Cadini", logo: `${basePath}/img/clientele/top_brands/cadini-logo.webp`, sector: "retail" },
   { name: "DCB Bank", logo: `${basePath}/img/clientele/top_brands/dcb_logo.webp`, sector: "corporate" }

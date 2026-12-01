@@ -53,32 +53,38 @@ export const productionVideos = [
   {
     id: "AFh_ulQfvVc",
     image: "/img/production/recent-ai-video.webp",
-    title: "AI Video Production"
+    title: "Parry's Jaggery Powder AI Film",
+    alt: "Parry's Jaggery Powder festive modak preparation commercial video"
   },
   {
     id: "1hfWhCjRHKg",
     image: "/img/production/recent-character-animation.webp",
-    title: "AI Character Animation"
+    title: "DOMS 3D Animated AI Film",
+    alt: "DOMS A Bigger Brighter You 3D animated boy in illustrated sketchbook world video"
   },
   {
     id: "1QkCTTCuLf0",
     image: "/img/ai-excellence/ai-video-production/3.webp",
-    title: "AI Commercial Production"
+    title: "AI Digital Presenter Commercial",
+    alt: "AI digital presenter speaking on a studio podcast microphone"
   },
   {
     id: "dKuuCB6bh1U",
     image: "/img/ai-excellence/ai-video-production/4.webp",
-    title: "AI Cinematic Production"
+    title: "Cinematic Golf Sphere Film",
+    alt: "Cinematic glowing golf sphere orbiting in outer space motion production"
   },
   {
     id: "Pn0JBdLc8uw",
     image: "/img/ai-excellence/ai-video-production/2.webp",
-    title: "AI Fashion Video"
+    title: "Kesh King Gold Product Film",
+    alt: "Kesh King Gold Advanced Hair Growth Serum bottle and box studio product video"
   },
   {
     id: "fwmLCN_31xw",
     image: "/img/ai-excellence/ai-video-production/6.webp",
-    title: "AI Product Showcase"
+    title: "Puneri Paltan Season 12 Teaser",
+    alt: "Puneri Paltan Season 12 Fixtures Pro Kabaddi players in warrior armour video"
   }
 ];
 

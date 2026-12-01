@@ -25,26 +25,31 @@ import { Autoplay } from "swiper/modules";
 const recentWorkWebsites = [
   {
     title: "i-stron Website",
+    alt: "i-stron Car Parking Systems responsive corporate website screenshot",
     image: "/img/development/website/i-stron-website.webp",
     link: "https://www.i-stron.com/",
   },
   {
     title: "Meshiva Website",
+    alt: "Meshiva Sustainable Paper Bags & Packaging website screenshot",
     image: "/img/development/website/meshiva-website.webp",
     link: "https://www.meshiva.in/",
   },
   {
     title: "MPL T20 Website",
+    alt: "Madhya Pradesh League (MPL T20) Scindia Cup official cricket website screenshot",
     image: "/img/development/website/mpleaguet20-website.webp",
     link: "https://mpleaguet20.com/",
   },
   {
     title: "Puneri Paltan Website",
+    alt: "Puneri Paltan Pro Kabaddi League official team website screenshot",
     image: "/img/development/website/puneri-paltan-website.webp",
-    link: "https://www.puneri-paltan.com/",
+    link: "https://www.puneripaltan.com/",
   },
   {
     title: "Reves Travels Website",
+    alt: "Rêves Travels international and domestic holiday packages website screenshot",
     image: "/img/development/website/reves-travels-website.webp",
     link: "https://www.revestravels.com/",
   },
@@ -245,7 +250,7 @@ export default function WebsiteMicrosite() {
                     <div className="relative w-full h-[520px] w1281:h-[440px] w769:h-[360px] w501:h-[280px] bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl border border-neutral-200 transition-all duration-300 cursor-n-resize">
                       <Image
                         src={getAssetPath(item.image)}
-                        alt={item.title}
+                        alt={item.alt || item.title}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover object-top transition-[object-position] duration-[8000ms] ease-in-out group-hover:object-bottom select-none pointer-events-none"

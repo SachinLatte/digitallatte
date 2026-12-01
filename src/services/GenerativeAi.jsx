@@ -201,6 +201,7 @@ export default function GenerativeAi() {
       intro={intro}
       editorial={whatWeCreateItems}
       editorialImage={`${generativeAiImageFolder}/generative-ai-box-img.webp`}
+      editorialImageAlt="Vibrant Indian heritage bazaar scene generated with Generative AI"
       process={process}
       direction={direction}
       gallery={

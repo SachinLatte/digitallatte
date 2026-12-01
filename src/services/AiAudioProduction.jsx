@@ -196,6 +196,7 @@ export default function AiAudioProduction() {
       intro={intro}
       editorial={whatWeCreateItems}
       editorialImage="/img/ai-audio-production/what-we-create.webp"
+      editorialImageAlt="3D monkey character wearing orange headphones for AI Audio Production"
       process={process}
       direction={direction}
       gallery={

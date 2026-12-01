@@ -76,62 +76,74 @@ export const aiVideoProduction = {
     {
       id: "AFh_ulQfvVc",
       image: `${aiVideoProductionImageFolder}/5.webp`,
-      title: "AI Video Production"
+      title: "Parry's Jaggery Powder AI Film",
+      alt: "Parry's Jaggery Powder festive modak preparation AI commercial film"
     },
     {
       id: "1hfWhCjRHKg",
       image: `${aiVideoProductionImageFolder}/1.webp`,
-      title: "AI Character Animation"
+      title: "DOMS 3D Animated AI Film",
+      alt: "DOMS A Bigger Brighter You 3D animated boy in illustrated sketchbook world AI video"
     },
     {
       id: "1QkCTTCuLf0",
       image: `${aiVideoProductionImageFolder}/3.webp`,
-      title: "AI Commercial Production"
+      title: "AI Digital Presenter Commercial",
+      alt: "AI digital presenter speaking on a studio podcast microphone"
     },
     {
       id: "dKuuCB6bh1U",
       image: `${aiVideoProductionImageFolder}/4.webp`,
-      title: "AI Cinematic Production"
+      title: "Cinematic Golf Sphere AI Film",
+      alt: "Cinematic glowing golf sphere orbiting in outer space AI motion production"
     },
     {
       id: "Pn0JBdLc8uw",
       image: `${aiVideoProductionImageFolder}/2.webp`,
-      title: "AI Fashion Video"
+      title: "Kesh King Gold AI Product Film",
+      alt: "Kesh King Gold Advanced Hair Growth Serum bottle and box studio AI video"
     },
     {
       id: "fwmLCN_31xw",
       image: `${aiVideoProductionImageFolder}/6.webp`,
-      title: "AI Product Showcase"
+      title: "Puneri Paltan Season 12 AI Teaser",
+      alt: "Puneri Paltan Season 12 Fixtures Pro Kabaddi players in warrior armour AI video"
     },
     {
       id: "MvcInCUXnMY",
       image: `${aiVideoProductionImageFolder}/11.webp`,
-      title: "AI Video Localization"
+      title: "AI Video Localization Campaign",
+      alt: "Medical practitioner holding food takeaway bag beneath festive lights in AI localised film"
     },
     {
       id: "CFRcx4KIltw",
       image: `${aiVideoProductionImageFolder}/9.webp`,
-      title: "AI Visual Production"
+      title: "Festive Family AI Film",
+      alt: "Indian multi-generational family sharing a festive meal around a dining table AI video"
     },
     {
       id: "hvnSNr7ggJM",
       image: `${aiVideoProductionImageFolder}/12.webp`,
-      title: "Generative AI Video"
+      title: "Diwali Celebration Generative AI Film",
+      alt: "Group of women celebrating over traditional festive dining in a generative AI film"
     },
     {
       id: "oSQMvd0YMaU",
       image: `${aiVideoProductionImageFolder}/7.webp`,
-      title: "AI Voice & Video Sync"
+      title: "DOMS Big Smile AI Product Video",
+      alt: "Young boy zipping a DOMS Big Smile blue school backpack in study room AI video"
     },
     {
       id: "vndkapbUUfM",
       image: `${aiVideoProductionImageFolder}/10.webp`,
-      title: "AI Motion Graphics"
+      title: "DOMS Denimo Packaging AI Film",
+      alt: "DOMS Denimo 0.7 Fine Writing pen packs staged on textured denim fabric AI video"
     },
     {
       id: "763tIE5uHSY",
       image: `${aiVideoProductionImageFolder}/8.webp`,
-      title: "AI Video Creative"
+      title: "Kesh King Scalp Serum AI Film",
+      alt: "Woman applying Kesh King Scalp hair growth serum with dropper in vanity room AI video"
     }
   ],
   related: [

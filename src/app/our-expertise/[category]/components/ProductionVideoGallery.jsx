@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -47,7 +47,7 @@ export default function ProductionVideoGallery({ items, additionalItems = [], lo
       <div key={item.id} className="group relative min-h-0 w-full overflow-hidden rounded-xl bg-neutral-950 max-[767px]:aspect-video">
         <Image
           src={getAssetPath(item.image)}
-          alt={item.alt ?? ""}
+          alt={item.alt ?? item.title ?? ""}
           fill
           sizes="(max-width: 767px) 92vw, (max-width: 991px) 45vw, 30vw"
           className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"

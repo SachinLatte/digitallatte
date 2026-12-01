@@ -74,6 +74,18 @@ export async function getAllCategories() {
   return [...global._fallbackClientCategories].sort((a, b) => (a.order || 0) - (b.order || 0));
 }
 
+const LEGACY_BRAND_RENAMES = {
+  "Hell Energy Drinks": "HELL Energy",
+  "EPL Global": "EPL Limited",
+  "Haldiram": "Haldiram's",
+  "Parrys": "Parry's",
+  "Times Fashion Week": "Bombay Times Fashion Week",
+};
+
+function normalizeClientName(name) {
+  return LEGACY_BRAND_RENAMES[name] || name;
+}
+
 export async function getAllClients(filter = {}) {
   try {
     await connectToDatabase();
@@ -89,7 +101,7 @@ export async function getAllClients(filter = {}) {
     return docs.map((doc) => ({
       id: doc._id.toString(),
       _id: doc._id.toString(),
-      name: doc.name,
+      name: normalizeClientName(doc.name),
       logo: doc.logo,
       category: doc.category,
       showOnHome: Boolean(doc.showOnHome),

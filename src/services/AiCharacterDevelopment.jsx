@@ -79,43 +79,43 @@ const batch1Items = [
   {
     id: "char-1",
     image: `${imageFolder}/1.webp`,
-    alt: "AI Character Design",
-    category: "Character Architecture",
+    alt: "Cravana Makhana 3D Brand Mascot",
+    category: "Brand Mascot",
     type: "standard",
   },
   {
     id: "char-2",
     image: `${imageFolder}/6.webp`,
-    alt: "Virtual Brand Persona",
+    alt: "Mature Woman Digital Brand Presenter",
     category: "Brand Ambassador",
     type: "standard",
   },
   {
     id: "char-3",
     image: `${imageFolder}/4.webp`,
-    alt: "AI Fashion Model",
-    category: "Editorial Persona",
+    alt: "Cravana Peri Peri Campaign Mascot",
+    category: "Campaign Mascot",
     type: "standard",
   },
   {
     id: "char-4",
     image: `${imageFolder}/3.webp`,
-    alt: "Stylized AI Avatar",
+    alt: "Stylized 3D Pirate Warrior Character",
     category: "Stylized Design",
     type: "standard",
   },
   {
     id: "char-5",
     image: `${imageFolder}/2.webp`,
-    alt: "Brand Ambassador Continuity",
+    alt: "Pirate Mascot Ship Continuity Scene",
     category: "Narrative Continuity",
     type: "featured",
   },
   {
     id: "char-6",
     image: `${imageFolder}/5.webp`,
-    alt: "AI Character Portraiture",
-    category: "Hyper-Real Portrait",
+    alt: "Mature Man Digital Brand Presenter",
+    category: "Digital Presenter",
     type: "standard",
   },
 ];
@@ -221,7 +221,7 @@ const direction = {
   subtitle: "Identity gives them life.",
   lead: "A great character shouldn't become a different person every time you generate it.",
   description: "We focus on the details that make the identity recognisable - facial features, proportions, wardrobe, personality, expressions and visual language; so the character can become an asset rather than a one-off experiment.",
-  image: `${imageFolder}/ai_service_video.jpg`,
+  image: `${imageFolder}/ai_service_video.webp`,
   buttonLabel: "START A PROJECT",
 };
 
@@ -242,6 +242,7 @@ export default function AiCharacterDevelopment() {
       intro={intro}
       editorial={whatWeCreateItems}
       editorialImage={`${imageFolder}/character-development-ai-excellence-box-img.webp`}
+      editorialImageAlt="Stylized 3D owl photographer mascot with camera for AI Character Development"
       process={process}
       direction={direction}
       gallery={

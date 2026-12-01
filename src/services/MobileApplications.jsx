@@ -24,11 +24,11 @@ import { Autoplay } from "swiper/modules";
 
 const recentMobileWork = [
   {
-    title: "Mobile App 1",
+    title: "Readify Digital Bookstore & Reading Rewards Mobile App",
     src: "/img/development/mobile-app/small-1.webp",
   },
   {
-    title: "Mobile App 2",
+    title: "Shakehands Pet Care & Treats E-commerce Mobile App",
     src: "/img/development/mobile-app/small-2.webp",
   },
 ];

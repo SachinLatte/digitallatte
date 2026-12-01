@@ -106,6 +106,7 @@ const aiServicesData = [
     slug: "ai-video-production",
     desc: "From brand films and product stories to social-first content, we combine creative direction, AI-generated visuals, motion, editing and sound to create films without conventional production limitations.",
     image: "/img/ai-excellence/ai_service_video.webp",
+    alt: "Animated fox director behind a cinema camera for AI Video Production",
     featured: true,
   },
   {
@@ -113,6 +114,7 @@ const aiServicesData = [
     slug: "generative-ai",
     desc: "Turn ideas into visual worlds. We use Generative AI to create campaign imagery, key visuals, concept art and content variations designed around your brand - not around what the tool happens to generate.",
     image: "/img/ai-excellence/ai_service_generative.webp",
+    alt: "Stylized pink lotion bottle and cream jar characters in a park for Generative AI",
     featured: true,
   },
   {
@@ -120,6 +122,7 @@ const aiServicesData = [
     slug: "ai-character-development",
     desc: "Create characters people can recognise, remember and return to. From mascots and fictional personalities to digital presenters, we build distinctive characters designed for consistent, ongoing storytelling.",
     image: "/img/ai-excellence/ai_service_character.webp",
+    alt: "3D baby crocodile brand mascot splashing in a sunlit pond for AI Character Development",
     featured: false,
   },
   {
@@ -127,6 +130,7 @@ const aiServicesData = [
     slug: "ai-product-visualisation",
     desc: "Put your product anywhere. Without taking it everywhere. We create premium product imagery, lifestyle environments and campaign-ready visual assets without organizing a new shoot for every campaign, season or occasion.",
     image: "/img/ai-excellence/ai_service_product.webp",
+    alt: "Amber perfume bottle staged underwater with coral and starfish for AI Product Visualisation",
     featured: false,
   },
   {
@@ -134,6 +138,7 @@ const aiServicesData = [
     slug: "ai-audio-production",
     desc: "Give every idea the right voice. From AI-assisted voiceovers and multilingual localisation to music, sound design and audio adaptations, we create sound built to travel across content, markets and audiences.",
     image: "/img/ai-excellence/ai_service_voice.webp",
+    alt: "Two creators recording with microphones in a studio for AI Audio Production",
     featured: false,
   },
 ];
@@ -770,7 +775,7 @@ export default function AiExcellenceServices() {
               >
                 <Image
                   src={getAssetPath(item.image)}
-                  alt=""
+                  alt={item.alt || item.title}
                   fill
                   sizes={
                     item.featured

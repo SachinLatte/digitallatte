@@ -455,6 +455,7 @@ export default function CaseStudyBrandingTemplate({
                 <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden shadow-sm bg-neutral-900">
                   <video
                     src={successStories.row1Left.video}
+                    preload="metadata"
                     autoPlay
                     muted
                     playsInline
@@ -507,6 +508,7 @@ export default function CaseStudyBrandingTemplate({
                 <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden shadow-sm bg-neutral-900">
                   <video
                     src={successStories.row2Right.video}
+                    preload="metadata"
                     autoPlay
                     muted
                     playsInline

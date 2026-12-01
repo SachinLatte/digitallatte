@@ -82,43 +82,43 @@ const batch1Items = [
   {
     id: "prod-1",
     image: `${imageFolder}/1.webp`,
-    alt: "AI Product Staging",
-    category: "Product Architecture",
+    alt: "Paawak Natural Jaggery Powder Packshot",
+    category: "FMCG Packaging",
     type: "standard",
   },
   {
     id: "prod-2",
     image: `${imageFolder}/2.webp`,
-    alt: "AI Lifestyle Product Environment",
-    category: "Lifestyle Staging",
+    alt: "SYNCO Invictus Football Stadium Visual",
+    category: "Sports & Lifestyle",
     type: "standard",
   },
   {
     id: "prod-3",
     image: `${imageFolder}/4.webp`,
-    alt: "AI Luxury Product Visual",
-    category: "Luxury & Fashion",
+    alt: "Cadini Italy Roman Affair Perfume Poolside",
+    category: "Luxury & Fragrance",
     type: "standard",
   },
   {
     id: "prod-4",
     image: `${imageFolder}/3.webp`,
-    alt: "AI Commercial Packaging",
+    alt: "Paawak Gud Saunf 75g Classic Jar Packshot",
     category: "Packshot Suite",
     type: "standard",
   },
   {
     id: "prod-5",
     image: `${imageFolder}/5.webp`,
-    alt: "Surreal Product Setting",
-    category: "Surreal Environments",
+    alt: "Revae Matte Liquid Lip Colour Beauty Shoot",
+    category: "Beauty & Cosmetics",
     type: "featured",
   },
   {
     id: "prod-6",
     image: `${imageFolder}/6.webp`,
-    alt: "Global Product Campaign",
-    category: "Campaign Rollout",
+    alt: "Cadini Italy Renaissance Perfume in Paris",
+    category: "Global Campaign",
     type: "standard",
   },
 ];
@@ -228,7 +228,7 @@ const direction = {
   description: "Colour. Form. Branding. Label. Proportion. Material.",
   conclusion:
     "We treat product accuracy as part of the creative - not something to fix as an afterthought.",
-  image: `${imageFolder}/ai_service_video.jpg`,
+  image: `${imageFolder}/ai_service_video.webp`,
   buttonLabel: "START A PROJECT",
 };
 
@@ -249,6 +249,7 @@ export default function AiProductVisualisation() {
       intro={intro}
       editorial={whatWeCreateItems}
       editorialImage={`${imageFolder}/product-visualization-ai-excellence-box-img.webp`}
+      editorialImageAlt="3D animated potato chip mascot for AI Product Visualisation"
       process={process}
       direction={direction}
       gallery={
