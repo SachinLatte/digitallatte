@@ -53,7 +53,7 @@ export default function ContactForm({ sourcePage = "Contact Us", submitLabel = "
 
     if (!formData.email.trim()) {
       newErrors.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       newErrors.email = "Email must be a valid email address";
     }
     if (!formData.message.trim()) newErrors.message = "Message is required";

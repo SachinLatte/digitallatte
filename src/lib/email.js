@@ -1,12 +1,27 @@
 import nodemailer from "nodemailer";
 
-export function getTransporter(options = {}) {
-  const host = process.env.SMTP_HOST || "smtp.gmail.com";
-  const port = parseInt(process.env.SMTP_PORT || "465", 10);
-  const user = (process.env.SMTP_USER || "").trim();
-  const pass = (process.env.SMTP_PASS || "").replace(/\s+/g, "").trim();
+function resolveConfiguredEmail(value, fallback) {
+  const candidate = typeof value === "string" ? value.trim().toLowerCase() : "";
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(candidate) ? candidate : fallback;
+}
 
-  if (!user || !pass) {
+export const CONTACT_RECIPIENT_EMAIL = resolveConfiguredEmail(
+  process.env.CONTACT_RECIPIENT_EMAIL,
+  "ideas@digitallatte.in"
+);
+
+export const CAREER_RECIPIENT_EMAIL = resolveConfiguredEmail(
+  process.env.CAREER_RECIPIENT_EMAIL,
+  "careers@digitallatte.in"
+);
+
+function createSmtpTransporter({ user, pass, options = {} }) {
+  const host = (process.env.SMTP_HOST || "smtp.gmail.com").trim();
+  const port = parseInt(process.env.SMTP_PORT || "465", 10);
+  const cleanUser = (user || "").trim();
+  const cleanPass = (pass || "").replace(/\s+/g, "").trim();
+
+  if (!cleanUser || !cleanPass) {
     return null;
   }
 
@@ -14,12 +29,38 @@ export function getTransporter(options = {}) {
     host,
     port,
     secure: port === 465,
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
     auth: {
-      user,
-      pass,
+      user: cleanUser,
+      pass: cleanPass,
     },
     ...options,
   });
+}
+
+export function getTransporter(options = {}) {
+  return createSmtpTransporter({
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
+    options,
+  });
+}
+
+export function getCareerTransporter(options = {}) {
+  const careerUser = (process.env.CAREER_SMTP_USER || "").trim();
+  const careerPass = (process.env.CAREER_SMTP_PASS || "").replace(/\s+/g, "").trim();
+
+  if (careerUser && careerPass) {
+    return createSmtpTransporter({
+      user: careerUser,
+      pass: careerPass,
+      options,
+    });
+  }
+
+  return getTransporter(options);
 }
 
 // 1. Password Reset Email
@@ -78,7 +119,7 @@ export async function sendPasswordResetEmail(recipientEmail, resetUrl) {
     return { success: true, simulated: true };
   }
 
-  const from = process.env.SMTP_FROM || `"Digital Latte" <${process.env.SMTP_USER}>`;
+  const from = process.env.SMTP_FROM || `"Digital Latte" <${process.env.SMTP_USER || CONTACT_RECIPIENT_EMAIL}>`;
 
   return await transporter.sendMail({
     from,
@@ -139,11 +180,12 @@ export async function sendContactAutoReply(name, recipientEmail) {
     return { success: true, simulated: true };
   }
 
-  const from = process.env.SMTP_FROM || `"Digital Latte" <${process.env.SMTP_USER}>`;
+  const from = process.env.SMTP_FROM || `"Digital Latte" <${CONTACT_RECIPIENT_EMAIL}>`;
 
   return await transporter.sendMail({
     from,
     to: recipientEmail,
+    replyTo: CONTACT_RECIPIENT_EMAIL,
     subject: "Thank You for Contacting Digital Latte",
     html: htmlContent,
   });
@@ -161,7 +203,7 @@ export async function sendContactAdminNotification({ name, contact, email, messa
     return { success: true, simulated: true };
   }
 
-  const adminEmail = process.env.SMTP_USER || "sachin@digitallatte.in";
+  const adminEmail = CONTACT_RECIPIENT_EMAIL;
   const from = process.env.SMTP_FROM || `"Digital Latte Enquiries" <${adminEmail}>`;
   const cleanContact = (contact || "").toString().replace(/\D/g, "");
 
@@ -233,16 +275,16 @@ export async function sendContactAdminNotification({ name, contact, email, messa
   });
 }
 
-// 3. Auto-Reply for Job & Career Applications (Matches Screenshot 2)
+// 3. Auto-Reply for Job & Career Applications
 export async function sendCareerAutoReply(name, recipientEmail, jobTitle) {
-  const transporter = getTransporter({
+  const transporter = getCareerTransporter({
     connectionTimeout: 10000,
     greetingTimeout: 10000,
     socketTimeout: 15000,
   });
   if (!transporter) {
-    console.warn("[Career Application] Confirmation email skipped because SMTP is not configured.");
-    return;
+    console.warn("[Career Application] Confirmation email skipped because Career/SMTP credentials are not configured.");
+    return { success: true, simulated: true };
   }
   const userName = name || "Applicant";
   const roleName = jobTitle || "the position";
@@ -288,11 +330,13 @@ export async function sendCareerAutoReply(name, recipientEmail, jobTitle) {
   </html>
   `;
 
-  const from = process.env.SMTP_FROM || `"Digital Latte" <${process.env.SMTP_USER}>`;
+  const careerSenderEmail = resolveConfiguredEmail(process.env.CAREER_SMTP_USER, CAREER_RECIPIENT_EMAIL);
+  const from = process.env.CAREER_SMTP_FROM || `"Digital Latte Careers" <${careerSenderEmail}>`;
 
   return await transporter.sendMail({
     from,
     to: recipientEmail,
+    replyTo: CAREER_RECIPIENT_EMAIL,
     subject: `We received your application — Digital Latte`,
     html: htmlContent,
   });
@@ -300,18 +344,19 @@ export async function sendCareerAutoReply(name, recipientEmail, jobTitle) {
 
 // 4. Admin Notification for Job & Career Applications
 export async function sendCareerAdminNotification({ name, email, contact, jobTitle, coverNote, resumeName, resumeData }) {
-  const transporter = getTransporter({
+  const transporter = getCareerTransporter({
     connectionTimeout: 10000,
     greetingTimeout: 10000,
     socketTimeout: 15000,
   });
   if (!transporter) {
-    console.warn("[Career Notification] Notification skipped because SMTP is not configured.");
+    console.warn("[Career Notification] Notification skipped because Career/SMTP credentials are not configured.");
     return { success: true, simulated: true };
   }
 
-  const adminEmail = process.env.SMTP_USER || "sachin@digitallatte.in";
-  const from = process.env.SMTP_FROM || `"Digital Latte Careers" <${adminEmail}>`;
+  const adminEmail = CAREER_RECIPIENT_EMAIL;
+  const careerSenderEmail = resolveConfiguredEmail(process.env.CAREER_SMTP_USER, adminEmail);
+  const from = process.env.CAREER_SMTP_FROM || `"Digital Latte Careers" <${careerSenderEmail}>`;
 
   const htmlContent = `
   <!DOCTYPE html>
@@ -397,5 +442,79 @@ export async function sendCareerAdminNotification({ name, email, contact, jobTit
     subject: `[Career Application] ${name} - ${jobTitle}`,
     html: htmlContent,
     attachments,
+  });
+}
+
+// 5. Admin Notification for Blog Comments
+export async function sendBlogCommentAdminNotification({ name, email, comment, blogSlug, blogTitle }) {
+  const transporter = getTransporter({
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
+  });
+  if (!transporter) {
+    console.warn("[Blog Comment Notification] Notification skipped because SMTP is not configured.");
+    return { success: true, simulated: true };
+  }
+
+  const adminEmail = CONTACT_RECIPIENT_EMAIL;
+  const from = process.env.SMTP_FROM || `"Digital Latte Blog" <${adminEmail}>`;
+
+  const htmlContent = `
+  <!DOCTYPE html>
+  <html>
+    <head>
+      <meta charset="utf-8">
+      <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f1f5f9; margin: 0; padding: 40px 15px; color: #334155; }
+        .wrapper { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; }
+        .header { background: #16110f; color: #ffffff; padding: 30px; text-align: left; border-bottom: 3px solid #ff9000; }
+        .header h1 { margin: 0; font-size: 20px; font-weight: 700; color: #ff9000; }
+        .header p { margin: 6px 0 0 0; font-size: 13px; color: #cbd5e1; }
+        .body-content { padding: 30px; font-size: 14px; line-height: 24px; color: #334155; }
+        .info-table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 20px; }
+        .info-table td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+        .info-table td.label { font-weight: 600; color: #64748b; width: 35%; }
+        .info-table td.value { color: #0f172a; font-weight: 500; }
+        .note-box { background: #f8fafc; border-left: 4px solid #ff9000; padding: 15px; border-radius: 4px; margin-top: 10px; font-style: italic; color: #475569; }
+      </style>
+    </head>
+    <body>
+      <div class="wrapper">
+        <div class="header">
+          <h1>New Blog Comment Received</h1>
+          <p>Post: <strong>${blogTitle || blogSlug || "Blog Post"}</strong></p>
+        </div>
+        <div class="body-content">
+          <table class="info-table">
+            <tr>
+              <td class="label">Name:</td>
+              <td class="value"><strong>${name}</strong></td>
+            </tr>
+            <tr>
+              <td class="label">Email Address:</td>
+              <td class="value"><a href="mailto:${email}">${email}</a></td>
+            </tr>
+            <tr>
+              <td class="label">Blog Slug:</td>
+              <td class="value">${blogSlug || "general"}</td>
+            </tr>
+          </table>
+          <div style="margin-top: 20px;">
+            <strong>Comment:</strong>
+            <div class="note-box">${(comment || "").replace(/\n/g, "<br>")}</div>
+          </div>
+        </div>
+      </div>
+    </body>
+  </html>
+  `;
+
+  return await transporter.sendMail({
+    from,
+    to: adminEmail,
+    replyTo: email,
+    subject: `[New Blog Comment] ${name} — ${blogTitle || blogSlug || "Blog Post"}`,
+    html: htmlContent,
   });
 }

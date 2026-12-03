@@ -21,7 +21,13 @@ export async function POST(req) {
       );
     }
 
-    const cleanEmail = email.trim().toLowerCase();
+    const cleanEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return NextResponse.json(
+        { success: false, message: "Please enter a valid email address" },
+        { status: 400 }
+      );
+    }
 
     // 1. Try Database authentication first
     let user = null;
@@ -86,7 +92,7 @@ export async function POST(req) {
 
       // Valid credentials under fallback
       const token = signToken({
-        userId: "admin_master_sachin",
+        userId: "admin_master",
         email: DEFAULT_ADMIN_EMAIL,
         role: "superadmin",
       });
@@ -95,7 +101,7 @@ export async function POST(req) {
         success: true,
         message: "Login successful",
         user: {
-          id: "admin_master_sachin",
+          id: "admin_master",
           email: DEFAULT_ADMIN_EMAIL,
           role: "superadmin",
         },

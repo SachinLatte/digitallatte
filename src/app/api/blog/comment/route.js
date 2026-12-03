@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectToDatabase } from "../../../../lib/mongodb";
 import BlogComment from "../../../../models/BlogComment";
 import { DUMMY_COMMENTS } from "../../../../data/dummyLeads";
+import { sendBlogCommentAdminNotification } from "../../../../lib/email";
 
 if (!global._fallbackComments) {
   global._fallbackComments = [...DUMMY_COMMENTS];
@@ -10,11 +11,12 @@ if (!global._fallbackComments) {
 export async function POST(req) {
   try {
     const { name, email, comment, blogSlug, blogTitle } = await req.json();
+    const trimmedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
 
     if (!name || !name.trim()) {
       return NextResponse.json({ success: false, message: "Name is required" }, { status: 400 });
     }
-    if (!email || !email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       return NextResponse.json({ success: false, message: "Valid email is required" }, { status: 400 });
     }
     if (!comment || !comment.trim()) {
@@ -24,7 +26,7 @@ export async function POST(req) {
     const newCommentData = {
       _id: `comment_${Date.now()}`,
       name: name.trim(),
-      email: email.trim().toLowerCase(),
+      email: trimmedEmail,
       comment: comment.trim(),
       blogSlug: blogSlug || "general",
       blogTitle: blogTitle || "Blog Post",
@@ -40,6 +42,11 @@ export async function POST(req) {
 
     if (!global._fallbackComments) global._fallbackComments = [...DUMMY_COMMENTS];
     global._fallbackComments.unshift(newCommentData);
+
+    // Notify Digital Latte (ideas@digitallatte.in) about the new blog comment
+    sendBlogCommentAdminNotification(newCommentData).catch((err) => {
+      console.error("[Blog Comment Admin Notification Error]:", err.message);
+    });
 
     return NextResponse.json(
       {

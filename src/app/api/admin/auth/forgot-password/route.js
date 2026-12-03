@@ -14,6 +14,9 @@ export async function POST(req) {
     }
 
     const cleanEmail = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return NextResponse.json({ success: false, message: "Please enter a valid email address" }, { status: 400 });
+    }
 
     // Generate crypto reset token
     const resetToken = crypto.randomBytes(32).toString("hex");

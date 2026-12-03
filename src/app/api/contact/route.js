@@ -35,7 +35,8 @@ export async function POST(req) {
       );
     }
 
-    if (!email || !email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const trimmedEmail = typeof email === "string" ? email.trim().toLowerCase() : "";
+    if (!trimmedEmail || trimmedEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       return NextResponse.json({ success: false, message: "A valid email is required" }, { status: 400 });
     }
     if (!message || !message.trim()) {
@@ -46,7 +47,7 @@ export async function POST(req) {
       _id: `contact_${Date.now()}`,
       name: name.trim(),
       contact: cleanContact,
-      email: email.trim().toLowerCase(),
+      email: trimmedEmail,
       message: message.trim(),
       sourcePage: sourcePage || "Contact Us",
       status: "New",

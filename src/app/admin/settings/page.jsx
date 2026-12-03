@@ -185,7 +185,7 @@ export default function AdminSettingsPage() {
             <div className="space-y-3 text-xs pt-2">
               <div>
                 <span className="text-gray-500 block mb-0.5">Admin Email:</span>
-                <span className="font-semibold text-white font-mono">sachin@digitallatte.in</span>
+                <span className="font-semibold text-white font-mono">ideas@digitallatte.in</span>
               </div>
               <div>
                 <span className="text-gray-500 block mb-0.5">Session:</span>

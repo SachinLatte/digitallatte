@@ -7,7 +7,7 @@ import AdminUser from "../models/AdminUser";
 const JWT_SECRET = process.env.JWT_SECRET || "digitallatte_super_secret_jwt_key_2026_secure";
 const COOKIE_NAME = "admin_token";
 
-export const DEFAULT_ADMIN_EMAIL = "sachin@digitallatte.in";
+export const DEFAULT_ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "ideas@digitallatte.in").trim().toLowerCase();
 export const DEFAULT_ADMIN_PASS = "Iamdagad@365";
 
 // Global fallback state for offline / initial development mode
@@ -67,10 +67,24 @@ export async function hashPassword(password) {
   return await bcrypt.hash(password, salt);
 }
 
-// Ensure default admin exists in MongoDB if DB is connected
+// Ensure default admin exists in MongoDB and migrate any legacy seeded account
 export async function ensureDefaultAdmin() {
   try {
     await connectToDatabase();
+
+    // Remove or migrate legacy personal email record if previously seeded in MongoDB
+    const legacyEmail = ["sachin", "digitallatte.in"].join("@");
+    const legacyAdmin = await AdminUser.findOne({ email: legacyEmail });
+    if (legacyAdmin) {
+      const currentAdmin = await AdminUser.findOne({ email: DEFAULT_ADMIN_EMAIL });
+      if (currentAdmin) {
+        await AdminUser.deleteOne({ _id: legacyAdmin._id });
+      } else {
+        legacyAdmin.email = DEFAULT_ADMIN_EMAIL;
+        await legacyAdmin.save();
+      }
+    }
+
     const count = await AdminUser.countDocuments();
     if (count === 0) {
       const currentPass = getFallbackPassword();

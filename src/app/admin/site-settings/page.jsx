@@ -67,7 +67,7 @@ export default function AdminSiteSettingsPage() {
               <label className="block text-xs font-semibold text-gray-300 mb-1.5">Inquiry Email</label>
               <input
                 type="email"
-                defaultValue="chintan@digitallatte.in"
+                defaultValue="ideas@digitallatte.in"
                 className="w-full px-4 py-2.5 rounded-xl bg-[#120e0d] border border-white/10 text-white text-sm focus:outline-none focus:border-[#ff7b00]"
               />
             </div>

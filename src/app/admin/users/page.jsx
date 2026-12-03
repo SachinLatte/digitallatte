@@ -6,7 +6,7 @@ import { FaUsersGear, FaUserPlus, FaShieldHalved } from "react-icons/fa6";
 export default function AdminUsersPage() {
   const users = [
     {
-      email: "sachin@digitallatte.in",
+      email: "ideas@digitallatte.in",
       role: "Super Admin",
       status: "Active",
       access: "Full Control (CMS + Leads + System)",
