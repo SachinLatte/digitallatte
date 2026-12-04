@@ -13,6 +13,7 @@ import {
   FaRotateRight,
   FaDownload,
 } from "react-icons/fa6";
+import { getAssetPath } from "@/utils/assetPath";
 
 export default function AdminCareersPage() {
   const [applications, setApplications] = useState([]);
@@ -25,7 +26,7 @@ export default function AdminCareersPage() {
   const fetchApplications = useCallback(async () => {
     setLoading(true);
     try {
-      const url = new URL("/api/admin/careers", window.location.origin);
+      const url = new URL(getAssetPath("/api/admin/careers/"), window.location.origin);
       url.searchParams.set("type", "job");
       if (search) url.searchParams.set("search", search);
       if (statusFilter && statusFilter !== "All") url.searchParams.set("status", statusFilter);
@@ -52,7 +53,7 @@ export default function AdminCareersPage() {
   const handleStatusChange = async (id, newStatus) => {
     setUpdatingId(id);
     try {
-      const res = await fetch("/api/admin/careers", {
+      const res = await fetch(getAssetPath("/api/admin/careers/"), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, status: newStatus }),
@@ -77,7 +78,7 @@ export default function AdminCareersPage() {
     if (!window.confirm("Are you sure you want to delete this application?")) return;
 
     try {
-      const res = await fetch(`/api/admin/careers?id=${id}`, { method: "DELETE" });
+      const res = await fetch(getAssetPath(`/api/admin/careers/?id=${id}`), { method: "DELETE" });
       const data = await res.json();
       if (data.success) {
         setApplications((prev) => prev.filter((item) => item._id !== id));

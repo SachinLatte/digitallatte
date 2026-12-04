@@ -3,6 +3,11 @@ import bcrypt from "bcryptjs";
 
 const AdminUserSchema = new mongoose.Schema(
   {
+    name: {
+      type: String,
+      trim: true,
+      default: "",
+    },
     email: {
       type: String,
       required: [true, "Email is required"],
@@ -17,8 +22,21 @@ const AdminUserSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["superadmin", "admin"],
-      default: "admin",
+      enum: ["superadmin", "admin", "editor", "lead_viewer"],
+      default: "editor",
+    },
+    status: {
+      type: String,
+      enum: ["active", "invited", "disabled"],
+      default: "active",
+    },
+    invitedBy: {
+      type: String,
+      default: "",
+    },
+    lastLoginAt: {
+      type: Date,
+      default: null,
     },
     resetPasswordToken: {
       type: String,

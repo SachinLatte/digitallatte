@@ -23,6 +23,7 @@ import {
   FaCircleInfo,
   FaGripVertical,
 } from "react-icons/fa6";
+import { getAssetPath } from "@/utils/assetPath";
 
 export default function AdminNewBlogPage() {
   const router = useRouter();
@@ -75,7 +76,7 @@ export default function AdminNewBlogPage() {
     const formData = new FormData();
     formData.append("file", file);
 
-    const res = await fetch("/api/admin/upload", {
+    const res = await fetch(getAssetPath("/api/admin/upload/"), {
       method: "POST",
       body: formData,
     });
@@ -315,7 +316,7 @@ export default function AdminNewBlogPage() {
         metaDescription: metaDescription.trim() || excerpt.trim(),
       };
 
-      const res = await fetch("/api/admin/blogs", {
+      const res = await fetch(getAssetPath("/api/admin/blogs/"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -436,7 +437,7 @@ export default function AdminNewBlogPage() {
           {featuredImage && (
             <div className="relative w-full h-[380px] rounded-xl overflow-hidden mb-8 border border-white/10">
               <Image
-                src={featuredImage}
+                src={getAssetPath(featuredImage)}
                 alt={title || "Featured Image"}
                 fill
                 className="object-cover"
@@ -484,7 +485,7 @@ export default function AdminNewBlogPage() {
                     <figure key={idx} className="my-6">
                       <div className="relative w-full max-w-2xl h-[340px] mx-auto rounded-xl overflow-hidden border border-white/10">
                         <Image
-                          src={block.src}
+                          src={getAssetPath(block.src)}
                           alt={block.alt || "Inline Image"}
                           fill
                           className="object-contain"
@@ -762,7 +763,7 @@ export default function AdminNewBlogPage() {
                         {block.src && (
                           <div className="relative w-full h-44 rounded-xl overflow-hidden border border-white/10 bg-[#0c0a09]">
                             <Image
-                              src={block.src}
+                              src={getAssetPath(block.src)}
                               alt={block.alt || "Preview"}
                               fill
                               className="object-contain"
@@ -1015,7 +1016,7 @@ export default function AdminNewBlogPage() {
                 <div className="space-y-3">
                   <div className="relative w-full aspect-square rounded-xl overflow-hidden border border-white/10 bg-[#0c0a09]">
                     <Image
-                      src={featuredImage}
+                      src={getAssetPath(featuredImage)}
                       alt="Featured Banner"
                       fill
                       className="object-cover"

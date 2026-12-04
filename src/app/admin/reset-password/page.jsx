@@ -11,6 +11,7 @@ function ResetPasswordForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const tokenFromUrl = searchParams.get("token") || "";
+  const isInvite = searchParams.get("invite") === "1";
 
   const [token, setToken] = useState(tokenFromUrl);
   const [password, setPassword] = useState("");
@@ -41,7 +42,7 @@ function ResetPasswordForm() {
     setIsLoading(true);
 
     try {
-      const res = await fetch("/api/admin/auth/reset-password", {
+      const res = await fetch(getAssetPath("/api/admin/auth/reset-password/"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token, password }),
@@ -89,8 +90,14 @@ function ResetPasswordForm() {
             />
           </div>
         </div>
-        <h1 className="text-1xl sm:text-2xl font-bold tracking-tight text-white">Set New Password</h1>
-        <p className="text-sm text-gray-400 mt-1">Create a new password for your admin account</p>
+        <h1 className="text-1xl sm:text-2xl font-bold tracking-tight text-white">
+          {isInvite ? "Accept Invitation & Set Password" : "Set New Password"}
+        </h1>
+        <p className="text-sm text-gray-400 mt-1">
+          {isInvite
+            ? "Create your password to activate your Digital Latte admin access"
+            : "Create a new password for your admin account"}
+        </p>
       </div>
 
       {status.message && (

@@ -80,7 +80,7 @@ export default function AdminClientelePage() {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/clientele");
+      const res = await fetch(getAssetPath("/api/admin/clientele/"));
       const data = await res.json();
       if (data.success) {
         setCategories(data.categories || []);
@@ -127,7 +127,7 @@ export default function AdminClientelePage() {
       const formData = new FormData();
       formData.append("file", file);
 
-      const res = await fetch("/api/admin/upload", {
+      const res = await fetch(getAssetPath("/api/admin/upload/"), {
         method: "POST",
         body: formData,
       });
@@ -156,7 +156,7 @@ export default function AdminClientelePage() {
 
     setIsCategorySubmitting(true);
     try {
-      const res = await fetch("/api/admin/clientele", {
+      const res = await fetch(getAssetPath("/api/admin/clientele/"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -198,7 +198,7 @@ export default function AdminClientelePage() {
     try {
       if (editingClient) {
         // Edit existing client
-        const res = await fetch("/api/admin/clientele", {
+        const res = await fetch(getAssetPath("/api/admin/clientele/"), {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -221,7 +221,7 @@ export default function AdminClientelePage() {
         }
       } else {
         // Add new client
-        const res = await fetch("/api/admin/clientele", {
+        const res = await fetch(getAssetPath("/api/admin/clientele/"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -285,7 +285,7 @@ export default function AdminClientelePage() {
     }));
 
     try {
-      const res = await fetch("/api/admin/clientele", {
+      const res = await fetch(getAssetPath("/api/admin/clientele/"), {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -318,7 +318,7 @@ export default function AdminClientelePage() {
     const clientId = client.id || client._id;
     try {
       const res = await fetch(
-        `/api/admin/clientele?action=delete_client&id=${clientId}`,
+        getAssetPath(`/api/admin/clientele/?action=delete_client&id=${clientId}`),
         { method: "DELETE" }
       );
       const data = await res.json();
@@ -343,7 +343,7 @@ export default function AdminClientelePage() {
 
     try {
       const res = await fetch(
-        `/api/admin/clientele?action=delete_category&id=${cat.id}`,
+        getAssetPath(`/api/admin/clientele/?action=delete_category&id=${cat.id}`),
         { method: "DELETE" }
       );
       const data = await res.json();
@@ -427,7 +427,7 @@ export default function AdminClientelePage() {
   const saveNewOrder = async (orderedIds) => {
     setIsSavingOrder(true);
     try {
-      const res = await fetch("/api/admin/clientele", {
+      const res = await fetch(getAssetPath("/api/admin/clientele/"), {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

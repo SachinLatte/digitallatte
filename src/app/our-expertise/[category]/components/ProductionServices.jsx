@@ -5,7 +5,7 @@ import ContactSection from "@/app/components/common/ContactSection";
 import { productionCards, productionFaqs, productionIntro, productionVideos } from "@/data/productionServices";
 import { getAssetPath } from "@/utils/assetPath";
 import ProductionVideoGallery from "./ProductionVideoGallery";
-import StartProductionProject from "./StartProductionProject";
+import StartProjectModal from "@/app/components/common/StartProjectModal";
 import ProductionBeyondServices from "./ProductionBeyondServices";
 import ProductionFaq from "./ProductionFaq";
 
@@ -102,7 +102,7 @@ export default function ProductionServices() {
             <p className="text-lg font-medium text-white">The value isn&apos;t in generating more footage.</p>
             <p>It&apos;s knowing which frame works. Which movement feels right. Which expression belongs. Which shot needs another iteration.</p>
             <p className="font-semibold text-white">That&apos;s where human creative direction makes the difference.</p>
-            <StartProductionProject legacyEndpoint={legacyEndpoint} />
+            <StartProjectModal sourcePage="Photos & Video Production" legacyEndpoint={legacyEndpoint} />
           </div>
         </div>
       </section>

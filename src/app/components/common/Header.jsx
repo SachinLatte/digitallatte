@@ -6,30 +6,29 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import MegaMenu from "./MegaMenu";
-import services from "../../../data/services";
+import { DEFAULT_SITE_NAVIGATION } from "../../../data/defaultNavigation";
 import { FaCaretDown } from "react-icons/fa";
 
-export default function Header({ lightMobileMenu = false, logoImage = "/img/logo.webp" }) {
+export default function Header({
+  lightMobileMenu = false,
+  logoImage = "/img/logo.webp",
+  navLinksConfig = DEFAULT_SITE_NAVIGATION.headerLinks,
+  megaMenuGroups = DEFAULT_SITE_NAVIGATION.megaMenuGroups,
+}) {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
   const [menuOpen, setMenuOpen] = useState(false);
-  const [expertiseOpen, setExpertiseOpen] = useState(false);
-  const [hoveringExpertise, setHoveringExpertise] = useState(false);
+  const [openMobileDropdownId, setOpenMobileDropdownId] = useState(null);
+  const [hoveredDropdownId, setHoveredDropdownId] = useState(null);
   const [hoverTimeout, setHoverTimeout] = useState(null);
   const [grayscale, setGrayscale] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   const pathname = usePathname();
 
-  const getCategoryName = (cat) => {
-    if (cat === "web-development-services") return "DEVELOPMENT";
-    if (cat === "ai-excellence") return "AI EXCELLENCE";
-    return cat.replace("-services", "").toUpperCase();
-  };
-
   const closeMenu = useCallback(() => {
     setMenuOpen(false);
-    setExpertiseOpen(false);
-    setHoveringExpertise(false);
+    setOpenMobileDropdownId(null);
+    setHoveredDropdownId(null);
     if (hoverTimeout) {
       clearTimeout(hoverTimeout);
       setHoverTimeout(null);
@@ -43,20 +42,20 @@ export default function Header({ lightMobileMenu = false, logoImage = "/img/logo
     };
   }, [hoverTimeout]);
 
-  const handleMouseEnter = () => {
+  const handleMouseEnterDropdown = (dropdownId) => {
     if (window.innerWidth > 1025) {
       if (hoverTimeout) {
         clearTimeout(hoverTimeout);
         setHoverTimeout(null);
       }
-      setHoveringExpertise(true);
+      setHoveredDropdownId(dropdownId);
     }
   };
 
-  const handleMouseLeave = () => {
+  const handleMouseLeaveDropdown = () => {
     if (window.innerWidth > 1025) {
       const timeout = setTimeout(() => {
-        setHoveringExpertise(false);
+        setHoveredDropdownId(null);
       }, 150);
       setHoverTimeout(timeout);
     }
@@ -104,17 +103,12 @@ export default function Header({ lightMobileMenu = false, logoImage = "/img/logo
     }
   }, [grayscale]);
 
-  const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "Who we are", href: "/who-we-are" },
-    { name: "Our Motto", href: "/our-motto" },
-    { name: "our expertise", href: "/what-we-brew", hasDropdown: true },
-    { name: "Clientele", href: "/clientele" },
-    { name: "case studies", href: "/case-studies" },
-    { name: "Blog", href: "/digital-marketing-blog" },
-    { name: "careers", href: "/careers" },
-    { name: "contact us", href: "/contact-us" },
-  ];
+  const navLinks = (navLinksConfig || DEFAULT_SITE_NAVIGATION.headerLinks).filter(
+    (link) => link && link.visible !== false
+  );
+  const visibleMegaGroups = (megaMenuGroups || DEFAULT_SITE_NAVIGATION.megaMenuGroups).filter(
+    (group) => group && group.visible !== false
+  );
 
   const isDarkHeroPage =
     pathname.startsWith("/what-we-brew") ||
@@ -158,24 +152,44 @@ export default function Header({ lightMobileMenu = false, logoImage = "/img/logo
           {/* Navigation Links */}
           <ul className="flex flex-col md:flex-row items-center w-full justify-center md:justify-start space-y-6 md:space-y-0 w1281:space-x-2 space-x-3 max-h-[80vh] md:max-h-none overflow-y-auto md:overflow-visible md:h-full w1025:flex-col w1025:items-start w1025:justify-start w1025:space-y-2 w1025:space-x-0 w1025:max-h-none w1025:overflow-visible w1025:h-auto w1025:w-full">
             {navLinks.map((link) => {
+              const linkPath = (link.href || "/").replace(/\/+$/, "") || "/";
+              const normalizedCurrent = (pathname || "/").replace(/\/+$/, "") || "/";
               const isActive =
-                link.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(link.href) || (link.hasDropdown && pathname.startsWith("/our-expertise/"));
+                linkPath === "/"
+                  ? normalizedCurrent === "/"
+                  : normalizedCurrent.startsWith(linkPath) ||
+                    (link.hasDropdown && normalizedCurrent.startsWith("/our-expertise/"));
+              const targetProps = link.newTab
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {};
 
               if (link.hasDropdown) {
+                const dropdownKey = link.id || link.name;
+                const isPrimaryExpertise =
+                  link.id === "nav-expertise" || linkPath === "/what-we-brew";
+                const linkGroups = (
+                  link.dropdownGroups && link.dropdownGroups.length > 0
+                    ? link.dropdownGroups
+                    : isPrimaryExpertise
+                    ? visibleMegaGroups
+                    : []
+                ).filter((g) => g && g.visible !== false);
+                const isDesktopHovered = hoveredDropdownId === dropdownKey;
+                const isMobileExpanded = openMobileDropdownId === dropdownKey;
+
                 return (
                   <li
-                    key={link.name}
+                    key={dropdownKey}
                     className="relative group py-2 w-full md:w-auto text-center md:text-left md:h-full md:flex md:items-center w1025:w-full w1025:text-left w1025:block w1025:h-auto"
-                    onMouseEnter={handleMouseEnter}
-                    onMouseLeave={handleMouseLeave}
+                    onMouseEnter={() => handleMouseEnterDropdown(dropdownKey)}
+                    onMouseLeave={handleMouseLeaveDropdown}
                   >
                     {/* Desktop Hover Link (Direct navigation) */}
                     <div className="flex items-center w1025:hidden">
                       <Link
                         href={link.href}
                         onClick={closeMenu}
+                        {...targetProps}
                         className={`
                           text-[16px] w1536:text-[14px] w1101:text-[12px] font-medium uppercase tracking-[1.5px] transition duration-300 py-3 px-1 w1536:px-2 w1601:px-4
                           ${isActive ? "text-[#e07f2a]" : "text-white hover:text-[#e07f2a]"}
@@ -183,92 +197,91 @@ export default function Header({ lightMobileMenu = false, logoImage = "/img/logo
                       >
                         {link.name}
                       </Link>
-                      <FaCaretDown
-                        className={`text-xs ml-[-3px] transition-transform duration-300 ${hoveringExpertise ? "rotate-180" : ""} ${isActive ? "text-[#e07f2a]" : "text-white"}`}
-                      />
+                      {linkGroups.length > 0 && (
+                        <FaCaretDown
+                          className={`text-xs ml-[-3px] transition-transform duration-300 ${isDesktopHovered ? "rotate-180" : ""} ${isActive ? "text-[#e07f2a]" : "text-white"}`}
+                        />
+                      )}
                     </div>
 
                     {/* Mobile Accordion Trigger Link */}
                     <div className="hidden w1025:flex w1025:flex-col w1025:items-start w1025:w-full">
                       <button
-                        onClick={() => setExpertiseOpen(!expertiseOpen)}
+                        onClick={() =>
+                          setOpenMobileDropdownId(isMobileExpanded ? null : dropdownKey)
+                        }
                         className={`flex items-center justify-between w-full text-lg font-bold uppercase tracking-wider transition duration-300 py-2 ${isActive ? "text-[#e07f2a]" : "text-white"} w1025:text-[15px] w1025:font-semibold w1025:py-1 w1025:tracking-[1.5px]`}
                       >
                         <span>{link.name}</span>
                         <div className="bg-white/10 hover:bg-white/20 p-2 rounded transition-colors duration-300 flex items-center justify-center">
                           <FaCaretDown
-                            className={`text-sm text-[#e07f2a] transition-transform duration-300 ${expertiseOpen ? "rotate-180" : ""}`}
+                            className={`text-sm text-[#e07f2a] transition-transform duration-300 ${isMobileExpanded ? "rotate-180" : ""}`}
                           />
                         </div>
                       </button>
 
                       {/* Mobile Accordion Content */}
-                      {expertiseOpen && (
+                      {isMobileExpanded && (
                         <div className="w-full text-left bg-transparent mt-2 pl-4 pr-2 space-y-6 transition-all duration-300 ease-in-out">
                           <Link
-                            href="/what-we-brew"
+                            href={link.href || "/what-we-brew"}
                             onClick={closeMenu}
                             className="text-[#e07f2a] font-bold text-sm uppercase block py-2 border-b border-neutral-800 tracking-wider"
                           >
-                            What We Brew
+                            {isPrimaryExpertise ? "What We Brew" : link.name}
                           </Link>
-                          {Object.entries(services)
-                            .filter(([cat]) =>
-                              [
-                                "digital-services",
-                                "design-services",
-                                "web-development-services",
-                                "production-services",
-                                "ai-excellence"
-                              ].includes(cat)
-                            )
-                            .map(([cat, items]) => {
-                              const normalizedPath = (pathname || "").replace(/\/+$/, "");
-                              const isCatActive = normalizedPath === `/our-expertise/${cat}`;
-                              return (
-                                <div key={cat} className="space-y-3 mt-4">
-                                  <Link
-                                    href={`/our-expertise/${cat}`}
-                                    onClick={closeMenu}
-                                    className={`text-[13px] font-bold block uppercase tracking-wider ${
-                                      isCatActive ? "text-[#e07f2a]" : "text-[#e07f2a] hover:text-white"
-                                    }`}
-                                  >
-                                    {getCategoryName(cat)}
-                                  </Link>
-                                  <ul className="pl-4 border-l border-neutral-850 space-y-3">
-                                    {items.map((s) => {
-                                      const href = s.href ?? `/our-expertise/${cat}/${s.slug}`;
-                                      const isSubActive = normalizedPath === href;
+                          {linkGroups.map((group) => {
+                            const normalizedPath = (pathname || "").replace(/\/+$/, "");
+                            const isCatActive = normalizedPath === group.href;
+                            const visibleItems = (group.items || []).filter(
+                              (item) => item && item.visible !== false
+                            );
 
-                                      return (
-                                        <li key={s.slug}>
-                                          <Link
-                                            href={href}
-                                            onClick={closeMenu}
-                                            aria-current={isSubActive ? "page" : undefined}
-                                            className={`text-[12px] uppercase tracking-wide block py-1 transition-colors duration-200 ${
-                                              isSubActive
-                                                ? "text-[#e07f2a] font-semibold"
-                                                : "text-neutral-300 font-medium hover:text-white"
-                                            }`}
-                                          >
-                                            {s.title}
-                                          </Link>
-                                        </li>
-                                      );
-                                    })}
-                                  </ul>
-                                </div>
-                              );
-                            })}
+                            return (
+                              <div key={group.id || group.category} className="space-y-3 mt-4">
+                                <Link
+                                  href={group.href || `/our-expertise/${group.category}`}
+                                  onClick={closeMenu}
+                                  className={`text-[13px] font-bold block uppercase tracking-wider ${
+                                    isCatActive ? "text-[#e07f2a]" : "text-[#e07f2a] hover:text-white"
+                                  }`}
+                                >
+                                  {group.title}
+                                </Link>
+                                <ul className="pl-4 border-l border-neutral-850 space-y-3">
+                                  {visibleItems.map((s) => {
+                                    const isSubActive = normalizedPath === s.href;
+
+                                    return (
+                                      <li key={s.id || s.href}>
+                                        <Link
+                                          href={s.href}
+                                          onClick={closeMenu}
+                                          aria-current={isSubActive ? "page" : undefined}
+                                          className={`text-[12px] uppercase tracking-wide block py-1 transition-colors duration-200 ${
+                                            isSubActive
+                                              ? "text-[#e07f2a] font-semibold"
+                                              : "text-neutral-300 font-medium hover:text-white"
+                                          }`}
+                                        >
+                                          {s.title}
+                                        </Link>
+                                      </li>
+                                    );
+                                  })}
+                                </ul>
+                              </div>
+                            );
+                          })}
                         </div>
                       )}
                     </div>
 
                     {/* Desktop Hover Mega Menu */}
                     <div className="w1025:hidden">
-                      {hoveringExpertise && <MegaMenu closeMenu={closeMenu} />}
+                      {isDesktopHovered && linkGroups.length > 0 && (
+                        <MegaMenu closeMenu={closeMenu} megaMenuGroups={linkGroups} />
+                      )}
                     </div>
                   </li>
                 );
@@ -276,12 +289,13 @@ export default function Header({ lightMobileMenu = false, logoImage = "/img/logo
 
               return (
                 <li
-                  key={link.name}
+                  key={link.id || link.name}
                   className="py-2 w1281:py-1 w-full md:w-auto text-center md:text-left md:h-full md:flex md:items-center w1025:w-full w1025:text-left w1025:py-1 w1025:h-auto"
                 >
                   <Link
                     href={link.href}
                     onClick={closeMenu}
+                    {...targetProps}
                     className={`
                       text-[16px] w1536:text-[13px] w1101:text-[12px] font-medium uppercase tracking-[1.5px] transition duration-300 py-3 px-4 w1601:px-1 block
                       ${isActive ? "text-[#e07f2a]" : "text-white hover:text-[#e07f2a]"}

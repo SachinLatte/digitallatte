@@ -11,6 +11,7 @@ import {
   FaXmark,
   FaRotateRight,
 } from "react-icons/fa6";
+import { getAssetPath } from "@/utils/assetPath";
 
 export default function AdminContactsPage() {
   const [contacts, setContacts] = useState([]);
@@ -23,7 +24,7 @@ export default function AdminContactsPage() {
   const fetchContacts = useCallback(async () => {
     setLoading(true);
     try {
-      const url = new URL("/api/admin/contacts", window.location.origin);
+      const url = new URL(getAssetPath("/api/admin/contacts/"), window.location.origin);
       if (search) url.searchParams.set("search", search);
       if (statusFilter && statusFilter !== "All") url.searchParams.set("status", statusFilter);
 
@@ -49,7 +50,7 @@ export default function AdminContactsPage() {
   const handleStatusChange = async (id, newStatus) => {
     setUpdatingId(id);
     try {
-      const res = await fetch("/api/admin/contacts", {
+      const res = await fetch(getAssetPath("/api/admin/contacts/"), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, status: newStatus }),
@@ -74,7 +75,7 @@ export default function AdminContactsPage() {
     if (!window.confirm("Are you sure you want to delete this inquiry?")) return;
 
     try {
-      const res = await fetch(`/api/admin/contacts?id=${id}`, { method: "DELETE" });
+      const res = await fetch(getAssetPath(`/api/admin/contacts/?id=${id}`), { method: "DELETE" });
       const data = await res.json();
       if (data.success) {
         setContacts((prev) => prev.filter((item) => item._id !== id));

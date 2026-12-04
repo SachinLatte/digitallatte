@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { FaLock, FaEnvelope, FaEye, FaEyeSlash, FaArrowRight } from "react-icons/fa6";
 import { getAssetPath } from "../../../utils/assetPath";
+import { getDefaultAdminRoute } from "@/lib/adminRoles";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -21,7 +22,7 @@ export default function AdminLoginPage() {
     setIsLoading(true);
 
     try {
-      const res = await fetch("/api/admin/auth/login", {
+      const res = await fetch(getAssetPath("/api/admin/auth/login/"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
@@ -35,7 +36,7 @@ export default function AdminLoginPage() {
         return;
       }
 
-      router.push("/admin");
+      router.push(getDefaultAdminRoute(data.user?.role));
       router.refresh();
     } catch (err) {
       console.error(err);

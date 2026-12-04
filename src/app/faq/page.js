@@ -1,6 +1,4 @@
 import React from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { constructMetadata, SITE_URL } from "../../utils/seo";
 import JsonLd from "../components/seo/JsonLd";
 import ContactSection from "../components/common/ContactSection";
@@ -15,8 +13,6 @@ export const metadata = constructMetadata({
 });
 
 export default function FaqPage() {
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -50,50 +46,43 @@ export default function FaqPage() {
   };
 
   return (
-    <main className="flex-grow flex flex-col w-full font-sans bg-white overflow-x-hidden">
+    <main className="flex-grow flex flex-col w-full font-sans bg-[#f5f5f5] overflow-x-hidden">
       <JsonLd data={faqSchema} />
       <JsonLd data={breadcrumbSchema} />
 
       {/* 1. Hero Header Banner */}
-      <section className="relative w-full pt-[8%] pb-[4%] w769:py-16 w501:py-12 bg-[#ececec] text-[#16110f] select-none">
+      <section className="relative w-full pt-[8%] pb-[4%] w1025:pt-24 w1025:pb-12 w501:pt-20 w501:pb-10 bg-[#ececec] text-[#181414] select-none">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto text-left">
-          <h1 className="text-[65px] w1601:text-[60px] w1281:text-[55px] w1025:text-[40px] w769:text-[32px] w480:text-[26px] text-[#181414] uppercase leading-[1.25] tracking-[2px] font-light">
-            Frequently <strong className="font-bold">Asked Questions</strong>
+          <h1 className="text-[45px] w1601:text-[42px] w1281:text-[38px] w1025:text-[34px] w769:text-[30px] w480:text-[26px] text-[#181414] uppercase leading-[1.2] tracking-[1px] font-bold">
+            FAQ
           </h1>
-          <p className="text-[20px] w1440:text-[18px] w1025:text-[16px] w480:text-[14px] text-[#222222] font-light leading-[1.65] mt-6 w480:mt-3 max-w-3xl">
-            Everything you need to know about working with Digital Latte — our process, capabilities, engagement models, and creative philosophy.
+        </div>
+      </section>
+
+      {/* 2. Dark Statement Banner */}
+      <section className="w-full bg-[#16110f] py-24 w1025:py-16 w501:py-12">
+        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto text-center">
+          <h2 className="font-sans text-[24px] w1281:text-[22px] w769:text-[18px] w480:text-[16px] font-normal uppercase tracking-[2.5px] leading-[1.35] text-[#ff9000] mb-4">
+            OUR USE AND SHARING OF THE INFORMATION
+          </h2>
+          <p className="font-libre font-light text-[15px] w769:text-[14px] leading-[1.8] text-[#868382] max-w-4xl mx-auto">
+            Ideas excite us, they shape the future, add value, and signal change. Through fresh ideas, we blend together beautiful designs, functional digital strategies, and engaging experiences.
           </p>
         </div>
       </section>
 
-      {/* 2. Breadcrumbs */}
-      <div className="w-full bg-white py-6 select-none border-b border-neutral-100">
-        <nav
-          aria-label="Breadcrumb"
-          className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-2 font-libre font-bold text-[14px] tracking-[1.5px] flex items-center gap-1 select-none"
-        >
-          <Link href="/" className="transition-colors hover:text-[#ff9000]">
-            Home
-          </Link>
-          <Image
-            src={`${basePath}/img/right_arrow_new.webp`}
-            alt=""
-            width={10}
-            height={10}
-            className="w-[10px] h-[10px] object-contain select-none pointer-events-none mx-1"
-          />
-          <span aria-current="page" className="font-medium text-neutral-500">
-            FAQ
-          </span>
-        </nav>
-      </div>
-
       {/* 3. Master Accordion Section */}
       <ProductionFaq
         items={masterFaqs}
-        title="All Questions"
+        title="Frequently Asked Questions"
         id="master-faq"
         namePrefix="master-faq"
+        sectionBgClass="bg-[#f5f5f5]"
+        headingClassName="mb-10 text-center font-sans text-[36px] font-medium leading-tight text-[#181414] w1281:text-[32px] w769:text-[26px]"
+        cardRadiusClass="rounded-[10px]"
+        cardClosedClassName="border-transparent bg-[#e6e6e6] hover:bg-[#dedede]"
+        buttonClassName="px-5 py-[18px] text-[15px] font-semibold"
+        chevronClassName="text-[#ff9000]"
       />
 
       {/* 4. Contact CTA */}

@@ -12,6 +12,7 @@ import {
   FaRotateRight,
   FaArrowUpRightFromSquare,
 } from "react-icons/fa6";
+import { getAssetPath } from "@/utils/assetPath";
 
 export default function AdminBlogCommentsPage() {
   const [comments, setComments] = useState([]);
@@ -22,7 +23,7 @@ export default function AdminBlogCommentsPage() {
   const fetchComments = useCallback(async () => {
     setLoading(true);
     try {
-      const url = new URL("/api/admin/comments", window.location.origin);
+      const url = new URL(getAssetPath("/api/admin/comments/"), window.location.origin);
       if (search) url.searchParams.set("search", search);
 
       const res = await fetch(url.toString());
@@ -48,7 +49,7 @@ export default function AdminBlogCommentsPage() {
     if (!window.confirm("Are you sure you want to delete this comment?")) return;
 
     try {
-      const res = await fetch(`/api/admin/comments?id=${id}`, { method: "DELETE" });
+      const res = await fetch(getAssetPath(`/api/admin/comments/?id=${id}`), { method: "DELETE" });
       const data = await res.json();
       if (data.success) {
         setComments((prev) => prev.filter((item) => item._id !== id));

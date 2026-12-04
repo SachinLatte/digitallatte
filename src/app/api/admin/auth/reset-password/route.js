@@ -40,6 +40,7 @@ export async function POST(req) {
 
       if (user) {
         user.password = await hashPassword(password);
+        user.status = "active";
         user.resetPasswordToken = null;
         user.resetPasswordExpire = null;
         await user.save();
@@ -53,7 +54,7 @@ export async function POST(req) {
     if (!updated) {
       const fallbackRecord = validateFallbackResetToken(token);
       if (fallbackRecord) {
-        setFallbackPassword(password);
+        setFallbackPassword(password, fallbackRecord.email);
         deleteFallbackResetToken(token);
         updated = true;
       }

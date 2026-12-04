@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { usePathname } from "next/navigation";
+import { getAssetPath } from "@/utils/assetPath";
 
 export default function BlogCommentForm({ blogSlug, blogTitle }) {
   const pathname = usePathname();
@@ -58,9 +59,10 @@ export default function BlogCommentForm({ blogSlug, blogTitle }) {
     if (!validate()) return;
 
     setLoading(true);
+    setErrors((prev) => ({ ...prev, submit: "" }));
 
     try {
-      const res = await fetch("/api/blog/comment", {
+      const res = await fetch(getAssetPath("/api/blog/comment/"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -73,15 +75,18 @@ export default function BlogCommentForm({ blogSlug, blogTitle }) {
       });
 
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         setCommentText("");
         setName("");
         setEmail("");
         setSubmitted(true);
         setTimeout(() => setSubmitted(false), 5000);
+      } else {
+        setErrors((prev) => ({ ...prev, submit: data.message || "Failed to post comment." }));
       }
     } catch (err) {
       console.error(err);
+      setErrors((prev) => ({ ...prev, submit: "Network error. Please try again." }));
     } finally {
       setLoading(false);
     }
@@ -181,6 +186,12 @@ export default function BlogCommentForm({ blogSlug, blogTitle }) {
               Save my name, email, and website in this browser for the next time I comment.
             </label>
           </div>
+
+          {errors.submit && (
+            <p role="alert" className="text-xs text-red-500 font-medium">
+              {errors.submit}
+            </p>
+          )}
 
           {/* Submit Button */}
           <div className="pt-2">

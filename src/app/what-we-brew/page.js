@@ -75,7 +75,10 @@ export default function WhatWeBrewPage() {
       {/* 2. Alternating Service Categories Grid */}
       <section className="w-full bg-[#16110f] select-none flex flex-col">
         {categories.map((category, index) => {
-          const list = services[category];
+          const list =
+            category === "digital-services"
+              ? services[category].filter((item) => item.showOnHome !== false)
+              : services[category];
           const isEven = index % 2 === 0;
           const categoryLink = `/our-expertise/${category}`;
 

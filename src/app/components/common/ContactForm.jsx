@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { FaRegUser, FaPhone, FaRegEnvelope, FaRegComments } from "react-icons/fa6";
 import { getAssetPath } from "@/utils/assetPath";
 
-export default function ContactForm({ sourcePage = "Contact Us", submitLabel = "Send Message", legacyEndpoint, variant = "default" }) {
+export default function ContactForm({ sourcePage = "Contact Us", submitLabel = "Send Message", legacyEndpoint: _legacyEndpoint, variant = "default", onSuccess }) {
   const formId = useId();
   const router = useRouter();
   const pathname = usePathname();
@@ -66,20 +66,15 @@ export default function ContactForm({ sourcePage = "Contact Us", submitLabel = "
     setIsSubmitting(true);
 
     try {
-      const host = window.location.hostname;
-      const useLegacyEndpoint = legacyEndpoint && (host === "digitallatte.in" || host === "www.digitallatte.in");
-      const res = useLegacyEndpoint
-        ? await fetch(legacyEndpoint, { method: "POST", body: new URLSearchParams(formData) })
-        : await fetch(getAssetPath("/api/contact/"), {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ ...formData, sourcePage }),
-          });
+      const res = await fetch(getAssetPath("/api/contact/"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, sourcePage }),
+      });
 
       const data = await res.json();
 
-      const accepted = useLegacyEndpoint ? String(data.response) === "1" : data.success;
-      if (!res.ok || !accepted) {
+      if (!res.ok || !data.success) {
         setSubmitError(data.message || "Failed to submit. Please try again.");
       } else {
         const successMsg = data.message || "Thank you! Your message has been received.";
@@ -89,9 +84,8 @@ export default function ContactForm({ sourcePage = "Contact Us", submitLabel = "
         if (typeof window !== "undefined") {
           sessionStorage.setItem("thank_you_from", pathname || "/");
         }
-        setTimeout(() => {
-          router.push("/thank-you");
-        }, 1200);
+        onSuccess?.();
+        router.push("/thank-you");
       }
     } catch (err) {
       console.error("Submission error:", err);

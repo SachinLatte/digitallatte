@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { getPublicServiceHref } from "@/utils/serviceSlug";
+import { getAssetPath } from "@/utils/assetPath";
 import {
   FaWrench,
   FaPlus,
@@ -67,7 +68,7 @@ export default function AdminServicesPage() {
   const fetchServices = useCallback(async () => {
     setLoading(true);
     try {
-      const url = new URL("/api/admin/services/", window.location.origin);
+      const url = new URL(getAssetPath("/api/admin/services/"), window.location.origin);
       if (search) url.searchParams.set("search", search);
 
       const res = await fetch(url.toString());
@@ -124,7 +125,7 @@ export default function AdminServicesPage() {
     setFeedback({ type: "", message: "" });
 
     try {
-      const res = await fetch("/api/admin/services/", {
+      const res = await fetch(getAssetPath("/api/admin/services/"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -163,7 +164,7 @@ export default function AdminServicesPage() {
     setFeedback({ type: "", message: "" });
 
     try {
-      const res = await fetch(`/api/admin/services/${subTargetCatSlug}/sub-services/`, {
+      const res = await fetch(getAssetPath(`/api/admin/services/${subTargetCatSlug}/sub-services/`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -203,7 +204,7 @@ export default function AdminServicesPage() {
 
     try {
       if (deleteConfirm.type === "category") {
-        const res = await fetch(`/api/admin/services/${deleteConfirm.catSlug}/`, {
+        const res = await fetch(getAssetPath(`/api/admin/services/${deleteConfirm.catSlug}/`), {
           method: "DELETE",
         });
         const data = await res.json();
@@ -211,7 +212,7 @@ export default function AdminServicesPage() {
         setFeedback({ type: "success", message: `Category "${deleteConfirm.name}" deleted.` });
       } else if (deleteConfirm.type === "sub") {
         const res = await fetch(
-          `/api/admin/services/${deleteConfirm.catSlug}/sub-services/?subSlug=${deleteConfirm.subSlug}`,
+          getAssetPath(`/api/admin/services/${deleteConfirm.catSlug}/sub-services/?subSlug=${deleteConfirm.subSlug}`),
           { method: "DELETE" }
         );
         const data = await res.json();

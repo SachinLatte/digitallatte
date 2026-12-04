@@ -1,15 +1,13 @@
 import { NextResponse } from "next/server";
-import { getAuthenticatedAdmin } from "../../../../lib/auth";
+import { requireAdminPermission } from "../../../../lib/auth";
 import { connectToDatabase } from "../../../../lib/mongodb";
 import BlogPost from "../../../../models/BlogPost";
 import { ensureBlogsSeeded, getFallbackBlogs } from "../../../../lib/blogs";
 
 export async function GET(req) {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin) {
-      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-    }
+    const { response } = await requireAdminPermission("cms");
+    if (response) return response;
 
     const { searchParams } = new URL(req.url);
     const search = searchParams.get("search") || "";
@@ -84,10 +82,8 @@ export async function GET(req) {
 
 export async function POST(req) {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin) {
-      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-    }
+    const { response } = await requireAdminPermission("cms");
+    if (response) return response;
 
     const body = await req.json();
     const {

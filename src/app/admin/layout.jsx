@@ -15,41 +15,44 @@ import {
   FaGlobe,
   FaBars,
   FaXmark,
-  FaShieldHalved,
   FaPenNib,
   FaFolderOpen,
   FaWrench,
   FaBuilding,
   FaSliders,
   FaUsersGear,
+  FaSitemap,
 } from "react-icons/fa6";
+import { getAssetPath } from "@/utils/assetPath";
+import { canAccessAdminPath, getDefaultAdminRoute, getRoleMeta, hasPermission } from "@/lib/adminRoles";
 
 const NAV_SECTIONS = [
   {
     title: "Website CMS",
     items: [
-      { name: "Blogs & Articles", href: "/admin/blogs", icon: FaPenNib },
-      { name: "Case Studies", href: "/admin/case-studies", icon: FaFolderOpen },
-      { name: "Services & Expertise", href: "/admin/services", icon: FaWrench },
-      { name: "Clientele & Logos", href: "/admin/clientele", icon: FaBuilding },
+      { name: "Blogs & Articles", href: "/admin/blogs", icon: FaPenNib, permission: "cms" },
+      { name: "Case Studies", href: "/admin/case-studies", icon: FaFolderOpen, permission: "cms" },
+      { name: "Services & Expertise", href: "/admin/services", icon: FaWrench, permission: "cms" },
+      { name: "Clientele & Logos", href: "/admin/clientele", icon: FaBuilding, permission: "cms" },
+      { name: "Navigation & Footer", href: "/admin/navigation", icon: FaSitemap, permission: "cms" },
     ],
   },
   {
     title: "Leads & CRM",
     items: [
-      { name: "Dashboard Overview", href: "/admin", icon: FaChartPie, exact: true },
-      { name: "Contact Leads", href: "/admin/contacts", icon: FaAddressBook },
-      { name: "Job Applications", href: "/admin/careers", icon: FaBriefcase },
-      { name: "Resume Submissions", href: "/admin/resumes", icon: FaFileLines },
-      { name: "Blog Comments", href: "/admin/comments", icon: FaComments },
+      { name: "Dashboard Overview", href: "/admin", icon: FaChartPie, exact: true, permission: "dashboard" },
+      { name: "Contact Leads", href: "/admin/contacts", icon: FaAddressBook, permission: "leads" },
+      { name: "Job Applications", href: "/admin/careers", icon: FaBriefcase, permission: "leads" },
+      { name: "Resume Submissions", href: "/admin/resumes", icon: FaFileLines, permission: "leads" },
+      { name: "Blog Comments", href: "/admin/comments", icon: FaComments, permission: "leads" },
     ],
   },
   {
     title: "System & Settings",
     items: [
-      { name: "Global Site & SEO", href: "/admin/site-settings", icon: FaSliders },
-      { name: "User Management", href: "/admin/users", icon: FaUsersGear },
-      { name: "Settings & Password", href: "/admin/settings", icon: FaGear },
+      { name: "Global Site & SEO", href: "/admin/site-settings", icon: FaSliders, permission: "site_settings" },
+      { name: "User Management", href: "/admin/users", icon: FaUsersGear, permission: "users" },
+      { name: "Settings & Password", href: "/admin/settings", icon: FaGear, permission: "settings" },
     ],
   },
 ];
@@ -77,7 +80,7 @@ export default function AdminLayout({ children }) {
 
     async function checkAuth() {
       try {
-        const res = await fetch("/api/admin/auth/me");
+        const res = await fetch(getAssetPath("/api/admin/auth/me/"));
         if (!res.ok) {
           if (isMounted) {
             setUser(null);
@@ -119,7 +122,7 @@ export default function AdminLayout({ children }) {
     try {
       setUser(null);
       setLoading(true);
-      await fetch("/api/admin/auth/logout", { method: "POST" });
+      await fetch(getAssetPath("/api/admin/auth/logout/"), { method: "POST" });
       router.replace("/admin/login");
     } catch (e) {
       console.error(e);
@@ -147,8 +150,14 @@ export default function AdminLayout({ children }) {
       {/* Mobile Header */}
       <div className="md:hidden flex items-center justify-between p-4 bg-[#140f0d] border-b border-white/10 sticky top-0 z-50">
         <div className="flex items-center gap-3">
-          <div className="p-1.5 rounded-lg bg-[#ff7b00]/10 border border-[#ff7b00]/20 flex items-center justify-center">
-            <FaShieldHalved className="text-[#ff7b00] text-lg" />
+          <div className="w-9 h-9 rounded-full border-2 border-white bg-[#121212] p-1 flex items-center justify-center overflow-hidden">
+            <Image
+              src={getAssetPath("/img/logo.png")}
+              alt="Digital Latte"
+              width={28}
+              height={28}
+              className="w-full h-full object-contain rounded-full"
+            />
           </div>
           <div>
             <span className="font-bold text-white tracking-wide text-sm block">Digital Latte</span>
@@ -181,8 +190,14 @@ export default function AdminLayout({ children }) {
         {/* Brand / Logo */}
         <div className="p-6 border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff7b00] to-[#b35600] flex items-center justify-center shadow-lg shadow-[#ff7b00]/20">
-              <FaShieldHalved className="text-white text-lg" />
+            <div className="w-11 h-11 rounded-full border-2 border-white bg-[#121212] p-1 flex items-center justify-center overflow-hidden shrink-0">
+              <Image
+                src={getAssetPath("/img/logo.png")}
+                alt="Digital Latte"
+                width={36}
+                height={36}
+                className="w-full h-full object-contain rounded-full"
+              />
             </div>
             <div>
               <span className="font-bold text-white tracking-wide text-base block font-sans">
@@ -209,7 +224,7 @@ export default function AdminLayout({ children }) {
               <div className="overflow-hidden">
                 <p className="text-xs font-semibold text-gray-200 truncate">{user.email}</p>
                 <span className="text-[10px] text-[#ff7b00] uppercase font-mono tracking-wider font-bold">
-                  {user.role || "Super Admin"}
+                  {getRoleMeta(user.role).label}
                 </span>
               </div>
             </div>
@@ -218,40 +233,45 @@ export default function AdminLayout({ children }) {
 
         {/* Navigation Sections */}
         <nav className="flex-1 px-4 py-5 space-y-6 overflow-y-auto">
-          {NAV_SECTIONS.map((section, sIdx) => (
-            <div key={sIdx} className="space-y-1">
-              <div className="px-3 pb-2 flex items-center justify-between">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-gray-500 font-bold">
-                  {section.title}
-                </span>
-              </div>
+          {NAV_SECTIONS.map((section, sIdx) => {
+            const visibleItems = section.items.filter((item) => hasPermission(user?.role, item.permission));
+            if (visibleItems.length === 0) return null;
 
-              <div className="space-y-1">
-                {section.items.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = item.exact
-                    ? pathname === item.href
-                    : pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href));
+            return (
+              <div key={sIdx} className="space-y-1">
+                <div className="px-3 pb-2 flex items-center justify-between">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-gray-500 font-bold">
+                    {section.title}
+                  </span>
+                </div>
 
-                  return (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onClick={() => setSidebarOpen(false)}
-                      className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
-                        isActive
-                          ? "bg-[#ff7b00] text-white shadow-lg shadow-[#ff7b00]/25 font-semibold"
-                          : "text-gray-400 hover:text-white hover:bg-white/[0.05]"
-                      }`}
-                    >
-                      <Icon className={`text-sm ${isActive ? "text-white" : "text-gray-400"}`} />
-                      <span>{item.name}</span>
-                    </Link>
-                  );
-                })}
+                <div className="space-y-1">
+                  {visibleItems.map((item) => {
+                    const Icon = item.icon;
+                    const isActive = item.exact
+                      ? pathname === item.href
+                      : pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href));
+
+                    return (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setSidebarOpen(false)}
+                        className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
+                          isActive
+                            ? "bg-[#ff7b00] text-white shadow-lg shadow-[#ff7b00]/25 font-semibold"
+                            : "text-gray-400 hover:text-white hover:bg-white/[0.05]"
+                        }`}
+                      >
+                        <Icon className={`text-sm ${isActive ? "text-white" : "text-gray-400"}`} />
+                        <span>{item.name}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </nav>
 
         {/* Quick External Links & Logout */}
@@ -277,7 +297,26 @@ export default function AdminLayout({ children }) {
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <div className="flex-1 p-6 sm:p-8 lg:p-10 max-w-7xl mx-auto w-full">
-          {children}
+          {canAccessAdminPath(user?.role, pathname) ? (
+            children
+          ) : (
+            <div className="max-w-lg mx-auto mt-16 p-8 rounded-2xl bg-[#140f0d] border border-white/10 text-center space-y-4">
+              <p className="text-xs font-mono uppercase tracking-widest text-[#ff7b00] font-bold">
+                Access Restricted
+              </p>
+              <h2 className="text-xl font-bold text-white">You do not have permission to view this section.</h2>
+              <p className="text-sm text-gray-400">
+                Your current role ({getRoleMeta(user?.role).label}) is scoped to:{" "}
+                <span className="text-gray-200">{getRoleMeta(user?.role).accessScope}</span>.
+              </p>
+              <Link
+                href={getDefaultAdminRoute(user?.role)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ff7b00] hover:bg-[#e06d00] text-white text-xs font-semibold transition"
+              >
+                Go to Allowed Section
+              </Link>
+            </div>
+          )}
         </div>
       </main>
     </div>

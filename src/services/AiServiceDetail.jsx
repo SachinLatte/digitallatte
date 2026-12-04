@@ -5,7 +5,7 @@ import RelatedServiceSpotlight from "@/app/components/ui/RelatedServiceSpotlight
 import { ServiceEditorial, ServiceHero, ServiceProcess } from "@/app/components/ui/ServiceDetailSections";
 import ProductionBeyondServices from "@/app/our-expertise/[category]/components/ProductionBeyondServices";
 import ProductionFaq from "@/app/our-expertise/[category]/components/ProductionFaq";
-import StartProductionProject from "@/app/our-expertise/[category]/components/StartProductionProject";
+import StartProjectModal from "@/app/components/common/StartProjectModal";
 import { beyondPillars } from "@/data/beyondPillars";
 import { getAssetPath } from "@/utils/assetPath";
 
@@ -130,7 +130,7 @@ export default function AiServiceDetail({
         {...heroContent}
         mobileShade
         className={heroType}
-        action={<StartProductionProject {...enquiry} buttonLabel={heroButtonLabel} />}
+        action={<StartProjectModal {...enquiry} buttonLabel={heroButtonLabel} />}
       />
 
       <div className={container}>
@@ -181,7 +181,7 @@ export default function AiServiceDetail({
             <p className="mb-2.5 font-libre! text-[19px] leading-[1.45] font-semibold min-[601px]:max-[992px]:text-[18px]/[1.45] max-[481px]:text-[16px]/[1.45]">{direction.lead}</p>
             {direction.description && <p className="mb-3 font-libre! text-[15px] leading-[1.65] text-[#dfdfe2] max-[481px]:text-[14px]/[1.6]">{direction.description}</p>}
             {direction.conclusion && <p className="mb-[22px] font-libre! text-base leading-6 font-semibold text-[#ff9000] max-[481px]:text-[15px]/[1.5]">{direction.conclusion}</p>}
-            <StartProductionProject
+            <StartProjectModal
               {...enquiry}
               buttonLabel={direction.buttonLabel}
               buttonClassName="px-[30px]! font-medium! tracking-[1.5px] hover:border-[#ff9000] max-[601px]:px-7! max-[481px]:text-[13.5px]/4"
@@ -210,7 +210,7 @@ export default function AiServiceDetail({
             ) : cta.title}
           </h2>
           <p className="mb-5 max-w-[650px] font-libre! text-base/[25px] text-[#4a4a4a] max-[992px]:mx-auto max-[992px]:mb-3.5 max-[992px]:max-w-[480px] max-[992px]:text-[13.5px]/5 max-[481px]:mb-3 max-[481px]:text-[13px]/[19px]">{cta.description}</p>
-          <StartProductionProject
+          <StartProjectModal
             {...enquiry}
             buttonLabel={cta.buttonLabel}
             buttonClassName="border-[#16110f]! text-[#16110f]! duration-[400ms]! hover:border-[#ff9000]! hover:text-white! max-[361px]:text-[11px]/4"

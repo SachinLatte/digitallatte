@@ -5,8 +5,7 @@ import {
   signToken,
   COOKIE_NAME,
   ensureDefaultAdmin,
-  DEFAULT_ADMIN_EMAIL,
-  DEFAULT_ADMIN_PASS,
+  findFallbackAdminUserByEmail,
   getFallbackPassword,
 } from "../../../../../lib/auth";
 
@@ -43,6 +42,13 @@ export async function POST(req) {
     }
 
     if (isDbConnected && user) {
+      if (user.status === "disabled") {
+        return NextResponse.json(
+          { success: false, message: "This account has been disabled. Contact a Super Admin." },
+          { status: 403 }
+        );
+      }
+
       const isMatch = await user.comparePassword(password);
       if (!isMatch) {
         return NextResponse.json(
@@ -50,6 +56,12 @@ export async function POST(req) {
           { status: 401 }
         );
       }
+
+      if (user.status === "invited") {
+        user.status = "active";
+      }
+      user.lastLoginAt = new Date();
+      await user.save().catch(() => {});
 
       const token = signToken({
         userId: user._id.toString(),
@@ -62,8 +74,10 @@ export async function POST(req) {
         message: "Login successful",
         user: {
           id: user._id,
+          name: user.name || "",
           email: user.email,
           role: user.role,
+          status: user.status || "active",
         },
       });
 
@@ -80,30 +94,44 @@ export async function POST(req) {
       return response;
     }
 
-    // 2. Fallback check (when DB is offline or before initial migration)
-    if (cleanEmail === DEFAULT_ADMIN_EMAIL.toLowerCase()) {
-      const validPass = getFallbackPassword();
-      if (password !== validPass) {
+    // 2. Fallback check (when DB is offline)
+    const fallbackUser = findFallbackAdminUserByEmail(cleanEmail);
+    if (fallbackUser) {
+      if (fallbackUser.status === "disabled") {
+        return NextResponse.json(
+          { success: false, message: "This account has been disabled. Contact a Super Admin." },
+          { status: 403 }
+        );
+      }
+
+      const validPass = getFallbackPassword(cleanEmail);
+      if (!validPass || password !== validPass) {
         return NextResponse.json(
           { success: false, message: "Invalid email or password" },
           { status: 401 }
         );
       }
 
-      // Valid credentials under fallback
+      if (fallbackUser.status === "invited") {
+        fallbackUser.status = "active";
+      }
+      fallbackUser.lastLoginAt = new Date().toISOString();
+
       const token = signToken({
-        userId: "admin_master",
-        email: DEFAULT_ADMIN_EMAIL,
-        role: "superadmin",
+        userId: fallbackUser._id,
+        email: fallbackUser.email,
+        role: fallbackUser.role,
       });
 
       const response = NextResponse.json({
         success: true,
         message: "Login successful",
         user: {
-          id: "admin_master",
-          email: DEFAULT_ADMIN_EMAIL,
-          role: "superadmin",
+          id: fallbackUser._id,
+          name: fallbackUser.name || "",
+          email: fallbackUser.email,
+          role: fallbackUser.role,
+          status: fallbackUser.status || "active",
         },
       });
 
@@ -120,7 +148,6 @@ export async function POST(req) {
       return response;
     }
 
-    // Neither matched
     return NextResponse.json(
       { success: false, message: "Invalid email or password" },
       { status: 401 }

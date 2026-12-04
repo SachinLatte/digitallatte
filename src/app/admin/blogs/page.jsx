@@ -18,6 +18,7 @@ import {
   FaXmark,
   FaCircleNotch,
 } from "react-icons/fa6";
+import { getAssetPath } from "@/utils/assetPath";
 
 export default function AdminBlogsPage() {
   const [posts, setPosts] = useState([]);
@@ -34,7 +35,7 @@ export default function AdminBlogsPage() {
   const fetchBlogs = useCallback(async () => {
     setLoading(true);
     try {
-      const url = new URL("/api/admin/blogs", window.location.origin);
+      const url = new URL(getAssetPath("/api/admin/blogs/"), window.location.origin);
       if (search) url.searchParams.set("search", search);
       if (statusFilter && statusFilter !== "All") url.searchParams.set("status", statusFilter);
       url.searchParams.set("page", page.toString());
@@ -67,7 +68,7 @@ export default function AdminBlogsPage() {
     setIsDeleting(true);
     try {
       const idOrSlug = postToDelete._id || postToDelete.slug;
-      const res = await fetch(`/api/admin/blogs/${idOrSlug}`, {
+      const res = await fetch(getAssetPath(`/api/admin/blogs/${idOrSlug}/`), {
         method: "DELETE",
       });
       const data = await res.json();

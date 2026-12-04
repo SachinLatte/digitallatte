@@ -10,7 +10,7 @@ import ProductionBeyondServices from "./ProductionBeyondServices";
 import ProductionFaq from "./ProductionFaq";
 import ProductionImageGallery from "./ProductionImageGallery";
 import ProductionVideoGallery from "./ProductionVideoGallery";
-import StartProductionProject from "./StartProductionProject";
+import StartProjectModal from "@/app/components/common/StartProjectModal";
 
 const container = "mx-auto w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%]";
 const heading = "font-sans text-[44px] leading-tight w1281:text-[36px] w769:text-[28px]";
@@ -45,7 +45,7 @@ export default function ProductionServiceDetail({ data }) {
         title={data.title}
         {...data.hero}
         mobileShade
-        action={<StartProductionProject {...project} buttonVariant="heroOutline" />}
+        action={<StartProjectModal {...project} buttonVariant="heroOutline" />}
       />
 
       <div className={container}>
@@ -83,7 +83,7 @@ export default function ProductionServiceDetail({ data }) {
           </div>
           <div>
             <p className="mb-6 font-libre text-[19px] font-semibold leading-relaxed w769:text-base">{data.direction.description}</p>
-            <StartProductionProject {...project} buttonClassName={projectButton} />
+            <StartProjectModal {...project} buttonClassName={projectButton} />
           </div>
         </div>
       </section>

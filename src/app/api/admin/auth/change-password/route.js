@@ -1,5 +1,12 @@
 import { NextResponse } from "next/server";
-import { getAuthenticatedAdmin, hashPassword } from "../../../../../lib/auth";
+import {
+  getAuthenticatedAdmin,
+  hashPassword,
+  findFallbackAdminUserByEmail,
+  findFallbackAdminUserById,
+  setFallbackPassword,
+} from "../../../../../lib/auth";
+import { connectToDatabase } from "../../../../../lib/mongodb";
 import AdminUser from "../../../../../models/AdminUser";
 
 export async function POST(req) {
@@ -25,17 +32,37 @@ export async function POST(req) {
       );
     }
 
-    const user = await AdminUser.findById(admin._id);
-    const isMatch = await user.comparePassword(currentPassword);
-    if (!isMatch) {
-      return NextResponse.json(
-        { success: false, message: "Incorrect current password" },
-        { status: 400 }
-      );
+    let handled = false;
+    try {
+      await connectToDatabase();
+      const user = await AdminUser.findById(admin._id);
+      if (user) {
+        const isMatch = await user.comparePassword(currentPassword);
+        if (!isMatch) {
+          return NextResponse.json(
+            { success: false, message: "Incorrect current password" },
+            { status: 400 }
+          );
+        }
+        user.password = await hashPassword(newPassword);
+        await user.save();
+        handled = true;
+      }
+    } catch {
+      // Fallback when MongoDB is offline
     }
 
-    user.password = await hashPassword(newPassword);
-    await user.save();
+    if (!handled) {
+      const fallbackUser =
+        findFallbackAdminUserById(admin._id) || findFallbackAdminUserByEmail(admin.email);
+      if (!fallbackUser || fallbackUser.password !== currentPassword) {
+        return NextResponse.json(
+          { success: false, message: "Incorrect current password" },
+          { status: 400 }
+        );
+      }
+      setFallbackPassword(newPassword, fallbackUser.email);
+    }
 
     return NextResponse.json({
       success: true,

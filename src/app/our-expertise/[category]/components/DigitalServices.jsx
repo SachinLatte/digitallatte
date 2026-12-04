@@ -29,7 +29,7 @@ const digitalServices = [
   },
   {
     slug: "seo",
-    title: "Search Engine Optimization",
+    title: "Search Engine Optimization(SEO)",
     icon: LuSearch,
     description:
       "If you regularly use Google then you've probably realised that when you search for something you don't typically scroll...",
@@ -42,32 +42,11 @@ const digitalServices = [
       "Despite the advances in targeting and segmentation, there is a lot of 'noise' digitally, distracting online users...",
   },
   {
-    slug: "video-content-creation",
-    title: "Video Content Creation",
-    icon: LuPlay,
-    description:
-      "Faster data speed, upgraded smartphones and the rise of content delivery networks (CDNs) have changed the way...",
-  },
-  {
-    slug: "content-marketing",
-    title: "Content Marketing",
+    slug: "amazon-enhanced-brand-content",
+    title: "Enhanced Brand Content (A+ Content)",
     icon: LuFileText,
     description:
-      "In the digital age, there is so much content being created every minute that even great content can be lost in...",
-  },
-  {
-    slug: "google-analytics",
-    title: "Google Analytics & Reporting",
-    icon: LuTrendingUp,
-    description:
-      "Whether it's to better understand the effect of a campaign, to deep-dive into the user journey on your website...",
-  },
-  {
-    slug: "digital-strategy-consulting",
-    title: "Digital Strategy Consulting",
-    icon: LuTarget,
-    description:
-      "Transform your digital strategy with our expert consulting services. We analyze your market, understand your target audience...",
+      "Stand out on Amazon with our Enhanced Brand Content (A+ Content) services. We create compelling product descriptions...",
   },
   {
     slug: "influencer-marketing",
@@ -77,18 +56,18 @@ const digitalServices = [
       "Amplify your brand's reach with powerful influencer and celebrity campaigns. We connect your brand with influencers who align...",
   },
   {
-    slug: "ecommerce-solutions",
-    title: "Ecommerce & Quick Commerce Solutions",
-    icon: LuShoppingBag,
+    slug: "digital-strategy-consulting",
+    title: "Digital Strategy Consulting",
+    icon: LuTarget,
     description:
-      "Grow your online sales with our comprehensive eCommerce and Quick Commerce solutions. We optimize your store for maximum...",
+      "Transform your digital strategy with our expert consulting services. We analyze your market, understand your target audience...",
   },
   {
-    slug: "amazon-enhanced-brand-content",
-    title: "Enhanced Brand Content (A+ Content)",
-    icon: LuFileText,
+    slug: "google-analytics",
+    title: "Google Analytics & Reporting",
+    icon: LuTrendingUp,
     description:
-      "Stand out on Amazon with our Enhanced Brand Content (A+ Content) services. We create compelling product descriptions...",
+      "Whether it's to better understand the effect of a campaign, to deep-dive into the user journey on your website...",
   },
 ];
 

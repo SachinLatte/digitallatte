@@ -1,15 +1,15 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useId, useRef, useState } from "react";
 import { LuX } from "react-icons/lu";
 import Button from "@/app/components/ui/Button";
 import ContactForm from "@/app/components/common/ContactForm";
 
-export default function StartProductionProject({
+export default function StartProjectModal({
   legacyEndpoint,
   title = "Start a Project",
   description = "Tell us about your project requirements and we'll get back to you shortly.",
-  sourcePage = "Photos & Video Production",
+  sourcePage = "Service Enquiry",
   buttonVariant = "orangeOutline",
   buttonLabel = "Start a Project",
   buttonClassName,
@@ -63,7 +63,13 @@ export default function StartProductionProject({
             <p id={`${id}-description`} className="mt-2 mb-5 border-b border-[#ffe0bc] pb-4 font-libre text-sm leading-relaxed text-[#333] sm:mb-[22px] sm:pb-[19px] sm:text-base">
               {description}
             </p>
-            <ContactForm sourcePage={sourcePage} submitLabel="Submit" legacyEndpoint={legacyEndpoint} variant="dialog" />
+            <ContactForm
+              sourcePage={sourcePage}
+              submitLabel="Submit"
+              legacyEndpoint={legacyEndpoint}
+              variant="dialog"
+              onSuccess={() => dialogRef.current?.close()}
+            />
           </div>
         )}
       </dialog>

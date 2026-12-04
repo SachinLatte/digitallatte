@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAuthenticatedAdmin } from "../../../../../lib/auth";
+import { requireAdminPermission } from "../../../../../lib/auth";
 import { connectToDatabase } from "../../../../../lib/mongodb";
 import BlogPost from "../../../../../models/BlogPost";
 import { ensureBlogsSeeded, getFallbackBlogs } from "../../../../../lib/blogs";
@@ -7,10 +7,8 @@ import mongoose from "mongoose";
 
 export async function GET(req, { params }) {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin) {
-      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-    }
+    const { response } = await requireAdminPermission("cms");
+    if (response) return response;
 
     const { id } = await params;
     const decodedId = decodeURIComponent(id);
@@ -51,10 +49,8 @@ export async function GET(req, { params }) {
 
 export async function PUT(req, { params }) {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin) {
-      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-    }
+    const { response } = await requireAdminPermission("cms");
+    if (response) return response;
 
     const { id } = await params;
     const decodedId = decodeURIComponent(id);
@@ -147,10 +143,8 @@ export async function PUT(req, { params }) {
 
 export async function DELETE(req, { params }) {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin) {
-      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-    }
+    const { response } = await requireAdminPermission("cms");
+    if (response) return response;
 
     const { id } = await params;
     const decodedId = decodeURIComponent(id);

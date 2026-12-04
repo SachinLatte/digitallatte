@@ -24,6 +24,7 @@ import {
   FaCalendarDay,
   FaGripVertical,
 } from "react-icons/fa6";
+import { getAssetPath } from "@/utils/assetPath";
 
 function toDateInputValue(str) {
   if (!str) return new Date().toISOString().split("T")[0];
@@ -84,7 +85,7 @@ export default function AdminEditBlogPage() {
       if (!id) return;
       setLoading(true);
       try {
-        const res = await fetch(`/api/admin/blogs/${id}`);
+        const res = await fetch(getAssetPath(`/api/admin/blogs/${id}/`));
         const data = await res.json();
         if (data.success && data.data) {
           const post = data.data;
@@ -130,7 +131,7 @@ export default function AdminEditBlogPage() {
     const formData = new FormData();
     formData.append("file", file);
 
-    const res = await fetch("/api/admin/upload", {
+    const res = await fetch(getAssetPath("/api/admin/upload/"), {
       method: "POST",
       body: formData,
     });
@@ -367,7 +368,7 @@ export default function AdminEditBlogPage() {
         metaDescription: metaDescription.trim() || excerpt.trim(),
       };
 
-      const res = await fetch(`/api/admin/blogs/${id}`, {
+      const res = await fetch(getAssetPath(`/api/admin/blogs/${id}/`), {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -380,7 +381,7 @@ export default function AdminEditBlogPage() {
 
       const finalSlug = data.data?.slug || slug.trim();
       if (finalSlug) {
-        window.history.replaceState(null, "", `/admin/blogs/edit/${finalSlug}`);
+        window.history.replaceState(null, "", getAssetPath(`/admin/blogs/edit/${finalSlug}/`));
       }
 
       setFeedback({ type: "success", message: "Article updated successfully! Redirecting..." });
@@ -502,7 +503,7 @@ export default function AdminEditBlogPage() {
           {featuredImage && (
             <div className="relative w-full aspect-square max-w-lg mx-auto rounded-xl overflow-hidden mb-8 border border-gray-100">
               <Image
-                src={featuredImage}
+                src={getAssetPath(featuredImage)}
                 alt={title || "Featured Image"}
                 fill
                 className="object-cover"
@@ -550,7 +551,7 @@ export default function AdminEditBlogPage() {
                     <figure key={idx} className="my-6 text-center">
                       <div className="relative w-full max-w-2xl h-[340px] mx-auto rounded-xl overflow-hidden border border-gray-100">
                         <Image
-                          src={block.src}
+                          src={getAssetPath(block.src)}
                           alt={block.alt || "Inline Image"}
                           fill
                           className="object-contain"
@@ -825,7 +826,7 @@ export default function AdminEditBlogPage() {
                         {block.src && (
                           <div className="relative w-full h-44 rounded-xl overflow-hidden border border-white/10 bg-[#0c0a09]">
                             <Image
-                              src={block.src}
+                              src={getAssetPath(block.src)}
                               alt={block.alt || "Preview"}
                               fill
                               className="object-contain"
@@ -1073,7 +1074,7 @@ export default function AdminEditBlogPage() {
                 <div className="space-y-3">
                   <div className="relative w-full aspect-square rounded-xl overflow-hidden border border-white/10 bg-[#0c0a09]">
                     <Image
-                      src={featuredImage}
+                      src={getAssetPath(featuredImage)}
                       alt="Featured Banner"
                       fill
                       className="object-cover"

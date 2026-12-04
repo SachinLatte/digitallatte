@@ -1,14 +1,12 @@
 import { NextResponse } from "next/server";
-import { getAuthenticatedAdmin } from "../../../../lib/auth";
+import { requireAdminPermission } from "../../../../lib/auth";
 import path from "path";
 import fs from "fs/promises";
 
 export async function POST(req) {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin) {
-      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-    }
+    const { response } = await requireAdminPermission("cms");
+    if (response) return response;
 
     const formData = await req.formData();
     const file = formData.get("file");

@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
+import { requireAdminPermission } from "@/lib/auth";
 import { getCaseStudies, createCaseStudy } from "@/lib/caseStudies";
 
 export async function GET(request) {
+  const { response } = await requireAdminPermission("cms");
+  if (response) return response;
   try {
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status") || "all";
@@ -21,6 +24,8 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
+  const { response } = await requireAdminPermission("cms");
+  if (response) return response;
   try {
     const body = await request.json();
 

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAuthenticatedAdmin } from "../../../../lib/auth";
+import { requireAdminPermission } from "../../../../lib/auth";
 import { connectToDatabase } from "../../../../lib/mongodb";
 import ContactSubmission from "../../../../models/ContactSubmission";
 import CareerSubmission from "../../../../models/CareerSubmission";
@@ -13,10 +13,8 @@ import {
 
 export async function GET() {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin) {
-      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-    }
+    const { response } = await requireAdminPermission("dashboard");
+    if (response) return response;
 
     let stats = null;
     let recentContacts = [];
@@ -30,54 +28,56 @@ export async function GET() {
       const [
         totalContacts,
         newContacts,
-        totalCareers,
-        newCareers,
+        totalJobCareers,
+        newJobCareers,
+        totalResumesCount,
+        newResumesCount,
         totalComments,
         pendingComments,
         rContacts,
-        rCareers,
+        rJobCareers,
+        rResumes,
         rComments,
       ] = await Promise.all([
         ContactSubmission.countDocuments(),
         ContactSubmission.countDocuments({ status: "New" }),
-        CareerSubmission.countDocuments(),
-        CareerSubmission.countDocuments({ status: "New" }),
+        CareerSubmission.countDocuments({ jobId: { $ne: "0" } }),
+        CareerSubmission.countDocuments({ jobId: { $ne: "0" }, status: "New" }),
+        CareerSubmission.countDocuments({ jobId: "0" }),
+        CareerSubmission.countDocuments({ jobId: "0", status: "New" }),
         BlogComment.countDocuments(),
         BlogComment.countDocuments({ status: "Pending" }),
         ContactSubmission.find().sort({ createdAt: -1 }).limit(5),
-        CareerSubmission.find().sort({ createdAt: -1 }).limit(5),
+        CareerSubmission.find({ jobId: { $ne: "0" } }).sort({ createdAt: -1 }).limit(5),
+        CareerSubmission.find({ jobId: "0" }).sort({ createdAt: -1 }).limit(5),
         BlogComment.find().sort({ createdAt: -1 }).limit(5),
       ]);
 
-      if (totalContacts > 0 || totalCareers > 0 || totalComments > 0) {
-        const jobCareers = rCareers.filter((c) => c.jobId !== "0");
-        const genResumes = rCareers.filter((c) => c.jobId === "0");
-
-        stats = {
-          totalContacts,
-          newContacts,
-          totalCareers: jobCareers.length || totalCareers,
-          newCareers,
-          totalResumes: genResumes.length || 3,
-          newResumes: 1,
-          totalComments,
-          pendingComments,
-          totalLeads: totalContacts + totalCareers + totalComments,
-        };
-        recentContacts = rContacts;
-        recentCareers = jobCareers.slice(0, 5);
-        recentResumes = genResumes.slice(0, 5);
-        recentComments = rComments;
-        isDb = true;
-      }
+      stats = {
+        totalContacts,
+        newContacts,
+        totalCareers: totalJobCareers,
+        newCareers: newJobCareers,
+        totalResumes: totalResumesCount,
+        newResumes: newResumesCount,
+        totalComments,
+        pendingComments,
+        totalLeads: totalContacts + totalJobCareers + totalResumesCount + totalComments,
+      };
+      recentContacts = rContacts;
+      recentCareers = rJobCareers;
+      recentResumes = rResumes;
+      recentComments = rComments;
+      isDb = true;
     } catch {
       // Fallback
     }
 
     if (!isDb) {
       const contacts = global._fallbackContacts || DUMMY_CONTACTS;
-      const careers = global._fallbackCareers || DUMMY_CAREERS;
-      const resumes = DUMMY_RESUMES;
+      const allSubmissions = global._fallbackCareers || [...DUMMY_CAREERS, ...DUMMY_RESUMES];
+      const careers = allSubmissions.filter((c) => c.jobId !== "0");
+      const resumes = allSubmissions.filter((c) => c.jobId === "0");
       const comments = global._fallbackComments || DUMMY_COMMENTS;
 
       const newContacts = contacts.filter((c) => c.status === "New").length;

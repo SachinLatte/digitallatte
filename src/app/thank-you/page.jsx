@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -11,47 +11,66 @@ import {
 } from "react-icons/fa6";
 
 const WORDS = ["Digital", "Strategy", "Business", "Creative", "Ideas"];
+const emptySubscribe = () => () => {};
+
+function resolveReturnPath(basePath) {
+  if (typeof window === "undefined") return "/";
+
+  const stored = sessionStorage.getItem("thank_you_from");
+  if (stored && !stored.startsWith("/thank-you")) {
+    return stored;
+  }
+
+  if (document.referrer && document.referrer.includes(window.location.origin)) {
+    let path = document.referrer.replace(window.location.origin, "") || "/";
+    if (basePath && path.startsWith(basePath)) {
+      path = path.slice(basePath.length) || "/";
+    }
+    if (!path.startsWith("/thank-you")) {
+      return path;
+    }
+  }
+
+  return "/";
+}
 
 export default function ThankYouPage() {
   const router = useRouter();
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-  const [fromPage, setFromPage] = useState("/");
+  const fromPage = useSyncExternalStore(
+    emptySubscribe,
+    () => resolveReturnPath(basePath),
+    () => "/"
+  );
   const [secondsLeft, setSecondsLeft] = useState(4);
   const [wordIndex, setWordIndex] = useState(0);
   const [visible, setVisible] = useState(true);
+  const hasTrackedRef = useRef(false);
 
-  // Retrieve source page from sessionStorage / document.referrer
+  // Analytics & Conversion Tracking (GA4, GTM, Meta Pixel)
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const stored = sessionStorage.getItem("thank_you_from");
-      if (stored) {
-        setFromPage(stored);
-      } else if (document.referrer && document.referrer.includes(window.location.origin)) {
-        const path = document.referrer.replace(window.location.origin, "") || "/";
-        setFromPage(path);
-      }
+    if (typeof window === "undefined" || hasTrackedRef.current) return;
+    hasTrackedRef.current = true;
 
-      // Analytics & Conversion Tracking Verification (GA4, GTM, Meta Pixel)
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: "form_submission_success",
-        page_source: stored || fromPage,
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "form_submission_success",
+      page_source: fromPage,
+    });
+
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "generate_lead", {
+        event_category: "Contact Form",
+        event_label: fromPage,
       });
+      window.gtag("event", "conversion", {
+        send_to: "AW-1003125856",
+      });
+    }
 
-      if (typeof window.gtag === "function") {
-        window.gtag("event", "generate_lead", {
-          event_category: "Contact Form",
-          event_label: stored || fromPage,
-        });
-        window.gtag("event", "conversion", {
-          send_to: "AW-1003125856",
-        });
-      }
-
-      if (typeof window.fbq === "function") {
-        window.fbq("track", "Lead");
-      }
+    if (typeof window.fbq === "function") {
+      window.fbq("track", "Lead");
     }
   }, [fromPage]);
 

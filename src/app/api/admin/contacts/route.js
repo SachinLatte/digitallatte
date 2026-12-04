@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAuthenticatedAdmin } from "../../../../lib/auth";
+import { requireAdminPermission } from "../../../../lib/auth";
 import { connectToDatabase } from "../../../../lib/mongodb";
 import ContactSubmission from "../../../../models/ContactSubmission";
 import { DUMMY_CONTACTS } from "../../../../data/dummyLeads";
@@ -10,10 +10,8 @@ if (!global._fallbackContacts) {
 
 export async function GET(req) {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin) {
-      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-    }
+    const { response } = await requireAdminPermission("leads");
+    if (response) return response;
 
     const { searchParams } = new URL(req.url);
     const search = searchParams.get("search") || "";
@@ -94,10 +92,8 @@ export async function GET(req) {
 
 export async function PATCH(req) {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin) {
-      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-    }
+    const { response } = await requireAdminPermission("leads");
+    if (response) return response;
 
     const { id, status, notes } = await req.json();
 
@@ -136,10 +132,8 @@ export async function PATCH(req) {
 
 export async function DELETE(req) {
   try {
-    const admin = await getAuthenticatedAdmin();
-    if (!admin) {
-      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-    }
+    const { response } = await requireAdminPermission("leads");
+    if (response) return response;
 
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");

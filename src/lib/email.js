@@ -129,51 +129,81 @@ export async function sendPasswordResetEmail(recipientEmail, resetUrl) {
   });
 }
 
-// 2. Auto-Reply for Contact Us Inquiries
-export async function sendContactAutoReply(name, recipientEmail) {
-  const transporter = getTransporter();
-  const userName = name || "There";
+const AUTO_REPLY_HEADING_FONT =
+  "'Plus Jakarta Sans', 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+const AUTO_REPLY_BODY_FONT =
+  "'Libre Franklin', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
-  const htmlContent = `
+function escapeHtml(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function buildAutoReplyHtml({ headerTitle, headerSubtitle, greetingName, bodyParagraphs }) {
+  const safeTitle = escapeHtml(headerTitle);
+  const safeSubtitle = escapeHtml(headerSubtitle);
+  const safeGreeting = escapeHtml(greetingName);
+
+  return `
   <!DOCTYPE html>
   <html>
     <head>
       <meta charset="utf-8">
+      <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
       <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f1f5f9; margin: 0; padding: 40px 15px; color: #334155; }
+        body { font-family: ${AUTO_REPLY_BODY_FONT}; background-color: #f1f5f9; margin: 0; padding: 40px 15px; color: #334155; }
         .wrapper { max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
-        .header { background: linear-gradient(135deg, #ff7b00 0%, #e65c00 100%); color: #ffffff; padding: 36px 30px; text-align: center; }
-        .header h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
-        .header p { margin: 8px 0 0 0; font-size: 14px; opacity: 0.95; font-weight: 400; }
-        .body-content { padding: 36px 32px; font-size: 15px; line-height: 26px; color: #334155; }
+        .header { background-color: #e07f2a; color: #ffffff; padding: 36px 30px; text-align: center; }
+        .header h1 { margin: 0; font-family: ${AUTO_REPLY_HEADING_FONT}; font-size: 24px; font-weight: 500; letter-spacing: -0.2px; }
+        .header p { margin: 8px 0 0 0; font-family: ${AUTO_REPLY_BODY_FONT}; font-size: 14px; opacity: 0.95; font-weight: 400; }
+        .body-content { padding: 36px 32px; font-family: ${AUTO_REPLY_BODY_FONT}; font-size: 15px; line-height: 26px; color: #334155; }
         .body-content p { margin: 0 0 16px 0; }
         .signoff { margin-top: 28px; font-size: 14px; color: #64748b; }
-        .signoff strong { color: #0f172a; }
-        .footer { background: #f8fafc; padding: 20px 32px; text-align: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #f1f5f9; }
+        .signoff strong { color: #0f172a; font-weight: 600; }
+        .footer { background: #f8fafc; padding: 20px 32px; text-align: center; font-family: ${AUTO_REPLY_BODY_FONT}; font-size: 12px; color: #94a3b8; border-top: 1px solid #f1f5f9; }
       </style>
     </head>
-    <body>
-      <div class="wrapper">
-        <div class="header">
-          <h1>Message Received</h1>
-          <p>Thank you for getting in touch with Digital Latte</p>
+    <body style="font-family: ${AUTO_REPLY_BODY_FONT}; background-color: #f1f5f9; margin: 0; padding: 40px 15px; color: #334155;">
+      <div class="wrapper" style="max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0;">
+        <div class="header" style="background-color: #e07f2a; color: #ffffff; padding: 36px 30px; text-align: center;">
+          <h1 style="margin: 0; font-family: ${AUTO_REPLY_HEADING_FONT}; font-size: 24px; font-weight: 500; letter-spacing: -0.2px; color: #ffffff;">${safeTitle}</h1>
+          <p style="margin: 8px 0 0 0; font-family: ${AUTO_REPLY_BODY_FONT}; font-size: 14px; font-weight: 400; color: #ffffff; opacity: 0.95;">${safeSubtitle}</p>
         </div>
-        <div class="body-content">
-          <p>Hi <strong>${userName}</strong>,</p>
-          <p>Thank you for reaching out to us! We have received your inquiry.</p>
-          <p>Our team will review your message and get in touch with you shortly to discuss your requirements.</p>
-          <div class="signoff">
+        <div class="body-content" style="padding: 36px 32px; font-family: ${AUTO_REPLY_BODY_FONT}; font-size: 15px; line-height: 26px; color: #334155;">
+          <p style="margin: 0 0 16px 0;">Hi <strong>${safeGreeting}</strong>,</p>
+          ${bodyParagraphs.map((paragraph) => `<p style="margin: 0 0 16px 0;">${paragraph}</p>`).join("\n          ")}
+          <div class="signoff" style="margin-top: 28px; font-size: 14px; color: #64748b;">
             Thank you,<br>
-            <strong>Digital Latte</strong>
+            <strong style="color: #0f172a; font-weight: 600;">Digital Latte</strong>
           </div>
         </div>
-        <div class="footer">
+        <div class="footer" style="background: #f8fafc; padding: 20px 32px; text-align: center; font-family: ${AUTO_REPLY_BODY_FONT}; font-size: 12px; color: #94a3b8; border-top: 1px solid #f1f5f9;">
           © ${new Date().getFullYear()} Digital Latte. All rights reserved.
         </div>
       </div>
     </body>
   </html>
   `;
+}
+
+// 2. Auto-Reply for Contact Us Inquiries
+export async function sendContactAutoReply(name, recipientEmail) {
+  const transporter = getTransporter();
+  const userName = name || "There";
+
+  const htmlContent = buildAutoReplyHtml({
+    headerTitle: "Message Received",
+    headerSubtitle: "Thank you for getting in touch with Digital Latte",
+    greetingName: userName,
+    bodyParagraphs: [
+      "Thank you for reaching out to us! We have received your inquiry.",
+      "Our team will review your message and get in touch with you shortly to discuss your requirements.",
+    ],
+  });
 
   if (!transporter) {
     console.log(`[Auto-Reply Simulated] Contact confirmation sent to: ${recipientEmail}`);
@@ -287,48 +317,17 @@ export async function sendCareerAutoReply(name, recipientEmail, jobTitle) {
     return { success: true, simulated: true };
   }
   const userName = name || "Applicant";
-  const roleName = jobTitle || "the position";
+  const roleName = escapeHtml(jobTitle || "the position");
 
-  const htmlContent = `
-  <!DOCTYPE html>
-  <html>
-    <head>
-      <meta charset="utf-8">
-      <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f1f5f9; margin: 0; padding: 40px 15px; color: #334155; }
-        .wrapper { max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
-        .header { background: linear-gradient(135deg, #094067 0%, #0077b6 100%); color: #ffffff; padding: 36px 30px; text-align: center; }
-        .header h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
-        .header p { margin: 8px 0 0 0; font-size: 14px; opacity: 0.95; font-weight: 400; }
-        .body-content { padding: 36px 32px; font-size: 15px; line-height: 26px; color: #334155; }
-        .body-content p { margin: 0 0 18px 0; }
-        .signoff { margin-top: 28px; font-size: 14px; color: #64748b; }
-        .signoff strong { color: #0f172a; }
-        .footer { background: #f8fafc; padding: 20px 32px; text-align: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #f1f5f9; }
-      </style>
-    </head>
-    <body>
-      <div class="wrapper">
-        <div class="header">
-          <h1>Application Received</h1>
-          <p>Thank you for your interest in Digital Latte</p>
-        </div>
-        <div class="body-content">
-          <p>Hi <strong>${userName}</strong>,</p>
-          <p>We have received your application for the role of <strong>${roleName}</strong>.</p>
-          <p>Our team will review your profile and get in touch if your experience matches the current requirement.</p>
-          <div class="signoff">
-            Thank you,<br>
-            <strong>Digital Latte</strong>
-          </div>
-        </div>
-        <div class="footer">
-          © ${new Date().getFullYear()} Digital Latte. All rights reserved.
-        </div>
-      </div>
-    </body>
-  </html>
-  `;
+  const htmlContent = buildAutoReplyHtml({
+    headerTitle: "Application Received",
+    headerSubtitle: "Thank you for your interest in Digital Latte",
+    greetingName: userName,
+    bodyParagraphs: [
+      `We have received your application for the role of <strong>${roleName}</strong>.`,
+      "Our team will review your profile and get in touch if your experience matches the current requirement.",
+    ],
+  });
 
   const careerSenderEmail = resolveConfiguredEmail(process.env.CAREER_SMTP_USER, CAREER_RECIPIENT_EMAIL);
   const from = process.env.CAREER_SMTP_FROM || `"Digital Latte Careers" <${careerSenderEmail}>`;
@@ -515,6 +514,42 @@ export async function sendBlogCommentAdminNotification({ name, email, comment, b
     to: adminEmail,
     replyTo: email,
     subject: `[New Blog Comment] ${name} — ${blogTitle || blogSlug || "Blog Post"}`,
+    html: htmlContent,
+  });
+}
+
+// 6. Team Member Invite Email for Admin Control Panel
+export async function sendUserInviteEmail({ email, name, roleLabel, roleScope, setupUrl, invitedBy }) {
+  const transporter = getTransporter();
+  const safeName = name || email.split("@")[0] || "Team Member";
+  const safeRole = escapeHtml(roleLabel);
+  const safeScope = escapeHtml(roleScope);
+  const safeInviter = escapeHtml(invitedBy || "Digital Latte Admin");
+
+  const htmlContent = buildAutoReplyHtml({
+    headerTitle: "You Are Invited",
+    headerSubtitle: "Digital Latte Admin & Website CMS Access",
+    greetingName: safeName,
+    bodyParagraphs: [
+      `<strong>${safeInviter}</strong> has invited you to join the Digital Latte Control Panel as <strong>${safeRole}</strong>.`,
+      `<strong>Access Scope:</strong> ${safeScope}`,
+      `Click below to set your password and sign in:<br><br><a href="${escapeHtml(setupUrl)}" target="_blank" style="display:inline-block;background-color:#e07f2a;color:#ffffff;text-decoration:none;padding:12px 26px;border-radius:8px;font-weight:600;font-size:14px;">Set Password &amp; Sign In</a>`,
+      `This invitation link expires in 24 hours. If the button does not work, copy this link into your browser:<br><span style="word-break:break-all;font-size:12px;color:#64748b;">${escapeHtml(setupUrl)}</span>`,
+    ],
+  });
+
+  if (!transporter) {
+    console.warn(`[User Invite] SMTP not configured. Invite URL for ${email}: ${setupUrl}`);
+    return { success: true, simulated: true };
+  }
+
+  const from = process.env.SMTP_FROM || `"Digital Latte" <${CONTACT_RECIPIENT_EMAIL}>`;
+
+  return await transporter.sendMail({
+    from,
+    to: email,
+    replyTo: CONTACT_RECIPIENT_EMAIL,
+    subject: `You're invited to Digital Latte Control Panel (${roleLabel})`,
     html: htmlContent,
   });
 }

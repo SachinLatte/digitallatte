@@ -105,7 +105,7 @@ export default function AdminEditMainServicePage() {
     const fetchCategory = async () => {
       try {
         setIsLoading(true);
-        const res = await fetch(`/api/admin/services/${id}/`);
+        const res = await fetch(getAssetPath(`/api/admin/services/${id}/`));
         const data = await res.json();
 
         if (!res.ok || !data.success) {
@@ -170,7 +170,7 @@ export default function AdminEditMainServicePage() {
     formData.append("file", file);
 
     try {
-      const res = await fetch("/api/admin/upload/", {
+      const res = await fetch(getAssetPath("/api/admin/upload/"), {
         method: "POST",
         body: formData,
       });
@@ -262,7 +262,7 @@ export default function AdminEditMainServicePage() {
     if (!newSubTitle.trim()) return;
 
     try {
-      const res = await fetch(`/api/admin/services/${id}/sub-services/`, {
+      const res = await fetch(getAssetPath(`/api/admin/services/${id}/sub-services/`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -290,7 +290,7 @@ export default function AdminEditMainServicePage() {
     if (!confirm(`Are you sure you want to delete this sub-service?`)) return;
 
     try {
-      const res = await fetch(`/api/admin/services/${id}/sub-services/?subSlug=${subSlug}`, {
+      const res = await fetch(getAssetPath(`/api/admin/services/${id}/sub-services/?subSlug=${subSlug}`), {
         method: "DELETE",
       });
       const data = await res.json();
@@ -334,7 +334,7 @@ export default function AdminEditMainServicePage() {
         status: targetStatus,
       };
 
-      const res = await fetch(`/api/admin/services/${id}/`, {
+      const res = await fetch(getAssetPath(`/api/admin/services/${id}/`), {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -353,7 +353,7 @@ export default function AdminEditMainServicePage() {
 
       // Update URL if slug was changed
       if (data.category?.slug && data.category.slug !== id) {
-        window.history.replaceState(null, "", `/admin/services/edit/${data.category.slug}`);
+        window.history.replaceState(null, "", getAssetPath(`/admin/services/edit/${data.category.slug}/`));
       }
     } catch (err) {
       setFeedback({ type: "error", message: err.message });

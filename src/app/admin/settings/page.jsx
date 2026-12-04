@@ -1,15 +1,27 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FaLock, FaKey, FaShieldHalved, FaEye, FaEyeSlash, FaCheck } from "react-icons/fa6";
+import { getAssetPath } from "@/utils/assetPath";
+import { getRoleMeta } from "@/lib/adminRoles";
 
 export default function AdminSettingsPage() {
+  const [currentUser, setCurrentUser] = useState(null);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [status, setStatus] = useState({ type: "", message: "" });
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    fetch(getAssetPath("/api/admin/auth/me/"))
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.success && data.user) setCurrentUser(data.user);
+      })
+      .catch(() => {});
+  }, []);
 
   const handlePasswordChange = async (e) => {
     e.preventDefault();
@@ -28,7 +40,7 @@ export default function AdminSettingsPage() {
     setIsLoading(true);
 
     try {
-      const res = await fetch("/api/admin/auth/change-password", {
+      const res = await fetch(getAssetPath("/api/admin/auth/change-password/"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ currentPassword, newPassword }),
@@ -178,14 +190,18 @@ export default function AdminSettingsPage() {
               </div>
               <div>
                 <h3 className="text-sm font-bold text-white">Active Account</h3>
-                <span className="text-[11px] text-emerald-400 font-semibold">Superadmin</span>
+                <span className="text-[11px] text-emerald-400 font-semibold">
+                  {getRoleMeta(currentUser?.role || "superadmin").label}
+                </span>
               </div>
             </div>
 
             <div className="space-y-3 text-xs pt-2">
               <div>
                 <span className="text-gray-500 block mb-0.5">Admin Email:</span>
-                <span className="font-semibold text-white font-mono">ideas@digitallatte.in</span>
+                <span className="font-semibold text-white font-mono">
+                  {currentUser?.email || "ideas@digitallatte.in"}
+                </span>
               </div>
               <div>
                 <span className="text-gray-500 block mb-0.5">Session:</span>

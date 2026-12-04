@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireAdminPermission } from "@/lib/auth";
 import {
   getCaseStudyBySlug,
   updateCaseStudy,
@@ -6,6 +7,8 @@ import {
 } from "@/lib/caseStudies";
 
 export async function GET(request, { params }) {
+  const { response } = await requireAdminPermission("cms");
+  if (response) return response;
   try {
     const { id } = await params;
     const study = await getCaseStudyBySlug(id);
@@ -28,6 +31,8 @@ export async function GET(request, { params }) {
 }
 
 export async function PUT(request, { params }) {
+  const { response } = await requireAdminPermission("cms");
+  if (response) return response;
   try {
     const { id } = await params;
     const body = await request.json();
@@ -48,6 +53,8 @@ export async function PUT(request, { params }) {
 }
 
 export async function DELETE(request, { params }) {
+  const { response } = await requireAdminPermission("cms");
+  if (response) return response;
   try {
     const { id } = await params;
     const result = await deleteCaseStudy(id);

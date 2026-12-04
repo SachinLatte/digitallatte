@@ -76,7 +76,7 @@ export default function AdminEditCaseStudyPage() {
     const fetchCaseStudy = async () => {
       try {
         setIsLoading(true);
-        const res = await fetch(`/api/admin/case-studies/${id}/`);
+        const res = await fetch(getAssetPath(`/api/admin/case-studies/${id}/`));
         const data = await res.json();
 
         if (!res.ok || !data.success) {
@@ -167,7 +167,7 @@ export default function AdminEditCaseStudyPage() {
     formData.append("file", file);
 
     try {
-      const res = await fetch("/api/admin/upload/", {
+      const res = await fetch(getAssetPath("/api/admin/upload/"), {
         method: "POST",
         body: formData,
       });
@@ -298,7 +298,7 @@ export default function AdminEditCaseStudyPage() {
         metaDescription: metaDescription.trim() || cleanedDescriptions[0] || "",
       };
 
-      const res = await fetch(`/api/admin/case-studies/${id}/`, {
+      const res = await fetch(getAssetPath(`/api/admin/case-studies/${id}/`), {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -314,7 +314,7 @@ export default function AdminEditCaseStudyPage() {
 
       // Update URL if slug was changed
       if (data.caseStudy?.slug && data.caseStudy.slug !== id) {
-        window.history.replaceState(null, "", `/admin/case-studies/edit/${data.caseStudy.slug}`);
+        window.history.replaceState(null, "", getAssetPath(`/admin/case-studies/edit/${data.caseStudy.slug}/`));
       }
     } catch (err) {
       setFeedback({ type: "error", message: err.message });

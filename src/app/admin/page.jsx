@@ -12,6 +12,7 @@ import {
   FaEnvelope,
   FaPhone,
 } from "react-icons/fa6";
+import { getAssetPath } from "@/utils/assetPath";
 
 export default function AdminDashboardOverview() {
   const [data, setData] = useState({
@@ -36,7 +37,7 @@ export default function AdminDashboardOverview() {
   const fetchStats = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/admin/stats");
+      const res = await fetch(getAssetPath("/api/admin/stats/"));
       const json = await res.json();
       if (json.success) {
         setData(json);

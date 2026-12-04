@@ -14,7 +14,7 @@ import {
   FaDownload,
   FaFileLines,
 } from "react-icons/fa6";
-import { DUMMY_RESUMES } from "../../../data/dummyLeads";
+import { getAssetPath } from "@/utils/assetPath";
 
 export default function AdminResumesPage() {
   const [resumes, setResumes] = useState([]);
@@ -27,7 +27,7 @@ export default function AdminResumesPage() {
   const fetchResumes = useCallback(async () => {
     setLoading(true);
     try {
-      const url = new URL("/api/admin/careers", window.location.origin);
+      const url = new URL(getAssetPath("/api/admin/careers/"), window.location.origin);
       url.searchParams.set("type", "resume");
       if (search) url.searchParams.set("search", search);
       if (statusFilter && statusFilter !== "All") url.searchParams.set("status", statusFilter);
@@ -54,7 +54,7 @@ export default function AdminResumesPage() {
   const handleStatusChange = async (id, newStatus) => {
     setUpdatingId(id);
     try {
-      await fetch("/api/admin/careers", {
+      await fetch(getAssetPath("/api/admin/careers/"), {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, status: newStatus }),
@@ -76,7 +76,7 @@ export default function AdminResumesPage() {
     if (!window.confirm("Are you sure you want to delete this resume submission?")) return;
 
     try {
-      await fetch(`/api/admin/careers?id=${id}`, { method: "DELETE" });
+      await fetch(getAssetPath(`/api/admin/careers/?id=${id}`), { method: "DELETE" });
       setResumes((prev) => prev.filter((item) => item._id !== id));
       if (selectedResume?._id === id) setSelectedResume(null);
     } catch (e) {

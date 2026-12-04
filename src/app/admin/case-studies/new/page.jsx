@@ -93,7 +93,7 @@ export default function AdminNewCaseStudyPage() {
     formData.append("file", file);
 
     try {
-      const res = await fetch("/api/admin/upload/", {
+      const res = await fetch(getAssetPath("/api/admin/upload/"), {
         method: "POST",
         body: formData,
       });
@@ -224,7 +224,7 @@ export default function AdminNewCaseStudyPage() {
         metaDescription: metaDescription.trim() || cleanedDescriptions[0] || "",
       };
 
-      const res = await fetch("/api/admin/case-studies/", {
+      const res = await fetch(getAssetPath("/api/admin/case-studies/"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

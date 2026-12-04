@@ -29,7 +29,7 @@ export default function AdminCaseStudiesPage() {
   const fetchCaseStudies = useCallback(async () => {
     setLoading(true);
     try {
-      const url = new URL("/api/admin/case-studies/", window.location.origin);
+      const url = new URL(getAssetPath("/api/admin/case-studies/"), window.location.origin);
       if (search) url.searchParams.set("search", search);
       if (statusFilter && statusFilter !== "All") url.searchParams.set("status", statusFilter);
 
@@ -56,7 +56,7 @@ export default function AdminCaseStudiesPage() {
     if (!studyToDelete) return;
     setIsDeleting(true);
     try {
-      const res = await fetch(`/api/admin/case-studies/${studyToDelete.slug || studyToDelete._id}/`, {
+      const res = await fetch(getAssetPath(`/api/admin/case-studies/${studyToDelete.slug || studyToDelete._id}/`), {
         method: "DELETE",
       });
       const data = await res.json();

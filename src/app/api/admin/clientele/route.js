@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireAdminPermission } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
 import { ClienteleCategory, ClienteleItem } from "@/models/Clientele";
 import {
@@ -9,6 +10,8 @@ import {
 } from "@/lib/clientele";
 
 export async function GET(request) {
+  const { response } = await requireAdminPermission("cms");
+  if (response) return response;
   try {
     await ensureClienteleSeeded();
     const { searchParams } = new URL(request.url);
@@ -48,6 +51,8 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
+  const { response } = await requireAdminPermission("cms");
+  if (response) return response;
   try {
     const body = await request.json();
     const { action } = body;
@@ -173,6 +178,8 @@ export async function POST(request) {
 }
 
 export async function PUT(request) {
+  const { response } = await requireAdminPermission("cms");
+  if (response) return response;
   try {
     const body = await request.json();
     const { action } = body;
@@ -337,6 +344,8 @@ export async function PUT(request) {
 }
 
 export async function DELETE(request) {
+  const { response } = await requireAdminPermission("cms");
+  if (response) return response;
   try {
     const { searchParams } = new URL(request.url);
     const action = searchParams.get("action");
