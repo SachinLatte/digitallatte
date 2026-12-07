@@ -13,7 +13,6 @@ import ProductionVideoGallery from "./ProductionVideoGallery";
 import StartProjectModal from "@/app/components/common/StartProjectModal";
 
 const container = "mx-auto w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%]";
-const heading = "font-sans text-[44px] leading-tight w1281:text-[36px] w769:text-[28px]";
 const legacyEndpoint = "/form_process.php";
 const projectButton = "border-white! text-white! hover:border-[#e07f2a]!";
 
@@ -90,7 +89,9 @@ export default function ProductionServiceDetail({ data }) {
 
       <section className="py-20 w769:py-12" aria-labelledby="detail-recent-work">
         <div className={container}>
-          <h2 id="detail-recent-work" className={`${heading} mb-10 text-center`}><strong>Recent</strong> Work</h2>
+          <h2 id="detail-recent-work" className="font-sans text-[42px] w769:text-[30px] text-[#181414] uppercase tracking-[1px] font-light text-center mb-10 select-none">
+            <span className="font-medium">RECENT</span> WORK
+          </h2>
           {data.images ? (
             <ProductionImageGallery items={data.images} showCaptions={false} />
           ) : (
@@ -99,11 +100,11 @@ export default function ProductionServiceDetail({ data }) {
         </div>
       </section>
 
-      <RelatedServiceSpotlight title="Other Production Services" items={related} showCaption={false} />
+      <RelatedServiceSpotlight title="Production Services" items={related} showCaption={false} />
       <ProductionFaq items={data.faqs} />
       <ProductionBeyondServices
         categories={["web-development-services", "digital-services", "production-services", "design-services"]}
-        title={<><strong>Beyond</strong> AI</>}
+        titleHighlight="AI"
       />
       <div id="contact-section">
         <ContactSection title={data.title} legacyEndpoint={legacyEndpoint} />

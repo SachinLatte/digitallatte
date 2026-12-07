@@ -1054,11 +1054,7 @@ export default function AiExcellenceServices() {
       {/* 10. BEYOND AI SERVICES CAROUSEL */}
       <BeyondServicesCarousel
         categories={beyondCategories}
-        title={
-          <>
-            <strong>Beyond</strong> AI
-          </>
-        }
+        titleHighlight="AI"
         className="pt-0! [&>h2]:mb-0! [&>h2]:py-[50px] max-[992px]:[&>h2]:py-5"
       />
 

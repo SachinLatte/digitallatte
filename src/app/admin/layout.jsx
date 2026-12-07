@@ -71,10 +71,7 @@ export default function AdminLayout({ children }) {
     pathname.startsWith("/admin/reset-password");
 
   useEffect(() => {
-    if (isAuthPage) {
-      setLoading(false);
-      return;
-    }
+    if (isAuthPage) return;
 
     let isMounted = true;
 
@@ -183,19 +180,19 @@ export default function AdminLayout({ children }) {
 
       {/* Sidebar Navigation */}
       <aside
-        className={`fixed md:sticky top-0 left-0 h-screen w-72 bg-[#140f0d] border-r border-white/10 flex flex-col z-50 transition-transform duration-300 md:translate-x-0 shadow-2xl ${
+        className={`fixed inset-y-0 left-0 w-72 bg-[#140f0d] border-r border-white/10 flex flex-col z-50 transition-transform duration-300 md:translate-x-0 shadow-2xl ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Brand / Logo */}
-        <div className="p-6 border-b border-white/10 flex items-center justify-between">
+        <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full border-2 border-white bg-[#121212] p-1 flex items-center justify-center overflow-hidden shrink-0">
+            <div className="w-10 h-10 rounded-full border-2 border-white bg-[#121212] p-1 flex items-center justify-center overflow-hidden shrink-0">
               <Image
                 src={getAssetPath("/img/logo.png")}
                 alt="Digital Latte"
-                width={36}
-                height={36}
+                width={32}
+                height={32}
                 className="w-full h-full object-contain rounded-full"
               />
             </div>
@@ -216,9 +213,9 @@ export default function AdminLayout({ children }) {
 
         {/* User Badge */}
         {user && (
-          <div className="px-6 py-3.5 border-b border-white/5 bg-white/[0.02]">
+          <div className="px-5 py-2.5 border-b border-white/5 bg-white/[0.02] shrink-0">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#ff7b00]/20 border border-[#ff7b00]/40 flex items-center justify-center text-[#ff7b00] font-bold text-xs uppercase">
+              <div className="w-8 h-8 rounded-full bg-[#ff7b00]/20 border border-[#ff7b00]/40 flex items-center justify-center text-[#ff7b00] font-bold text-xs uppercase shrink-0">
                 {user.email ? user.email.substring(0, 2) : "AD"}
               </div>
               <div className="overflow-hidden">
@@ -232,20 +229,20 @@ export default function AdminLayout({ children }) {
         )}
 
         {/* Navigation Sections */}
-        <nav className="flex-1 px-4 py-5 space-y-6 overflow-y-auto">
+        <nav className="flex-1 px-4 py-3 space-y-3.5 overflow-y-auto [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.15)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/15 [&::-webkit-scrollbar-track]:bg-transparent">
           {NAV_SECTIONS.map((section, sIdx) => {
             const visibleItems = section.items.filter((item) => hasPermission(user?.role, item.permission));
             if (visibleItems.length === 0) return null;
 
             return (
-              <div key={sIdx} className="space-y-1">
-                <div className="px-3 pb-2 flex items-center justify-between">
+              <div key={sIdx} className="space-y-0.5">
+                <div className="px-3 pb-1 flex items-center justify-between">
                   <span className="text-[10px] font-mono uppercase tracking-wider text-gray-500 font-bold">
                     {section.title}
                   </span>
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   {visibleItems.map((item) => {
                     const Icon = item.icon;
                     const isActive = item.exact
@@ -257,13 +254,13 @@ export default function AdminLayout({ children }) {
                         key={item.name}
                         href={item.href}
                         onClick={() => setSidebarOpen(false)}
-                        className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
+                        className={`flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-medium transition-all ${
                           isActive
                             ? "bg-[#ff7b00] text-white shadow-lg shadow-[#ff7b00]/25 font-semibold"
                             : "text-gray-400 hover:text-white hover:bg-white/[0.05]"
                         }`}
                       >
-                        <Icon className={`text-sm ${isActive ? "text-white" : "text-gray-400"}`} />
+                        <Icon className={`text-sm shrink-0 ${isActive ? "text-white" : "text-gray-400"}`} />
                         <span>{item.name}</span>
                       </Link>
                     );
@@ -275,18 +272,18 @@ export default function AdminLayout({ children }) {
         </nav>
 
         {/* Quick External Links & Logout */}
-        <div className="p-4 border-t border-white/10 space-y-1.5 bg-black/20">
+        <div className="p-3 border-t border-white/10 space-y-1 bg-black/20 shrink-0">
           <Link
             href="/"
             target="_blank"
-            className="flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-medium text-gray-400 hover:text-white hover:bg-white/[0.05] transition"
+            className="flex items-center gap-3 px-3.5 py-1.5 rounded-xl text-xs font-medium text-gray-400 hover:text-white hover:bg-white/[0.05] transition"
           >
             <FaGlobe className="text-xs text-gray-400" />
             <span>Visit Live Website</span>
           </Link>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-medium text-red-400 hover:text-red-300 hover:bg-red-500/10 transition"
+            className="w-full flex items-center gap-3 px-3.5 py-1.5 rounded-xl text-xs font-medium text-red-400 hover:text-red-300 hover:bg-red-500/10 transition cursor-pointer"
           >
             <FaArrowRightFromBracket className="text-xs text-red-400" />
             <span>Sign Out</span>
@@ -295,7 +292,7 @@ export default function AdminLayout({ children }) {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <main className="flex-1 flex flex-col min-w-0 md:pl-72 overflow-x-clip">
         <div className="flex-1 p-6 sm:p-8 lg:p-10 max-w-7xl mx-auto w-full">
           {canAccessAdminPath(user?.role, pathname) ? (
             children

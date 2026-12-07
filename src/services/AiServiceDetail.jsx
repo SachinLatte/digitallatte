@@ -61,7 +61,6 @@ const processCardTreatment = [
 ].join(" ");
 
 const spotlightType = [
-  "[&_h2]:text-[36px]/[46px] max-[1201px]:[&_h2]:text-[32px]/[42px] max-[992px]:[&_h2]:text-[28px]/[38px] max-[768px]:[&_h2]:text-[24px]/[33px] max-[481px]:[&_h2]:text-[21px]/[29px]",
   "[&_h3]:text-[28px]/[1.2] max-[1201px]:[&_h3]:text-[26px]/[1.2] max-[992px]:[&_h3]:text-[20px]/[1.2] max-[768px]:[&_h3]:text-[18px]/[1.2] max-[481px]:[&_h3]:text-[15px]/[1.3]",
 ].join(" ");
 
@@ -192,7 +191,9 @@ export default function AiServiceDetail({
 
       <section aria-labelledby="ai-recent-work" className="py-20 max-[600px]:py-10">
         <div className={container}>
-          <h2 id="ai-recent-work" className="mb-10 text-center text-[36px]/[46px] font-normal tracking-[2px] max-[992px]:text-[30px]/10 max-[768px]:text-[24px]/8 max-[600px]:mb-5 max-[481px]:text-[22px]/[30px]"><strong>Recent</strong> Work</h2>
+          <h2 id="ai-recent-work" className="font-sans text-[42px] w769:text-[30px] text-[#181414] uppercase tracking-[1px] font-light text-center mb-10 max-[600px]:mb-6 select-none">
+            <span className="font-medium">RECENT</span> WORK
+          </h2>
           {gallery}
         </div>
       </section>
@@ -222,7 +223,7 @@ export default function AiServiceDetail({
       <ProductionBeyondServices
         categories={beyondCategories}
         imageOverrides={beyondImages}
-        title={<><strong>Beyond</strong> AI</>}
+        titleHighlight="AI"
         className="max-[767px]:py-12 max-[767px]:[&>h2]:mb-8 max-[992px]:pointer-coarse:[&_[data-carousel-overlay]]:opacity-100"
         wrapperClassName="max-[767px]:min-h-[calc(135.42vw+10rem)]!"
       />

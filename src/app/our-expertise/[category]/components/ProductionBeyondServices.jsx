@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
@@ -7,7 +7,7 @@ const BeyondServicesCarousel = dynamic(() => import("@/app/components/common/Bey
 
 const defaultCategories = ["web-development-services", "digital-services", "design-services", "ai-excellence"];
 
-export default function ProductionBeyondServices({ categories = defaultCategories, imageOverrides, title, className, wrapperClassName = "" }) {
+export default function ProductionBeyondServices({ categories = defaultCategories, imageOverrides, title, titleHighlight = "PRODUCTION", className, wrapperClassName = "" }) {
   const sectionRef = useRef(null);
   const [isNear, setIsNear] = useState(false);
 
@@ -25,7 +25,7 @@ export default function ProductionBeyondServices({ categories = defaultCategorie
 
   return (
     <div ref={sectionRef} className={`min-h-[calc(40vw+17rem)] max-[1470px]:min-h-[calc(54vw+18rem)] max-[1023px]:min-h-[calc(67vw+18rem)] max-[767px]:min-h-[calc(135vw+17rem)] ${wrapperClassName}`}>
-      {isNear && <BeyondServicesCarousel categories={categories} imageOverrides={imageOverrides} titleHighlight="PRODUCTION" title={title} className={className} />}
+      {isNear && <BeyondServicesCarousel categories={categories} imageOverrides={imageOverrides} titleHighlight={titleHighlight} title={title} className={className} />}
     </div>
   );
 }

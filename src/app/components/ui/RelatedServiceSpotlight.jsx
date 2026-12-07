@@ -7,16 +7,25 @@ import { getAssetPath } from "@/utils/assetPath";
 
 export default function RelatedServiceSpotlight({ title, items, showCaption = true, captionLabel, linkArrow, className = "" }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const cleanWords = String(title || "Services")
+    .replace(/^other\s+/i, "")
+    .trim()
+    .split(/\s+/);
+  const tailWord = cleanWords.length > 1 ? cleanWords.pop() : "Services";
+  const prefixWords = cleanWords.join(" ");
+
   return (
-    <section className={`w-full bg-[#080808] text-[#f5f5f5] py-20 w769:py-14 select-none relative overflow-hidden ${className}`}>
+    <section className={`w-full bg-[#16110f] text-[#f5f5f5] py-20 w769:py-14 select-none relative overflow-hidden ${className}`}>
       {/* Ambient Glows */}
       <div className="absolute top-[5%] right-[15%] w-[550px] h-[550px] rounded-full bg-[#f59e0b]/10 blur-[140px] pointer-events-none" />
       <div className="absolute bottom-[-10%] left-[5%] w-[450px] h-[450px] rounded-full bg-[#f59e0b]/5 blur-[130px] pointer-events-none" />
 
       <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto relative z-10">
-        <h2 className="font-sans text-[36px] w769:text-[28px] font-normal text-[#e77809] uppercase tracking-[2px] text-center mb-10">
-          <strong className="font-bold text-white mr-2">Other</strong>
-          <span>{title}</span>
+        <h2 className="font-sans font-bold text-[42px] w769:text-[30px] text-white uppercase tracking-[2px] text-center mb-12">
+          <span className="font-sans font-light mr-2">
+            {prefixWords ? `Other ${prefixWords}` : "Other"}
+          </span>
+          <span>{tailWord}</span>
         </h2>
 
         <div className="grid grid-cols-[7fr_5fr] w992:grid-cols-1 gap-14 w992:gap-10 items-center">

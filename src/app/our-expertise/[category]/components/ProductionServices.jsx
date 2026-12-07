@@ -84,7 +84,9 @@ export default function ProductionServices() {
 
       <section className="py-20 w769:py-12" aria-labelledby="production-recent-work">
         <div className={container}>
-          <h2 id="production-recent-work" className={sectionHeading + " mb-10 text-center"}><strong>Recent</strong> Work</h2>
+          <h2 id="production-recent-work" className="font-sans text-[42px] w769:text-[30px] text-[#181414] uppercase tracking-[1px] font-light text-center mb-10 select-none">
+            <span className="font-medium">RECENT</span> WORK
+          </h2>
           <ProductionVideoGallery items={productionVideos} />
         </div>
       </section>
