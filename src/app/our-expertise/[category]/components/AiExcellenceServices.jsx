@@ -498,22 +498,36 @@ export default function AiExcellenceServices() {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
-    const lenis = window.lenis;
-    lenis?.on("scroll", onScroll);
+
+    let activeLenis = window.lenis;
+    activeLenis?.on("scroll", onScroll);
+
+    const onLenisReady = (e) => {
+      activeLenis?.off("scroll", onScroll);
+      activeLenis = e.detail || window.lenis;
+      activeLenis?.on("scroll", onScroll);
+      update();
+    };
+    window.addEventListener("lenis:ready", onLenisReady);
     update();
 
     return () => {
       if (animationFrame !== null) cancelAnimationFrame(animationFrame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      lenis?.off("scroll", onScroll);
+      window.removeEventListener("lenis:ready", onLenisReady);
+      activeLenis?.off("scroll", onScroll);
       steps.forEach(({ step, media, content }) => {
         step.style.pointerEvents = "";
-        media.style.transform = "";
-        media.style.opacity = "";
-        media.style.zIndex = "";
-        content.style.transform = "";
-        content.style.opacity = "";
+        if (media) {
+          media.style.transform = "";
+          media.style.opacity = "";
+          media.style.zIndex = "";
+        }
+        if (content) {
+          content.style.transform = "";
+          content.style.opacity = "";
+        }
       });
     };
   }, [isMobile]);

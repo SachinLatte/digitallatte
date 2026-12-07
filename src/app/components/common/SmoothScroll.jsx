@@ -14,6 +14,7 @@ export default function SmoothScroll() {
     });
 
     window.lenis = lenis;
+    window.dispatchEvent(new CustomEvent("lenis:ready", { detail: lenis }));
 
     let rafId;
     function raf(time) {
