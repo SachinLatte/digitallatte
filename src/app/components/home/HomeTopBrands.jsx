@@ -20,7 +20,7 @@ export default function HomeTopBrands({ initialClients = defaultClients }) {
   useEffect(() => {
     async function loadHomeClients() {
       try {
-        const res = await fetch("/api/clientele?showOnHome=true");
+        const res = await fetch(getAssetPath("/api/clientele/?showOnHome=true"));
         const data = await res.json();
         if (
           data.success &&

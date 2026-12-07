@@ -23,9 +23,23 @@ export default function ForgotPasswordPage() {
         body: JSON.stringify({ email }),
       });
 
-      const data = await res.json();
+      const rawText = await res.text();
+      let data = null;
+      try {
+        data = rawText ? JSON.parse(rawText) : null;
+      } catch {
+        data = null;
+      }
 
-      if (!res.ok || !data.success) {
+      if (!data) {
+        setStatus({
+          type: "error",
+          message:
+            res.status === 404
+              ? "Admin API route returned 404. Static HTML export (out/) on Apache cannot run /api routes — deploy the Node.js app (npm run build + server.js / npm start)."
+              : `Server returned an unexpected response (${res.status}). Please check that the Node.js server is running.`,
+        });
+      } else if (!res.ok || !data.success) {
         setStatus({
           type: "error",
           message: data.message || "Failed to send reset link. Please try again.",

@@ -28,7 +28,23 @@ export default function AdminLoginPage() {
         body: JSON.stringify({ email, password }),
       });
 
-      const data = await res.json();
+      const rawText = await res.text();
+      let data = null;
+      try {
+        data = rawText ? JSON.parse(rawText) : null;
+      } catch {
+        data = null;
+      }
+
+      if (!data) {
+        setError(
+          res.status === 404
+            ? "Admin API route returned 404. Static HTML export (out/) on Apache cannot run /api routes — deploy the Node.js app (npm run build + server.js / npm start)."
+            : `Server returned an unexpected response (${res.status}). Please check that the Node.js server is running.`
+        );
+        setIsLoading(false);
+        return;
+      }
 
       if (!res.ok || !data.success) {
         setError(data.message || "Invalid email or password");

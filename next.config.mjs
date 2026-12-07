@@ -1,5 +1,5 @@
-const isProd = process.env.NODE_ENV === "production";
 const isStaticExport = process.env.STATIC_EXPORT === "true";
+const configuredBasePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -69,16 +69,16 @@ const nextConfig = {
   // Optional: avoids trailing slash issues on Apache
   trailingSlash: true,
 
-  // Expose the base path to the client code
+  // Expose the base path to the client code (empty for root domain / Vercel / VPS)
   env: {
-    NEXT_PUBLIC_BASE_PATH: isProd ? "/test_link" : "",
+    NEXT_PUBLIC_BASE_PATH: configuredBasePath,
   },
 
-  // Since the app is hosted in a subdirectory in production
-  ...(isProd
+  // Only set basePath / assetPrefix when explicitly deploying under a subdirectory
+  ...(configuredBasePath
     ? {
-        basePath: "/test_link",
-        assetPrefix: "/test_link",
+        basePath: configuredBasePath,
+        assetPrefix: configuredBasePath,
       }
     : {}),
 };
