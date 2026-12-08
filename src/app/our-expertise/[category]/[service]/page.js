@@ -1,9 +1,20 @@
 import services from "@/data/services";
-import { servicePages } from "@/services/servicePages";
+import { portfolioPages, servicePages } from "@/services/servicePages";
 import { notFound, redirect } from "next/navigation";
 import { constructMetadata, SITE_URL } from "@/utils/seo";
 import JsonLd from "@/app/components/seo/JsonLd";
 import { productionDetailPages } from "@/data/productionDetailPages";
+import { productionPortfoliosData } from "@/data/productionPortfolios";
+
+function findPortfolio(service) {
+  const normalized = (service || "").toLowerCase();
+  const matchedKey = Object.keys(productionPortfoliosData).find(
+    (key) => key.toLowerCase() === normalized
+  );
+  return matchedKey
+    ? { slug: matchedKey, data: productionPortfoliosData[matchedKey], loader: portfolioPages[matchedKey] }
+    : null;
+}
 
 export async function generateStaticParams() {
   const params = [];
@@ -15,6 +26,12 @@ export async function generateStaticParams() {
       });
     });
   });
+  Object.keys(productionPortfoliosData).forEach((service) => {
+    params.push({
+      category: "digital-marketing-services",
+      service,
+    });
+  });
   return params;
 }
 
@@ -22,6 +39,20 @@ export async function generateMetadata({ params }) {
   const { category, service } = await params;
   const categoryKey =
     Object.keys(services).find((k) => k.toLowerCase() === category.toLowerCase()) || category;
+
+  if (categoryKey.toLowerCase() === "digital-marketing-services") {
+    const portfolio = findPortfolio(service);
+    if (!portfolio) return {};
+    return constructMetadata({
+      title: portfolio.data.metaTitle || `${portfolio.data.client} Portfolio | Digital Latte`,
+      description:
+        portfolio.data.metaDescription ||
+        portfolio.data.projectSummary?.[0] ||
+        `Explore ${portfolio.data.client} photography and video production portfolio by Digital Latte.`,
+      url: `/our-expertise/digital-marketing-services/${portfolio.slug}`,
+    });
+  }
+
   const categoryData = services[categoryKey];
   const pageData = categoryData?.find((item) => item.slug.toLowerCase() === service.toLowerCase());
 
@@ -52,6 +83,38 @@ export default async function Page({ params }) {
     if (legacyService?.href) redirect(legacyService.href);
     if (Object.hasOwn(productionDetailPages, service)) redirect(`/our-expertise/production/${service}`);
     redirect("/our-expertise/production-services#photography-grid");
+  }
+
+  if (categoryKey.toLowerCase() === "digital-marketing-services") {
+    const portfolio = findPortfolio(service);
+    if (!portfolio?.loader) notFound();
+    const { default: PortfolioComponent } = await portfolio.loader();
+    const portfolioBreadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Our Expertise", item: `${SITE_URL}/what-we-brew` },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Production Services",
+          item: `${SITE_URL}/our-expertise/production-services`,
+        },
+        {
+          "@type": "ListItem",
+          position: 4,
+          name: `${portfolio.data.client} Portfolio`,
+          item: `${SITE_URL}/our-expertise/digital-marketing-services/${portfolio.slug}`,
+        },
+      ],
+    };
+    return (
+      <>
+        <JsonLd data={portfolioBreadcrumbSchema} />
+        <PortfolioComponent />
+      </>
+    );
   }
 
   const categoryData = services[categoryKey];

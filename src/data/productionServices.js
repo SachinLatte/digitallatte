@@ -88,6 +88,44 @@ export const productionVideos = [
   }
 ];
 
+export const productionPortfolioSlides = [
+  {
+    title: "MMF Group",
+    image: "/img/photography/mmf-group-thumb.webp",
+    description:
+      "We executed a multi-location photography and video production project for Manoj Multifoods (MMF Group), a Super Stockist and Integrated Logistics Partner for FMCG and Food Brands.",
+    link: "/our-expertise/digital-marketing-services/mmfgroup-corporate-warehouse-videoshoot"
+  },
+  {
+    title: "Rentio Tea",
+    image: "/img/photography/rentio-tea-thumb.webp",
+    description:
+      "Rentio Tea is a name synonymous with purity, tradition, and an uncompromising love for tea. Digital Latte is proud to present this beautifully crafted video that pays homage to the brand's legacy. Here's to a collaboration that's steeped in excellence.",
+    link: "/our-expertise/digital-marketing-services/rentio-tea-photography-and-videoshoot"
+  },
+  {
+    title: "Patna Pirates",
+    image: "/img/photography/patna-pirates-thumb.webp",
+    description:
+      "Patna Pirates is one of the most successful kabaddi franchise in Pro Kabaddi League. We conceptualised thematic photoshoot & videography to bring out team's pride and the personality of the athletes.",
+    link: "/our-expertise/digital-marketing-services/patna-pirates-photography-and-videoshoot"
+  },
+  {
+    title: "Goldiee Masale",
+    image: "/img/photography/goldiee-group-thumb.webp",
+    description:
+      "A pinch of tradition, a dash of creativity, and a whole lot of passion, this is how Digital Latte captured the magic of Goldiee Masale. Goldiee Masale is more than just spices it's an experience and we're thrilled to be part of its journey!",
+    link: "/our-expertise/digital-marketing-services/goldiee-masale-photography-and-videoshoot"
+  },
+  {
+    title: "J. Hampstead",
+    image: "/img/photography/j-hampsted-thumb2.webp",
+    description:
+      "J. Hampstead stands for style, elegance, and craftsmanship. Digital Latte had the privilege of creating this captivating visual story that celebrates the brand's iconic legacy, from rich textures to contemporary designs.",
+    link: "/our-expertise/digital-marketing-services/j-hampstead-photography-and-videoshoot"
+  }
+];
+
 export const productionFaqs = [
   {
     question: "What photography and video production services does a creative agency provide?",

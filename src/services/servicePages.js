@@ -25,3 +25,11 @@ export const servicePages = {
   AiProductVisualisation: () => import("./AiProductVisualisation"),
   AiAudioProduction: () => import("./AiAudioProduction"),
 };
+
+export const portfolioPages = {
+  "mmfgroup-corporate-warehouse-videoshoot": () => import("./MmfGroupPortfolio"),
+  "rentio-tea-photography-and-videoshoot": () => import("./RentioTeaPortfolio"),
+  "patna-pirates-photography-and-videoshoot": () => import("./PatnaPiratesPortfolio"),
+  "goldiee-masale-photography-and-videoshoot": () => import("./GoldieeMasalePortfolio"),
+  "j-hampstead-photography-and-videoshoot": () => import("./JHampsteadPortfolio"),
+};

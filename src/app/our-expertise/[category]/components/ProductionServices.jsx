@@ -1,13 +1,15 @@
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { LuChevronRight } from "react-icons/lu";
 import ContactSection from "@/app/components/common/ContactSection";
-import { productionCards, productionFaqs, productionIntro, productionVideos } from "@/data/productionServices";
+import { productionCards, productionFaqs, productionIntro, productionPortfolioSlides } from "@/data/productionServices";
 import { getAssetPath } from "@/utils/assetPath";
-import ProductionVideoGallery from "./ProductionVideoGallery";
 import StartProjectModal from "@/app/components/common/StartProjectModal";
 import ProductionBeyondServices from "./ProductionBeyondServices";
 import ProductionFaq from "./ProductionFaq";
+
+const PortfolioColumnCarousel = dynamic(() => import("@/app/components/ui/PortfolioColumnCarousel"));
 
 const container = "w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto";
 const sectionHeading = "font-sans text-[44px] w1281:text-[36px] w769:text-[28px] leading-tight";
@@ -87,7 +89,11 @@ export default function ProductionServices() {
           <h2 id="production-recent-work" className="font-sans text-[42px] w769:text-[30px] text-[#181414] uppercase tracking-[1px] font-light text-center mb-10 select-none">
             <span className="font-medium">RECENT</span> WORK
           </h2>
-          <ProductionVideoGallery items={productionVideos} />
+          <PortfolioColumnCarousel
+            items={productionPortfolioSlides}
+            spaceBetween={20}
+            slideClassName="rounded-xl"
+          />
         </div>
       </section>
 
