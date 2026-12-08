@@ -2,11 +2,10 @@ import { NextResponse } from "next/server";
 import { requireAdminPermission } from "../../../../lib/auth";
 import { connectToDatabase } from "../../../../lib/mongodb";
 import BlogComment from "../../../../models/BlogComment";
-import { DUMMY_COMMENTS } from "../../../../data/dummyLeads";
 
-if (!global._fallbackComments) {
-  global._fallbackComments = [...DUMMY_COMMENTS];
-}
+global._fallbackComments = (global._fallbackComments || []).filter(
+  (item) => !String(item._id || "").startsWith("lead_")
+);
 
 export async function GET(req) {
   try {
@@ -26,10 +25,6 @@ export async function GET(req) {
 
     try {
       await connectToDatabase();
-      const count = await BlogComment.countDocuments();
-      if (count === 0) {
-        await BlogComment.insertMany(DUMMY_COMMENTS);
-      }
 
       const query = {};
       if (status && status !== "All") {

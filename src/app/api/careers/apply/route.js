@@ -109,8 +109,7 @@ export async function POST(req) {
   if (!isGeneral && !photo.data) return failure("Upload a JPG photo for this application.");
 
   const cleanContact = contact.replace(/\D/g, "");
-  const submissionData = {
-    _id: `career_${Date.now()}`,
+  const submissionPayload = {
     name,
     email,
     contact: cleanContact,
@@ -121,20 +120,26 @@ export async function POST(req) {
     resumeName: resume.name || "resume.pdf",
     resumeData: resume.data,
     status: "New",
-    createdAt: new Date().toISOString(),
   };
 
+  let savedCareer = null;
   try {
     await connectToDatabase();
-    await CareerSubmission.create(submissionData);
+    savedCareer = await CareerSubmission.create(submissionPayload);
   } catch (error) {
     console.warn("[Career Application] DB save fallback to memory:", error.message || error.name);
   }
 
-  if (!global._fallbackCareers) {
-    global._fallbackCareers = [];
+  if (!savedCareer) {
+    if (!global._fallbackCareers) {
+      global._fallbackCareers = [];
+    }
+    global._fallbackCareers.unshift({
+      _id: `career_${Date.now()}`,
+      ...submissionPayload,
+      createdAt: new Date().toISOString(),
+    });
   }
-  global._fallbackCareers.unshift(submissionData);
 
   after(async () => {
     // 1. Auto-reply to candidate

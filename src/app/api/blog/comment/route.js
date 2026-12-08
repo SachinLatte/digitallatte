@@ -1,12 +1,11 @@
 import { NextResponse } from "next/server";
 import { connectToDatabase } from "../../../../lib/mongodb";
 import BlogComment from "../../../../models/BlogComment";
-import { DUMMY_COMMENTS } from "../../../../data/dummyLeads";
 import { sendBlogCommentAdminNotification } from "../../../../lib/email";
 
-if (!global._fallbackComments) {
-  global._fallbackComments = [...DUMMY_COMMENTS];
-}
+global._fallbackComments = (global._fallbackComments || []).filter(
+  (item) => !String(item._id || "").startsWith("lead_")
+);
 
 export async function POST(req) {
   try {
@@ -23,25 +22,35 @@ export async function POST(req) {
       return NextResponse.json({ success: false, message: "Comment text is required" }, { status: 400 });
     }
 
-    const newCommentData = {
-      _id: `comment_${Date.now()}`,
+    const commentPayload = {
       name: name.trim(),
       email: trimmedEmail,
       comment: comment.trim(),
       blogSlug: blogSlug || "general",
       blogTitle: blogTitle || "Blog Post",
-      createdAt: new Date().toISOString(),
     };
 
+    let savedComment = null;
     try {
       await connectToDatabase();
-      await BlogComment.create(newCommentData);
+      savedComment = await BlogComment.create(commentPayload);
     } catch {
       // Fallback
     }
 
-    if (!global._fallbackComments) global._fallbackComments = [...DUMMY_COMMENTS];
-    global._fallbackComments.unshift(newCommentData);
+    const newCommentData = savedComment
+      ? savedComment.toObject()
+      : {
+          _id: `comment_${Date.now()}`,
+          ...commentPayload,
+          status: "Pending",
+          createdAt: new Date().toISOString(),
+        };
+
+    if (!savedComment) {
+      if (!global._fallbackComments) global._fallbackComments = [];
+      global._fallbackComments.unshift(newCommentData);
+    }
 
     // Notify Digital Latte (ideas@digitallatte.in) about the new blog comment
     sendBlogCommentAdminNotification(newCommentData).catch((err) => {
@@ -79,7 +88,7 @@ export async function GET(req) {
     }
 
     if (!comments || comments.length === 0) {
-      const all = global._fallbackComments || DUMMY_COMMENTS;
+      const all = global._fallbackComments || [];
       comments = all.filter((c) => !blogSlug || c.blogSlug === blogSlug);
     }
 

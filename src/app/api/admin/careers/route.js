@@ -2,13 +2,10 @@ import { NextResponse } from "next/server";
 import { requireAdminPermission } from "../../../../lib/auth";
 import { connectToDatabase } from "../../../../lib/mongodb";
 import CareerSubmission from "../../../../models/CareerSubmission";
-import { DUMMY_CAREERS, DUMMY_RESUMES } from "../../../../data/dummyLeads";
 
-const ALL_SEED_CAREERS = [...DUMMY_CAREERS, ...DUMMY_RESUMES];
-
-if (!global._fallbackCareers) {
-  global._fallbackCareers = [...ALL_SEED_CAREERS];
-}
+global._fallbackCareers = (global._fallbackCareers || []).filter(
+  (item) => !String(item._id || "").startsWith("lead_")
+);
 
 export async function GET(req) {
   try {
@@ -29,10 +26,6 @@ export async function GET(req) {
 
     try {
       await connectToDatabase();
-      const count = await CareerSubmission.countDocuments();
-      if (count === 0) {
-        await CareerSubmission.insertMany(ALL_SEED_CAREERS);
-      }
 
       const query = {};
       if (status && status !== "All") {
@@ -132,7 +125,7 @@ export async function PATCH(req) {
     }
 
     if (!global._fallbackCareers) {
-      global._fallbackCareers = [...ALL_SEED_CAREERS];
+      global._fallbackCareers = [];
     }
 
     const idx = global._fallbackCareers.findIndex((c) => c._id === id);

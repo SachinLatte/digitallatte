@@ -1,12 +1,11 @@
 import { NextResponse } from "next/server.js";
 import { connectToDatabase } from "../../../lib/mongodb.js";
 import ContactSubmission from "../../../models/ContactSubmission.js";
-import { DUMMY_CONTACTS } from "../../../data/dummyLeads.js";
 import { sendContactAutoReply, sendContactAdminNotification } from "../../../lib/email.js";
 
-if (!global._fallbackContacts) {
-  global._fallbackContacts = [...DUMMY_CONTACTS];
-}
+global._fallbackContacts = (global._fallbackContacts || []).filter(
+  (item) => !String(item._id || "").startsWith("lead_")
+);
 
 export async function POST(req) {
   try {
@@ -43,28 +42,37 @@ export async function POST(req) {
       return NextResponse.json({ success: false, message: "Message is required" }, { status: 400 });
     }
 
-    const contactData = {
-      _id: `contact_${Date.now()}`,
+    const contactPayload = {
       name: name.trim(),
       contact: cleanContact,
       email: trimmedEmail,
       message: message.trim(),
       sourcePage: sourcePage || "Contact Us",
       status: "New",
-      createdAt: new Date().toISOString(),
     };
 
+    let savedContact = null;
     try {
       await connectToDatabase();
-      await ContactSubmission.create(contactData);
+      savedContact = await ContactSubmission.create(contactPayload);
     } catch {
       // Fallback
     }
 
-    if (!global._fallbackContacts) {
-      global._fallbackContacts = [...DUMMY_CONTACTS];
+    const contactData = savedContact
+      ? savedContact.toObject()
+      : {
+          _id: `contact_${Date.now()}`,
+          ...contactPayload,
+          createdAt: new Date().toISOString(),
+        };
+
+    if (!savedContact) {
+      if (!global._fallbackContacts) {
+        global._fallbackContacts = [];
+      }
+      global._fallbackContacts.unshift(contactData);
     }
-    global._fallbackContacts.unshift(contactData);
 
     // Dispatch auto-reply email to submitter
     sendContactAutoReply(contactData.name, contactData.email).catch((err) => {

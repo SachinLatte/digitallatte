@@ -4,12 +4,6 @@ import { connectToDatabase } from "../../../../lib/mongodb";
 import ContactSubmission from "../../../../models/ContactSubmission";
 import CareerSubmission from "../../../../models/CareerSubmission";
 import BlogComment from "../../../../models/BlogComment";
-import {
-  DUMMY_CONTACTS,
-  DUMMY_CAREERS,
-  DUMMY_RESUMES,
-  DUMMY_COMMENTS,
-} from "../../../../data/dummyLeads";
 
 export async function GET() {
   try {
@@ -74,11 +68,17 @@ export async function GET() {
     }
 
     if (!isDb) {
-      const contacts = global._fallbackContacts || DUMMY_CONTACTS;
-      const allSubmissions = global._fallbackCareers || [...DUMMY_CAREERS, ...DUMMY_RESUMES];
+      const contacts = (global._fallbackContacts || []).filter(
+        (item) => !String(item._id || "").startsWith("lead_")
+      );
+      const allSubmissions = (global._fallbackCareers || []).filter(
+        (item) => !String(item._id || "").startsWith("lead_")
+      );
       const careers = allSubmissions.filter((c) => c.jobId !== "0");
       const resumes = allSubmissions.filter((c) => c.jobId === "0");
-      const comments = global._fallbackComments || DUMMY_COMMENTS;
+      const comments = (global._fallbackComments || []).filter(
+        (item) => !String(item._id || "").startsWith("lead_")
+      );
 
       const newContacts = contacts.filter((c) => c.status === "New").length;
       const newCareers = careers.filter((c) => c.status === "New").length;
