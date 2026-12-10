@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { connectToDatabase } from "../../../../lib/mongodb";
 import BlogComment from "../../../../models/BlogComment";
 import { sendBlogCommentAdminNotification } from "../../../../lib/email";
@@ -52,9 +52,13 @@ export async function POST(req) {
       global._fallbackComments.unshift(newCommentData);
     }
 
-    // Notify Digital Latte (ideas@digitallatte.in) about the new blog comment
-    sendBlogCommentAdminNotification(newCommentData).catch((err) => {
-      console.error("[Blog Comment Admin Notification Error]:", err.message);
+    after(async () => {
+      // Notify Digital Latte (ideas@digitallatte.in) about the new blog comment
+      try {
+        await sendBlogCommentAdminNotification(newCommentData);
+      } catch (err) {
+        console.error("[Blog Comment Admin Notification Error]:", err?.code || err?.message || err);
+      }
     });
 
     return NextResponse.json(
