@@ -24,7 +24,7 @@ export default function MegaMenu({ closeMenu, megaMenuGroups = DEFAULT_MEGA_MENU
       : "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5";
 
   return (
-    <div className="fixed top-[69px] w1101:top-[55px] right-0 w-full md:w-[94%] lg:w-[96%] xl:w-[100%] bg-[#16110f] border-t border-neutral-900/60 z-50 py-10 px-8 md:pr-12 md:pl-20 xl:pr-24 xl:pl-32 flex shadow-2xl">
+    <div className="fixed top-[69px] w1101:top-[55px] right-0 w-full md:w-[94%] lg:w-[96%] xl:w-[100%] bg-[#221f1f] border-t border-neutral-900/60 z-50 py-10 px-8 md:pr-12 md:pl-20 xl:pr-24 xl:pl-32 flex shadow-2xl">
       <div className={`w-full grid ${gridColsClass} gap-6 xl:gap-8 text-left`}>
         {visibleGroups.map((group) => {
           const isCategoryActive = normalizedPath === group.href;
