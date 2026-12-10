@@ -148,17 +148,17 @@ export default function LogoDesing() {
           <div className="font-libre text-[#16110f] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 font-light mx-auto text-justify md:text-center">
             <p>
               Your Logo is a representational symbol of who or what you are. It
-              is one of the most essential branding elements. It's the face
-              of your company and distinctly communicates the company's persona
-              to your customers. It's also more often than not, your
-              customer's first impression of you and is how your customers
+              is one of the most essential branding elements. It&apos;s the face
+              of your company and distinctly communicates the company&apos;s persona
+              to your customers. It&apos;s also more often than not, your
+              customer&apos;s first impression of you and is how your customers
               recognise you.
             </p>
             <p>
               Designing an effective logo is not a quick or easy process. It
               requires research to ensure the final logo design delivers the
               right message. We ensure that your logo is timeless and has a
-              unique concept that is striking and conveys your brand's values
+              unique concept that is striking and conveys your brand&apos;s values
               and personality.
             </p>
             <p>

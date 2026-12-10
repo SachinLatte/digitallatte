@@ -174,7 +174,7 @@ export default function SocialMediaMarketing() {
       <section className="w-full bg-white py-20 select-none">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-4 flex flex-col text-center">
           <h2 className="font-sans text-[36px] w769:text-[24px] text-[#16110f] tracking-normal mb-8 leading-snug font-medium">
-            Don't just connect with people. Connect with the right people.
+            Don&apos;t just connect with people. Connect with the right people.
           </h2>
           <div className="font-libre text-[#16110f] text-[16px] w769:text-[14px] leading-[1.8] flex flex-col gap-6 font-light mx-auto">
             <p>
@@ -216,10 +216,10 @@ export default function SocialMediaMarketing() {
           <p className="font-sans text-[35px] w1281:text-[24px] w769:text-[18px] leading-relaxed tracking-wide text-gray-300 uppercase">
             <span className="font-sans font-bold text-white">Social media</span>{" "}
             <span className="text-[#ff9000] font-sans font-bold">
-              isn't just a marketing tool,
+              isn&apos;t just a marketing tool,
             </span>{" "}
-            It's a <br />
-            conversation. - and it's{" "}
+            It&apos;s a <br />
+            conversation. - and it&apos;s{" "}
             <span className="text-[#ff9000] font-sans font-bold">
               happening with or without you.
             </span>

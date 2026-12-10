@@ -91,7 +91,7 @@ export default function Page() {
                 Digital Latte is a Founded in 2011 full-service creative digital agency based in Mumbai, India. With core expertise in Digital, Design & Development, we brew fresh ideas for ambitious startups as well as multinational companies companies across India, the US, the Middle East and the UK
               </p>
               <p className="mb-6">
-                We emerged from our love for a good cuppa coffee and everything digital. Ever since we've made sure to never run out of coffee or fresh ideas.
+                We emerged from our love for a good cuppa coffee and everything digital. Ever since we&apos;ve made sure to never run out of coffee or fresh ideas.
               </p>
               <p className="mb-6">
                 A team of creative young souls who are passionate about their work and fuelled by our drive to come up with extraordinary ideas, we innovate to brew beyond the ordinary and have the courage to execute these innovative ideas. We create engaging content, use consumer insights to connect with your customers, build your brand & drive commerce.

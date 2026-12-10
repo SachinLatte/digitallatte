@@ -5,6 +5,7 @@ import { getCaseStudyBySlug, getCaseStudies } from "@/lib/caseStudies";
 import { constructMetadata, SITE_URL } from "@/utils/seo";
 import JsonLd from "@/app/components/seo/JsonLd";
 
+export const dynamic = "force-dynamic";
 export const dynamicParams = true;
 
 export async function generateStaticParams() {

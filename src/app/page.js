@@ -66,7 +66,7 @@ export default function Home() {
                 <Link href="/" className="text-white underline decoration-[#e07f2a] underline-offset-4 hover:text-[#e07f2a] transition-colors duration-300">Digital Latte</Link> is a full-service <Link href="/" className="text-white underline decoration-[#e07f2a] underline-offset-4 hover:text-[#e07f2a] transition-colors duration-300">creative digital agency </Link>  with expertise across Digital, Design, Development, AI Excellence and Production. We emerged from our love for a good cuppa coffee and everything digital. Ever since, we&apos;ve made sure to never run out of coffee or fresh ideas.
               </p>
               <p className="text-[#ffffff] font-libre text-[14px] sm:text-[15px] md:text-[16px] leading-[1.8] text-left sm:text-justify max-w-xl mb-6 md:mb-8 font-light">
-                We're a team of curious, creative minds, passionate about what we do and driven by the desire to brew ideas that go beyond the ordinary.
+                We&apos;re a team of curious, creative minds, passionate about what we do and driven by the desire to brew ideas that go beyond the ordinary.
               </p>
               <Link
                 href="/who-we-are"
@@ -195,7 +195,7 @@ export default function Home() {
                 <span className="font-extrabold">Top</span> Brands
               </h2>
               <p className="text-neutral-400 font-sans mt-8 text-sm sm:text-base leading-relaxed tracking-[0.5px] max-w-5xl mx-auto font-medium">
-                Here's a look at the clients we've worked with. If you'd like to work with the best digital agency too, we'd love to hear from you. Drop us a line and we'll look forward to brewing something fresh for you!
+                Here&apos;s a look at the clients we&apos;ve worked with. If you&apos;d like to work with the best digital agency too, we&apos;d love to hear from you. Drop us a line and we&apos;ll look forward to brewing something fresh for you!
               </p>
             </div>
             <HomeTopBrands initialClients={clients} />

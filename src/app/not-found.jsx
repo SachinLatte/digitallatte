@@ -38,7 +38,7 @@ export default function NotFound() {
 
         {/* Subtitle */}
         <h4 className="font-sans text-[18px] sm:text-[22px] lg:text-[25px] font-semibold text-[#16110f] uppercase mt-3 md:mt-2 tracking-wide">
-          Looks like the brew isn't strong enough here
+          Looks like the brew isn&apos;t strong enough here
         </h4>
 
         {/* Call to Action with Brew Logo */}
@@ -55,7 +55,7 @@ export default function NotFound() {
           </div>
 
           <p className="font-sans text-[20px] sm:text-[24px] lg:text-[32px] text-[#16110f] uppercase leading-snug font-semibold">
-            Let's find you a <br className="hidden md:block" />
+            Let&apos;s find you a <br className="hidden md:block" />
             <span className="font-bold">
               perfect brew{" "}
               <Link 

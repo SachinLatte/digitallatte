@@ -145,7 +145,7 @@ export default function PrintDesigns() {
       <section className="w-full bg-white py-20 select-none">
         <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto px-4 flex flex-col text-center">
           <h2 className="font-sans text-[36px] w769:text-[24px] text-[#16110f] tracking-normal mb-8 leading-snug font-medium">
-            <span>Don't just design for brands.</span>
+            <span>Don&apos;t just design for brands.</span>
             <br className="hidden sm:inline" />
             <span> Design for the people who interact with them.</span>
           </h2>

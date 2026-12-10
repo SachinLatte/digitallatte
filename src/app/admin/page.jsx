@@ -34,14 +34,18 @@ export default function AdminDashboardOverview() {
   });
   const [loading, setLoading] = useState(true);
 
+  const loadStats = async () => {
+    const res = await fetch(getAssetPath("/api/admin/stats/"));
+    const json = await res.json();
+    if (json.success) {
+      setData(json);
+    }
+  };
+
   const fetchStats = async () => {
     setLoading(true);
     try {
-      const res = await fetch(getAssetPath("/api/admin/stats/"));
-      const json = await res.json();
-      if (json.success) {
-        setData(json);
-      }
+      await loadStats();
     } catch (e) {
       console.error(e);
     } finally {
@@ -50,7 +54,23 @@ export default function AdminDashboardOverview() {
   };
 
   useEffect(() => {
-    fetchStats();
+    let active = true;
+    fetch(getAssetPath("/api/admin/stats/"))
+      .then((res) => res.json())
+      .then((json) => {
+        if (active && json.success) {
+          setData(json);
+        }
+      })
+      .catch((e) => {
+        console.error(e);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (

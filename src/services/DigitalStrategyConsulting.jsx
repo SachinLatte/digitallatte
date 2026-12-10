@@ -135,7 +135,7 @@ export default function DigitalStrategyConsulting() {
             </p>
             <p>
               In the past, Marketing was simple with a limited set of
-              activities. But it's a different ball game today. Competition is
+              activities. But it&apos;s a different ball game today. Competition is
               rife, advertising costs are high, new social media platforms are
               blooming every year &amp; customers are dispersed, distracted and
               sceptical.

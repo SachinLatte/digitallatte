@@ -47,7 +47,7 @@ export default function CareersPage() {
               <strong className="font-bold">BReW Fresh Ideas</strong> <br /> With US!
             </h1>
             <p className="text-[22px] w1440:text-[18px] w1025:text-[16px] w480:text-[14px] text-[#222222] font-light leading-[1.65] mt-6 w480:mt-3">
-              We're brewing fresh ideas every day to create something that goes beyond the ordinary. Whether it's building beautiful websites, intuitive apps or engaging social media campaigns, there's plenty to sink your teeth into.
+              We&apos;re brewing fresh ideas every day to create something that goes beyond the ordinary. Whether it&apos;s building beautiful websites, intuitive apps or engaging social media campaigns, there&apos;s plenty to sink your teeth into.
             </p>
           </div>
         </div>
@@ -80,7 +80,7 @@ export default function CareersPage() {
 
           <div className="mt-16 w769:mt-12 text-center max-w-2xl mx-auto">
             <h4 className="text-[22px] w769:text-[18px] w480:text-[16px] font-bold text-[#16110f] tracking-wider mb-2 select-none">
-              Didn't find a role that interests you?
+              Didn&apos;t find a role that interests you?
             </h4>
             <p className="text-[16px] w480:text-[14px] font-libre font-light text-neutral-600">
               Submit your resume{" "}
@@ -90,7 +90,7 @@ export default function CareersPage() {
               >
                 here
               </Link>{" "}
-              & Let's find the right opportunity for you.
+              & Let&apos;s find the right opportunity for you.
             </p>
           </div>
         </div>

@@ -5,17 +5,15 @@ import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 import { otherCaseStudies } from "../../../data/caseStudiesBrandingData";
 
 // Import Swiper styles
 import "swiper/css";
-import "swiper/css/navigation";
 
 export default function OtherCaseStudiesCarousel({ currentSlug = "" }) {
-  const prevRef = useRef(null);
-  const nextRef = useRef(null);
+  const swiperRef = useRef(null);
 
   // Filter out current case study
   const list = otherCaseStudies.filter(
@@ -35,7 +33,8 @@ export default function OtherCaseStudiesCarousel({ currentSlug = "" }) {
         <div className="relative w-full px-2 sm:px-8">
           {/* Left Arrow Button */}
           <button
-            ref={prevRef}
+            type="button"
+            onClick={() => swiperRef.current?.slidePrev()}
             aria-label="Previous case study"
             className="absolute left-[-20px] sm:left-[-15px] top-1/2 -translate-y-1/2 z-30 text-neutral-400 hover:text-neutral-800 transition-colors p-2 cursor-pointer"
           >
@@ -44,7 +43,8 @@ export default function OtherCaseStudiesCarousel({ currentSlug = "" }) {
 
           {/* Right Arrow Button */}
           <button
-            ref={nextRef}
+            type="button"
+            onClick={() => swiperRef.current?.slideNext()}
             aria-label="Next case study"
             className="absolute right-[-20px] sm:right-[-15px] top-1/2 -translate-y-1/2 z-30 text-neutral-400 hover:text-neutral-800 transition-colors p-2 cursor-pointer"
           >
@@ -52,17 +52,12 @@ export default function OtherCaseStudiesCarousel({ currentSlug = "" }) {
           </button>
 
           <Swiper
-            modules={[Autoplay, Navigation]}
+            modules={[Autoplay]}
             slidesPerView={1.2}
             spaceBetween={20}
             loop={true}
-            navigation={{
-              prevEl: prevRef.current,
-              nextEl: nextRef.current
-            }}
             onBeforeInit={(swiper) => {
-              swiper.params.navigation.prevEl = prevRef.current;
-              swiper.params.navigation.nextEl = nextRef.current;
+              swiperRef.current = swiper;
             }}
             autoplay={{
               delay: 4500,

@@ -131,8 +131,8 @@ export default function DigitalDesigns() {
               Be it Emailers, Infographics, Website Banners, Newsletters, Mobile
               App Designs or any other Digital Designs, we don&apos;t just
               create stunning visuals that help you to stand out, we create
-              holistic identities. We're constantly evolving and adapting not
-              only because business and design don't stand still but also
+              holistic identities. We&apos;re constantly evolving and adapting not
+              only because business and design don&apos;t stand still but also
               because we love to brew fresh ideas.
             </p>
             <p>

@@ -77,24 +77,28 @@ export default function AdminClientelePage() {
   };
 
   // Fetch all clientele data
+  const applyClienteleData = (data) => {
+    if (data.success) {
+      setCategories(data.categories || []);
+      setClients(data.clients || []);
+      setStats(
+        data.stats || {
+          totalClients: (data.clients || []).length,
+          totalCategories: (data.categories || []).length,
+          homepageClientsCount: (data.clients || []).filter((c) => c.showOnHome).length,
+        }
+      );
+    } else {
+      showToast(data.message || "Failed to load clientele data", "error");
+    }
+  };
+
   const fetchData = async () => {
     setLoading(true);
     try {
       const res = await fetch(getAssetPath("/api/admin/clientele/"));
       const data = await res.json();
-      if (data.success) {
-        setCategories(data.categories || []);
-        setClients(data.clients || []);
-        setStats(
-          data.stats || {
-            totalClients: (data.clients || []).length,
-            totalCategories: (data.categories || []).length,
-            homepageClientsCount: (data.clients || []).filter((c) => c.showOnHome).length,
-          }
-        );
-      } else {
-        showToast(data.message || "Failed to load clientele data", "error");
-      }
+      applyClienteleData(data);
     } catch (err) {
       console.error("Error loading clientele data:", err);
       showToast("Error connecting to server", "error");
@@ -104,7 +108,35 @@ export default function AdminClientelePage() {
   };
 
   useEffect(() => {
-    fetchData();
+    let active = true;
+    fetch(getAssetPath("/api/admin/clientele/"))
+      .then((res) => res.json())
+      .then((data) => {
+        if (!active) return;
+        if (data.success) {
+          setCategories(data.categories || []);
+          setClients(data.clients || []);
+          setStats(
+            data.stats || {
+              totalClients: (data.clients || []).length,
+              totalCategories: (data.categories || []).length,
+              homepageClientsCount: (data.clients || []).filter((c) => c.showOnHome).length,
+            }
+          );
+        } else {
+          showToast(data.message || "Failed to load clientele data", "error");
+        }
+      })
+      .catch((err) => {
+        console.error("Error loading clientele data:", err);
+        if (active) showToast("Error connecting to server", "error");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Upload logo helper
@@ -1048,7 +1080,7 @@ export default function AdminClientelePage() {
                   <div>
                     <span className="text-xs font-bold text-white flex items-center gap-1.5">
                       <FaStar className="text-amber-400 text-xs" />
-                      <span>Feature on Homepage "Top Brands" Section</span>
+                      <span>Feature on Homepage &quot;Top Brands&quot; Section</span>
                     </span>
                     <p className="text-[11px] text-gray-400 mt-0.5">
                       Check this to display this brand logo in the marquee / showcase on the homepage.

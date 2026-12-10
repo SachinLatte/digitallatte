@@ -14,14 +14,14 @@ function AnimatedCounter({ end, duration = 1800, isVisible }) {
   useEffect(() => {
     let animationFrameId;
     if (!isVisible) {
-      setCount(0);
-      return;
+      animationFrameId = requestAnimationFrame(() => setCount(0));
+      return () => cancelAnimationFrame(animationFrameId);
     }
 
     const target = typeof end === "string" ? parseInt(end.replace(/[^0-9]/g, ""), 10) : Number(end);
     if (isNaN(target) || target === 0) {
-      setCount(end);
-      return;
+      animationFrameId = requestAnimationFrame(() => setCount(end));
+      return () => cancelAnimationFrame(animationFrameId);
     }
 
     const startTime = performance.now();

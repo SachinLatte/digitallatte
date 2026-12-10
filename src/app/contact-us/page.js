@@ -78,7 +78,7 @@ export default function ContactUsPage() {
                 <strong className="font-bold">Say</strong> Hello
               </h1>
               <p className="text-[22px] w1440:text-[18px] w1025:text-[16px] w480:text-[14px] text-[#222222] font-light leading-[1.65] mt-6 w480:mt-3 w769:max-w-none">
-                Tell us about your business goals. Let's see what we can create together. Be it Social Media Marketing, Website Development,  Search Engine Optimization, or Digital Design Services,  there's always a fresh idea brewing.
+                Tell us about your business goals. Let&apos;s see what we can create together. Be it Social Media Marketing, Website Development,  Search Engine Optimization, or Digital Design Services,  there&apos;s always a fresh idea brewing.
               </p>
             </div>
           </div>

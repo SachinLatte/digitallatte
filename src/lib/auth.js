@@ -6,13 +6,21 @@ import { connectToDatabase } from "./mongodb";
 import AdminUser from "../models/AdminUser";
 import { hasPermission } from "./adminRoles";
 
-const JWT_SECRET = process.env.JWT_SECRET || "digitallatte_super_secret_jwt_key_2026_secure";
+const IS_PRODUCTION = process.env.NODE_ENV === "production";
 const COOKIE_NAME = "admin_token";
 
-export const DEFAULT_ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "ideas@digitallatte.in").trim().toLowerCase();
-export const DEFAULT_ADMIN_PASS = "Iamdagad@365";
+function getJwtSecret() {
+  const secret = (process.env.JWT_SECRET || "").trim();
+  if (secret) return secret;
+  if (!IS_PRODUCTION) return "digitallatte_dev_jwt_secret";
+  throw new Error("JWT_SECRET environment variable must be set in production.");
+}
 
-// Global fallback state for offline / initial development mode
+export const DEFAULT_ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "ideas@digitallatte.in").trim().toLowerCase();
+export const DEFAULT_ADMIN_PASS =
+  (process.env.ADMIN_INITIAL_PASSWORD || "").trim() || (IS_PRODUCTION ? "" : "Iamdagad@365");
+
+// Global fallback state for offline / initial development mode only
 if (!global._fallbackAdminPass) {
   global._fallbackAdminPass = DEFAULT_ADMIN_PASS;
 }
@@ -20,19 +28,21 @@ if (!global._fallbackResetTokens) {
   global._fallbackResetTokens = new Map();
 }
 if (!global._fallbackAdminUsers) {
-  global._fallbackAdminUsers = [
-    {
-      _id: "admin_master",
-      name: "Master Account",
-      email: DEFAULT_ADMIN_EMAIL,
-      password: DEFAULT_ADMIN_PASS,
-      role: "superadmin",
-      status: "active",
-      invitedBy: "system",
-      createdAt: new Date().toISOString(),
-      lastLoginAt: null,
-    },
-  ];
+  global._fallbackAdminUsers = IS_PRODUCTION
+    ? []
+    : [
+        {
+          _id: "admin_master",
+          name: "Master Account",
+          email: DEFAULT_ADMIN_EMAIL,
+          password: DEFAULT_ADMIN_PASS,
+          role: "superadmin",
+          status: "active",
+          invitedBy: "system",
+          createdAt: new Date().toISOString(),
+          lastLoginAt: null,
+        },
+      ];
 }
 
 export function getFallbackAdminUsers() {
@@ -89,13 +99,13 @@ export function deleteFallbackResetToken(token) {
 
 // Sign a JWT token
 export function signToken(payload) {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: "7d" });
+  return jwt.sign(payload, getJwtSecret(), { expiresIn: "7d" });
 }
 
 // Verify a JWT token
 export function verifyToken(token) {
   try {
-    return jwt.verify(token, JWT_SECRET);
+    return jwt.verify(token, getJwtSecret());
   } catch {
     return null;
   }
@@ -128,6 +138,10 @@ export async function ensureDefaultAdmin() {
     const count = await AdminUser.countDocuments();
     if (count === 0) {
       const currentPass = getFallbackPassword(DEFAULT_ADMIN_EMAIL);
+      if (!currentPass) {
+        console.warn("[Auth] No admin users in DB and ADMIN_INITIAL_PASSWORD is not set.");
+        return;
+      }
       const hashedPassword = await hashPassword(currentPass);
       await AdminUser.create({
         name: "Master Account",

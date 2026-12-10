@@ -152,7 +152,7 @@ export default function BrandIdentity() {
               and consistency.
             </p>
             <p>
-              Whether you're looking to create a new brand, or rejuvenating an
+              Whether you&apos;re looking to create a new brand, or rejuvenating an
               existing one, connect with us to see what we can do for you.
             </p>
           </div>

@@ -50,7 +50,7 @@ export default function ContactSection({
           {/* Left Box */}
           <div className="flex flex-col justify-start w-full">
             <h4 className="font-libre text-white lg:text-[75px] font-semibold w1470:text-[60px] font-black capitalize tracking-[2px] leading-[102px] w1536:leading-[80px] mb-8 text-left">
-              Let's Talk <br />
+              Let&apos;s Talk <br />
               <span
                 className={`text-white transition-opacity duration-300 block ${visible ? "opacity-100" : "opacity-0"}`}
               >
@@ -59,7 +59,7 @@ export default function ContactSection({
             </h4>
 
             <h5 className="text-white text-[20px] w1367:text-[18px] font-normal tracking-[1px] mb-10 text-left">
-              Let's discuss your project at{" "}
+              Let&apos;s discuss your project at{" "}
               <a
                 href="mailto:ideas@digitallatte.in"
                 className="text-[#ff9000] hover:underline font-semibold transition-colors duration-300"

@@ -3,6 +3,8 @@ import BlogGrid from "@/app/components/blog/BlogGrid";
 import { getBlogPosts } from "@/lib/blogs";
 import { constructMetadata } from "@/utils/seo";
 
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
   return [
     { page: "1" },

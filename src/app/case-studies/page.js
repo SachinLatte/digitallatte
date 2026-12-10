@@ -8,6 +8,8 @@ import ContactSection from '../components/common/ContactSection';
 import { constructMetadata } from "../../utils/seo";
 import { getCaseStudies } from "@/lib/caseStudies";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = constructMetadata({
   title: "Digital Marketing | Social Media | Case Studies | India",
   description:
