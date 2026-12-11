@@ -45,7 +45,7 @@ export default function HomeCaseStudies({ items = [] }) {
                   >
                     {/* Title (matches existing site h4/h3 card typography) */}
                     <h3
-                      className={`font-sans text-[22px] font-medium leading-[30px] capitalize transition-colors duration-300 text-[#16110f]`}
+                      className={`font-sans text-[22px] font-semibold leading-[30px] capitalize transition-colors duration-300 text-[#16110f]`}
                     >
                       {study.title}
                     </h3>

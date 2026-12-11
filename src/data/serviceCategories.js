@@ -218,7 +218,7 @@ export const serviceCategories = [
         ],
         col2: [
           { title: "Mobile Apps & Websites", slug: "mobile-applications" },
-          { title: "Ecommerce Solutions", slug: "ecommerce-solutions" },
+          { title: "E-Commerce Solutions", slug: "ecommerce-solutions" },
         ],
       },
     ],
@@ -294,7 +294,7 @@ export const serviceCategories = [
         ],
         col2: [
           { title: "Website Maintenance & Security", slug: "website-maintenance" },
-          { title: "Ecommerce Solutions", slug: "ecommerce-solutions" },
+          { title: "E-Commerce Solutions", slug: "ecommerce-solutions" },
         ],
       },
       {
@@ -325,7 +325,7 @@ export const serviceCategories = [
         ],
         col2: [
           { title: "Influencer Campaigns", slug: "influencer-marketing" },
-          { title: "Ecommerce Solutions", slug: "ecommerce-solutions" },
+          { title: "E-Commerce Solutions", slug: "ecommerce-solutions" },
         ],
       },
     ],
@@ -379,8 +379,8 @@ export const serviceCategories = [
         metaDescription: "Get the best website maintenance, monitoring and support service in Mumbai, India. We are full-service creative Digital Marketing Agency.",
       },
       {
-        slug: "ecommerce-solutions-dev",
-        title: "Ecommerce Solutions",
+        slug: "ecommerce-solutions",
+        title: "E-Commerce Solutions",
         description: "We offer eCommerce design & development solutions to optimize user experience, sales &overall experience of your eCommerce website & Mobile Apps.",
         metaTitle: "Ecommerce Design Development Solutions | Website Development",
         metaDescription: "We offer eCommerce design & development solutions to optimize user experience, sales & overall experience of your eCommerce website & Mobile Apps.",
@@ -536,7 +536,7 @@ export const serviceCategories = [
         ],
         col2: [
           { title: "Website Maintenance & Security", slug: "website-maintenance" },
-          { title: "Ecommerce Solutions", slug: "ecommerce-solutions" },
+          { title: "E-Commerce Solutions", slug: "ecommerce-solutions" },
         ],
       },
     ],

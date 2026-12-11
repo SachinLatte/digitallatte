@@ -4,8 +4,8 @@ const MEGA_MENU_TITLES = {
   "digital-services": "DIGITAL",
   "design-services": "DESIGN",
   "web-development-services": "DEVELOPMENT",
-  "production-services": "PRODUCTION",
   "ai-excellence": "AI EXCELLENCE",
+  "production-services": "PRODUCTION",
 };
 
 export const DEFAULT_HEADER_LINKS = [
@@ -20,15 +20,15 @@ export const DEFAULT_HEADER_LINKS = [
   { id: "nav-contact", name: "contact us", href: "/contact-us", visible: true, hasDropdown: false, newTab: false },
 ];
 
-export const DEFAULT_MEGA_MENU_GROUPS = Object.entries(services)
-  .filter(([category]) => MEGA_MENU_TITLES[category])
-  .map(([category, items]) => ({
+export const DEFAULT_MEGA_MENU_GROUPS = Object.entries(MEGA_MENU_TITLES)
+  .filter(([category]) => Array.isArray(services[category]))
+  .map(([category, title]) => ({
     id: `group-${category}`,
     category,
-    title: MEGA_MENU_TITLES[category],
+    title,
     href: `/our-expertise/${category}`,
     visible: true,
-    items: items.map((service) => ({
+    items: services[category].map((service) => ({
       id: `item-${category}-${service.slug}`,
       title: service.title,
       href: service.href ?? `/our-expertise/${category}/${service.slug}`,

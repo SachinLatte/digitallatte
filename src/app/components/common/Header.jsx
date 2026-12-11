@@ -128,19 +128,23 @@ export default function Header({
         className="fixed top-0 left-0 w-full h-[69px] w1101:h-[55px] z-[9999] flex items-center justify-between font-sans bg-transparent pointer-events-none"
       >
         {/* Logo (left) */}
-        <div className="flex-shrink-0 flex items-center h-full pl-3.5 sm:pl-4 md:pl-0 pointer-events-auto">
+        <div
+          className={`flex-shrink-0 flex items-center h-full pl-2 md:pl-6 pt-2 w1101:pt-2 md:pt-[45px] transition-opacity duration-200 ${
+            menuOpen ? "opacity-0 pointer-events-none delay-[350ms]" : "opacity-100 pointer-events-auto delay-[100ms]"
+          }`}
+        >
           <Link
             href="/"
             onClick={closeMenu}
-            className="logo-container relative overflow-hidden w-[44px] h-[44px] sm:w-[48px] sm:h-[48px] md:w-[69px] md:h-[69px] block z-[10000]"
+            className="logo-container relative overflow-hidden h-[36px] sm:h-[42px] md:h-[72px] w1101:h-[42px] w-auto block"
           >
             <Image
               src={getAssetPath(logoImage)}
               alt="Digital Latte Logo"
-              width={70}
-              height={70}
+              width={175}
+              height={125}
               priority
-              className="w-full h-full object-contain bg-[#16110f] z-10 block"
+              className="h-full w-auto object-contain block"
             />
           </Link>
         </div>
@@ -158,7 +162,7 @@ export default function Header({
                 linkPath === "/"
                   ? normalizedCurrent === "/"
                   : normalizedCurrent.startsWith(linkPath) ||
-                    (link.hasDropdown && normalizedCurrent.startsWith("/our-expertise/"));
+                  (link.hasDropdown && normalizedCurrent.startsWith("/our-expertise/"));
               const targetProps = link.newTab
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {};
@@ -171,8 +175,8 @@ export default function Header({
                   link.dropdownGroups && link.dropdownGroups.length > 0
                     ? link.dropdownGroups
                     : isPrimaryExpertise
-                    ? visibleMegaGroups
-                    : []
+                      ? visibleMegaGroups
+                      : []
                 ).filter((g) => g && g.visible !== false);
                 const isDesktopHovered = hoveredDropdownId === dropdownKey;
                 const isMobileExpanded = openMobileDropdownId === dropdownKey;
@@ -242,9 +246,8 @@ export default function Header({
                                 <Link
                                   href={group.href || `/our-expertise/${group.category}`}
                                   onClick={closeMenu}
-                                  className={`text-[13px] font-bold block uppercase tracking-wider ${
-                                    isCatActive ? "text-[#e07f2a]" : "text-[#e07f2a] hover:text-white"
-                                  }`}
+                                  className={`text-[13px] font-bold block uppercase tracking-wider ${isCatActive ? "text-[#e07f2a]" : "text-[#e07f2a] hover:text-white"
+                                    }`}
                                 >
                                   {group.title}
                                 </Link>
@@ -258,11 +261,10 @@ export default function Header({
                                           href={s.href}
                                           onClick={closeMenu}
                                           aria-current={isSubActive ? "page" : undefined}
-                                          className={`text-[12px] uppercase tracking-wide block py-1 transition-colors duration-200 ${
-                                            isSubActive
-                                              ? "text-[#e07f2a] font-semibold"
-                                              : "text-neutral-300 font-medium hover:text-white"
-                                          }`}
+                                          className={`text-[12px] uppercase tracking-wide block py-1 transition-colors duration-200 ${isSubActive
+                                            ? "text-[#e07f2a] font-semibold"
+                                            : "text-neutral-300 font-medium hover:text-white"
+                                            }`}
                                         >
                                           {s.title}
                                         </Link>

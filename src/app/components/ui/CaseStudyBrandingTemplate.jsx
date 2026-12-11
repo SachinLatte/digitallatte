@@ -7,6 +7,34 @@ import Link from "next/link";
 import { FaPlay, FaTimes } from "react-icons/fa";
 import OtherCaseStudiesCarousel from "../case-studies/OtherCaseStudiesCarousel";
 import ContactSection from "../common/ContactSection";
+import { creativeAssetAspects } from "../../../data/caseStudiesBrandingData";
+
+const GRID_LAYOUT_CONFIG = {
+  "grid-3": {
+    gridClass: "grid grid-cols-1 sm:grid-cols-3 gap-6 items-start",
+    defaultAspect: "aspect-[454/422]",
+    sizes: "(max-width: 640px) 100vw, 33vw",
+  },
+  "grid-2": {
+    gridClass: "grid grid-cols-1 sm:grid-cols-2 gap-6 items-start",
+    defaultAspect: "aspect-[4/3]",
+    sizes: "(max-width: 640px) 100vw, 50vw",
+  },
+  "grid-1": {
+    gridClass: "w-full",
+    defaultAspect: "aspect-[1377/422]",
+    sizes: "100vw",
+  },
+};
+
+function resolveGridAspect(item, rowAspect, layout = "grid-1") {
+  return (
+    item?.aspect ||
+    rowAspect ||
+    creativeAssetAspects[item?.src] ||
+    (GRID_LAYOUT_CONFIG[layout] || GRID_LAYOUT_CONFIG["grid-1"]).defaultAspect
+  );
+}
 
 function AnimatedCounter({ end, duration = 1800, isVisible }) {
   const [count, setCount] = useState(0);
@@ -410,7 +438,7 @@ export default function CaseStudyBrandingTemplate({
                     <div
                       key={cIdx}
                       onClick={() => card.videoUrl && setActiveVideo(card.videoUrl)}
-                      className="relative aspect-square rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer"
+                      className={`relative ${resolveGridAspect(card, sustainedStrategy.countdownSeries.aspect, "grid-3")} rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group cursor-pointer`}
                     >
                       <Image
                         src={getAssetPath(card.src)}
@@ -569,9 +597,11 @@ export default function CaseStudyBrandingTemplate({
                       <div
                         key={iIdx}
                         onClick={() => img.video && setActiveVideo(img.video)}
-                        className={`relative ${
-                          sec.layout === "grid-2" ? "aspect-[16/10]" : "aspect-square"
-                        } rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group ${
+                        className={`relative ${resolveGridAspect(
+                          img,
+                          sec.aspect,
+                          sec.layout || "grid-3"
+                        )} rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group ${
                           img.video ? "cursor-pointer" : ""
                         }`}
                       >
@@ -654,7 +684,11 @@ export default function CaseStudyBrandingTemplate({
 
       {/* 12. Objective, Approach & Clean Animated Metrics Section */}
       {(objective || (approach && approach.length > 0) || (stats && stats.length > 0)) && (
-        <section className="w-full py-16 bg-white">
+        <section
+          className={`w-full pt-16 md:pt-20 bg-white ${
+            creativeGrid && creativeGrid.length > 0 ? "pb-0" : "pb-16 md:pb-20"
+          }`}
+        >
           <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto space-y-10">
             {objective && (
               <div>
@@ -712,86 +746,23 @@ export default function CaseStudyBrandingTemplate({
 
       {/* 13. Campaign Creatives Grid with Uniform Border Radius (rounded-xl) across all cards */}
       {creativeGrid && creativeGrid.length > 0 && (
-        <section className="w-full pb-20 bg-white">
+        <section className="w-full pt-16 md:pt-20 pb-20 bg-white">
           <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto space-y-6">
             {creativeGrid.map((row, rowIdx) => {
-              if (row.layout === "grid-3") {
-                return (
-                  <div
-                    key={rowIdx}
-                    className="grid grid-cols-1 sm:grid-cols-3 gap-6 items-start"
-                  >
-                    {row.images.map((img, imgIdx) => (
-                      <div
-                        key={imgIdx}
-                        onClick={() => img.videoUrl && setActiveVideo(img.videoUrl)}
-                        className={`relative w-full ${img.aspect || "aspect-[454/422]"} rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 bg-neutral-50 group ${
-                          img.videoUrl ? "cursor-pointer" : ""
-                        }`}
-                      >
-                        <Image
-                          src={getAssetPath(img.src)}
-                          alt={img.alt || `${client || title} Creative Asset ${imgIdx + 1}`}
-                          fill
-                          sizes="(max-width: 640px) 100vw, 33vw"
-                          className="object-cover object-center group-hover:scale-105 transition-transform duration-500 block rounded-xl"
-                        />
-                        {/* Circular Play Button */}
-                        {img.videoUrl && (
-                          <div className="absolute inset-0 bg-black/20 hover:bg-black/40 transition-colors flex items-center justify-center rounded-xl">
-                            <div className="w-14 h-14 rounded-full bg-white/95 group-hover:bg-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
-                              <FaPlay className="text-[#ff9000] text-[18px] ml-1" />
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                );
-              }
+              const layoutKey = GRID_LAYOUT_CONFIG[row.layout] ? row.layout : "grid-1";
+              const layoutCfg = GRID_LAYOUT_CONFIG[layoutKey];
 
-              if (row.layout === "grid-2") {
-                return (
-                  <div
-                    key={rowIdx}
-                    className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start"
-                  >
-                    {row.images.map((img, imgIdx) => (
-                      <div
-                        key={imgIdx}
-                        onClick={() => img.videoUrl && setActiveVideo(img.videoUrl)}
-                        className={`relative w-full ${img.aspect || "aspect-[4/3]"} rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 bg-neutral-50 group ${
-                          img.videoUrl ? "cursor-pointer" : ""
-                        }`}
-                      >
-                        <Image
-                          src={getAssetPath(img.src)}
-                          alt={img.alt || `${client || title} Creative Asset ${imgIdx + 1}`}
-                          fill
-                          sizes="(max-width: 640px) 100vw, 50vw"
-                          className="object-cover object-center group-hover:scale-105 transition-transform duration-500 block rounded-xl"
-                        />
-                        {img.videoUrl && (
-                          <div className="absolute inset-0 bg-black/20 hover:bg-black/40 transition-colors flex items-center justify-center rounded-xl">
-                            <div className="w-14 h-14 rounded-full bg-white/95 group-hover:bg-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
-                              <FaPlay className="text-[#ff9000] text-[18px] ml-1" />
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                );
-              }
-
-              // Default grid-1 (Full width banner)
               return (
-                <div key={rowIdx} className="w-full">
-                  {row.images.map((img, imgIdx) => (
+                <div key={rowIdx} className={layoutCfg.gridClass}>
+                  {(row.images || []).map((img, imgIdx) => (
                     <div
                       key={imgIdx}
                       onClick={() => img.videoUrl && setActiveVideo(img.videoUrl)}
-                      className={`relative w-full ${img.aspect || "aspect-[1377/422]"} rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 bg-neutral-50 group ${
+                      className={`relative w-full ${resolveGridAspect(
+                        img,
+                        row.aspect,
+                        layoutKey
+                      )} rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 bg-neutral-50 group ${
                         img.videoUrl ? "cursor-pointer" : ""
                       }`}
                     >
@@ -799,7 +770,7 @@ export default function CaseStudyBrandingTemplate({
                         src={getAssetPath(img.src)}
                         alt={img.alt || `${client || title} Creative Asset ${imgIdx + 1}`}
                         fill
-                        sizes="100vw"
+                        sizes={layoutCfg.sizes}
                         className="object-cover object-center group-hover:scale-105 transition-transform duration-500 block rounded-xl"
                       />
                       {img.videoUrl && (

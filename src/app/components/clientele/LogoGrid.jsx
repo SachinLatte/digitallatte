@@ -97,25 +97,23 @@ export default function LogoGrid() {
         tabIndex={-1}
         role="region"
         aria-label="Client logos"
-        className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] grid grid-cols-4 w1025:grid-cols-3 w769:grid-cols-2 gap-8 px-4 scroll-mt-24"
+        className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] grid grid-cols-4 w1025:grid-cols-3 w769:grid-cols-2 gap-8 w1281:gap-6 w769:gap-4 scroll-mt-24"
       >
         {visibleClients.map((client) => (
           <div
             key={client.id}
-            className="bg-[#ddd] flex items-center justify-center p-6 h-[230px] w1281:h-[160px] w769:h-[130px] border border-transparent hover:shadow-xl transition duration-300 relative group overflow-hidden"
+            className="bg-[#ddd] flex items-center justify-center p-6 w1367:p-5 w769:p-4 h-[230px] w1470:h-[200px] w1367:h-[160px] w1025:h-[140px] w769:h-[120px] w501:h-[110px] min-w-0 min-h-0 border border-transparent hover:shadow-xl transition duration-300 relative group overflow-hidden"
           >
-            <div className="w-full h-full flex items-center justify-center relative">
-              {/* Brand Logo */}
-              <Image
-                src={getAssetPath(client.logo)}
-                alt={`${client.name} Logo`}
-                width={180}
-                height={90}
-                sizes="(max-width: 769px) 36vw, 180px"
-                className="max-h-[55%] max-w-[75%] w-auto h-auto object-contain relative z-10 transition-all duration-300 select-none group-hover:scale-105"
-                style={{ width: "auto", height: "auto" }}
-              />
-            </div>
+            {/* Brand Logo */}
+            <Image
+              src={getAssetPath(client.logo)}
+              alt={`${client.name} Logo`}
+              width={280}
+              height={160}
+              sizes="(max-width: 769px) 42vw, 280px"
+              className="max-h-[92%] max-w-[92%] w-auto h-auto min-w-0 min-h-0 object-contain relative z-10 transition-transform duration-300 select-none group-hover:scale-105"
+              style={{ width: "auto", height: "auto" }}
+            />
           </div>
         ))}
 

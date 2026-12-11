@@ -12,7 +12,7 @@ export default function Button({
 }) {
   const sizing = variant === "heroOutline"
     ? "px-[25px] py-3 font-libre text-sm leading-4 font-normal"
-    : `px-8 w1101:px-6 py-3.5 w1367:px-6 w1280:px-4 w1367:py-3 w1101:py-3 text-[13px] font-semibold ${tracking}`;
+    : `px-8 w1101:px-6 py-3.5 w1367:px-6 w1280:px-4 w1367:py-3 w1101:py-3 text-[13px] font-medium ${tracking}`;
   const baseClasses = `inline-block cursor-pointer rounded-full text-center transition duration-300 ${uppercase ? "uppercase" : ""} ${sizing}`;
 
   const variants = {

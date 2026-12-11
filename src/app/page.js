@@ -63,7 +63,7 @@ export default function Home() {
                 theme="dark"
               />
               <p className="text-[#ffffff] font-libre text-[14px] sm:text-[15px] md:text-[16px] leading-[1.8] text-left sm:text-justify max-w-xl mt-6 md:mt-8 mb-4 md:mb-6 font-light">
-                <Link href="/" className="text-white underline decoration-[#e07f2a] underline-offset-4 hover:text-[#e07f2a] transition-colors duration-300">Digital Latte</Link> is a full-service <Link href="/" className="text-white underline decoration-[#e07f2a] underline-offset-4 hover:text-[#e07f2a] transition-colors duration-300">creative digital agency </Link>  with expertise across Digital, Design, Development, AI Excellence and Production. We emerged from our love for a good cuppa coffee and everything digital. Ever since, we&apos;ve made sure to never run out of coffee or fresh ideas.
+                Digital Latte is a full-service creative digital agency with expertise across Digital, Design, Development, AI Excellence and Production. We emerged from our love for a good cuppa coffee and everything digital. Ever since, we&apos;ve made sure to never run out of coffee or fresh ideas.
               </p>
               <p className="text-[#ffffff] font-libre text-[14px] sm:text-[15px] md:text-[16px] leading-[1.8] text-left sm:text-justify max-w-xl mb-6 md:mb-8 font-light">
                 We&apos;re a team of curious, creative minds, passionate about what we do and driven by the desire to brew ideas that go beyond the ordinary.

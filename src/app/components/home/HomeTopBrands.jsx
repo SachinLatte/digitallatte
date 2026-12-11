@@ -47,18 +47,19 @@ export default function HomeTopBrands({ initialClients = defaultClients }) {
 
   return (
     <div className="w-full">
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 w501:gap-6 auto-rows-[230px] w1101:auto-rows-auto w501:auto-rows-[190px] w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 w501:gap-6 auto-rows-[230px] w1470:auto-rows-[200px] w1367:auto-rows-[180px] w1025:auto-rows-[170px] w501:auto-rows-[160px] w-full">
         {brands.map((brand, i) => (
           <div
             key={brand.id || brand._id || i}
-            className="relative flex items-center justify-center p-6 bg-[#ddd] rounded-lg transition-all duration-300 group hover:bg-white"
+            className="relative flex items-center justify-center p-6 w769:p-4 min-w-0 min-h-0 overflow-hidden bg-[#ddd] rounded-lg transition-all duration-300 group hover:bg-white"
           >
             <Image
               src={getAssetPath(brand.logo)}
               alt={`${brand.name} Client Logo - Digital Latte`}
-              width={180}
-              height={100}
-              className="max-h-[140px] max-w-[80%] w-auto h-auto object-contain transition duration-500 group-hover:scale-105"
+              width={240}
+              height={140}
+              sizes="(max-width: 640px) 80vw, (max-width: 1024px) 40vw, 240px"
+              className="max-h-[88%] max-w-[85%] w-auto h-auto min-w-0 min-h-0 object-contain transition duration-500 group-hover:scale-105"
               style={{ width: "auto", height: "auto" }}
             />
           </div>

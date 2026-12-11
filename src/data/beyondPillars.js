@@ -62,7 +62,7 @@ export const beyondPillars = [
     ],
     linksCol2: [
       { name: "Website Maintenance & Security", href: "/our-expertise/web-development-services/website-maintenance" },
-      { name: "Ecommerce Solutions", href: "/our-expertise/web-development-services/ecommerce-solutions" },
+      { name: "E-Commerce Solutions", href: "/our-expertise/web-development-services/ecommerce-solutions" },
     ],
   },
   {

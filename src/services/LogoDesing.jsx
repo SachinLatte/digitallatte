@@ -74,7 +74,7 @@ const otherDesignServices = [
   { slug: "brand-identity", title: "Brand Identity", icon: LuPenTool },
   { slug: "print-designs", title: "Print Design", icon: LuPrinter },
   { slug: "digital-designs", title: "Digital Design", icon: LuMonitor },
-  { slug: "logo-design", title: "Logo Designing", icon: LuShapes },
+  { slug: "logo-design", title: "Logo Design", icon: LuShapes },
 ];
 
 export default function LogoDesing() {

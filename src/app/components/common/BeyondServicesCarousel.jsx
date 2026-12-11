@@ -10,7 +10,6 @@ import { getAssetPath } from "../../../utils/assetPath";
 import { beyondPillars } from "../../../data/beyondPillars";
 
 const wideSlidesPerView = 3.35;
-const minimumLoopSlides = Math.ceil(wideSlidesPerView) + 1;
 
 export default function BeyondServicesCarousel({
   currentCategory,
@@ -42,8 +41,8 @@ export default function BeyondServicesCarousel({
   const slides = items;
 
   return (
-    <section data-beyond-services className={`w-full bg-white pt-20 pb-24 font-sans font-normal select-none overflow-hidden ${className}`}>
-      <h2 className="mb-16 text-center text-[42px]/[1.5] tracking-[3px] text-[#16110f] uppercase w769:text-[30px]/[1.5]">
+    <section data-beyond-services className={`w-full bg-white pt-16 pb-20 font-sans font-normal select-none overflow-hidden ${className}`}>
+      <h2 className="mb-12 text-center text-[42px]/[1.5] tracking-[3px] text-[#16110f] uppercase w769:text-[30px]/[1.5]">
         {title || (
           <>
             <span className="font-light mr-2">{titlePrefix}</span>
@@ -65,37 +64,37 @@ export default function BeyondServicesCarousel({
             loop={canLoop}
             speed={250}
             slidesPerView={1}
-            spaceBetween={10}
+            spaceBetween={12}
             breakpoints={{
               0: {
                 slidesPerView: 1,
-                spaceBetween: 10,
+                spaceBetween: 12,
               },
               768: {
                 slidesPerView: 2,
-                spaceBetween: 15,
+                spaceBetween: 20,
               },
               1024: {
-                slidesPerView: 2.5,
-                spaceBetween: 5,
-              },
-              1471: {
-                slidesPerView: wideSlidesPerView,
+                slidesPerView: 2.8,
                 spaceBetween: 20,
+              },
+              1280: {
+                slidesPerView: wideSlidesPerView,
+                spaceBetween: 24,
               },
             }}
             className="w-full !overflow-visible"
           >
             {slides.map((pillar) => (
               <SwiperSlide key={pillar.category} className="h-auto">
-                <div className="relative rounded-[16px] overflow-hidden bg-[#ebebeb] w-full group cursor-pointer shadow-sm hover:shadow-md transition-shadow">
+                <div className="relative aspect-[4/5] rounded-[16px] overflow-hidden bg-[#ebebeb] w-full group cursor-pointer shadow-sm hover:shadow-md transition-shadow">
                   {/* Background Image */}
                   <Image
                     src={getAssetPath(imageOverrides?.[pillar.category] ?? pillar.image)}
                     alt={pillar.title}
-                    width={600}
-                    height={800}
-                    className="w-full h-auto object-cover object-center transition-transform duration-500 group-hover:scale-105 select-none pointer-events-none block"
+                    fill
+                    sizes="(max-width: 767px) 100vw, (max-width: 1279px) 40vw, 30vw"
+                    className="object-cover object-bottom transition-transform duration-500 group-hover:scale-105 select-none pointer-events-none block"
                   />
 
                   {/* Hover Overlay Container */}

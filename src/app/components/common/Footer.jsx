@@ -6,7 +6,7 @@ import { DEFAULT_SITE_NAVIGATION } from "../../../data/defaultNavigation";
 
 export default function Footer({
   className = "",
-  logoImage = "/img/footer_logo.webp",
+  logoImage = "/img/logo.webp",
   navigationConfig = DEFAULT_SITE_NAVIGATION,
 }) {
   const year = new Date().getFullYear();
@@ -32,10 +32,9 @@ export default function Footer({
               <Image
                 src={getAssetPath(logoImage)}
                 alt="Digital Latte Logo"
-                width={200}
-                height={64}
-                className="h-16 w1470:h-12 w-auto object-contain"
-                style={{ width: "auto", height: "auto" }}
+                width={175}
+                height={125}
+                className="w-[175px] h-[125px] object-contain"
               />
             </Link>
           </div>

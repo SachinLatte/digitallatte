@@ -18,6 +18,7 @@ export const caseStudiesBrandingData = {
     creativeGrid: [
       {
         layout: "grid-3",
+        aspect: "aspect-[445/628]",
         images: [
           { src: "/img/case-studies/tim-hortons/grid-Img1.webp", alt: "Tim Hortons Branding 1" },
           { src: "/img/case-studies/tim-hortons/grid-Img2.webp", alt: "Tim Hortons Branding 2" },
@@ -26,6 +27,7 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-2",
+        aspect: "aspect-[4/3]",
         images: [
           { src: "/img/case-studies/tim-hortons/grid-Img4.webp", alt: "Tim Hortons Branding 4" },
           { src: "/img/case-studies/tim-hortons/grid-Img5.webp", alt: "Tim Hortons Branding 5" }
@@ -33,12 +35,14 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-1",
+        aspect: "aspect-[1200/674]",
         images: [
           { src: "/img/case-studies/tim-hortons/grid-Img8.webp", alt: "Tim Hortons Branding 6" }
         ]
       },
       {
         layout: "grid-3",
+        aspect: "aspect-[445/628]",
         images: [
           { src: "/img/case-studies/tim-hortons/grid-Img6.webp", alt: "Tim Hortons Branding 7" },
           { src: "/img/case-studies/tim-hortons/grid-Img3.webp", alt: "Tim Hortons Branding 8" },
@@ -47,6 +51,7 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-1",
+        aspect: "aspect-[1200/674]",
         images: [
           { src: "/img/case-studies/tim-hortons/grid-Img11.webp", alt: "Tim Hortons Branding 10" }
         ]
@@ -74,6 +79,7 @@ export const caseStudiesBrandingData = {
     creativeGrid: [
       {
         layout: "grid-3",
+        aspect: "aspect-[445/628]",
         images: [
           { src: "/img/case-studies/kaziranga-university/grid-Img3.webp", alt: "Kaziranga University Branding 1" },
           { src: "/img/case-studies/kaziranga-university/grid-Img1.webp", alt: "Kaziranga University Branding 2" },
@@ -82,6 +88,7 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-2",
+        aspect: "aspect-[4/3]",
         images: [
           { src: "/img/case-studies/kaziranga-university/grid-Img4.webp", alt: "Kaziranga University Branding 4" },
           { src: "/img/case-studies/kaziranga-university/grid-Img5.webp", alt: "Kaziranga University Branding 5" }
@@ -89,6 +96,7 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-2",
+        aspect: "aspect-[4/3]",
         images: [
           { src: "/img/case-studies/kaziranga-university/grid-Img6.webp", alt: "Kaziranga University Branding 6" },
           { src: "/img/case-studies/kaziranga-university/grid-Img7.webp", alt: "Kaziranga University Branding 7" }
@@ -96,6 +104,7 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-2",
+        aspect: "aspect-[4/3]",
         images: [
           { src: "/img/case-studies/kaziranga-university/grid-Img8.webp", alt: "Kaziranga University Branding 8" },
           { src: "/img/case-studies/kaziranga-university/grid-Img9.webp", alt: "Kaziranga University Branding 9" }
@@ -103,6 +112,7 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-2",
+        aspect: "aspect-[4/3]",
         images: [
           { src: "/img/case-studies/kaziranga-university/grid-Img10.webp", alt: "Kaziranga University Branding 10" },
           { src: "/img/case-studies/kaziranga-university/grid-Img11.webp", alt: "Kaziranga University Branding 11" }
@@ -110,18 +120,21 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-1",
+        aspect: "aspect-[1200/674]",
         images: [
           { src: "/img/case-studies/kaziranga-university/grid-Img12.webp", alt: "Kaziranga University Branding 12" }
         ]
       },
       {
         layout: "grid-1",
+        aspect: "aspect-[1200/296]",
         images: [
           { src: "/img/case-studies/kaziranga-university/grid-Img13.webp", alt: "Kaziranga University Branding 13" }
         ]
       },
       {
         layout: "grid-2",
+        aspect: "aspect-[800/628]",
         images: [
           { src: "/img/case-studies/kaziranga-university/grid-Img14.webp", alt: "Kaziranga University Branding 14" },
           { src: "/img/case-studies/kaziranga-university/grid-Img15.webp", alt: "Kaziranga University Branding 15" }
@@ -150,12 +163,14 @@ export const caseStudiesBrandingData = {
     creativeGrid: [
       {
         layout: "grid-1",
+        aspect: "aspect-[1200/674]",
         images: [
           { src: "/img/case-studies/puneri-paltan-branding/grid-Img6.webp", alt: "Puneri Paltan Branding 1" }
         ]
       },
       {
         layout: "grid-3",
+        aspect: "aspect-[445/628]",
         images: [
           { src: "/img/case-studies/puneri-paltan-branding/grid-Img3.webp", alt: "Puneri Paltan Branding 2" },
           { src: "/img/case-studies/puneri-paltan-branding/grid-Img1.webp", alt: "Puneri Paltan Branding 3" },
@@ -164,12 +179,14 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-1",
+        aspect: "aspect-[1200/674]",
         images: [
           { src: "/img/case-studies/puneri-paltan-branding/grid-Img4.webp", alt: "Puneri Paltan Branding 5" }
         ]
       },
       {
         layout: "grid-2",
+        aspect: "aspect-[889/667]",
         images: [
           { src: "/img/case-studies/puneri-paltan-branding/grid-Img9.webp", alt: "Puneri Paltan Branding 6" },
           { src: "/img/case-studies/puneri-paltan-branding/grid-Img10.webp", alt: "Puneri Paltan Branding 7" }
@@ -177,6 +194,7 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-1",
+        aspect: "aspect-[1200/674]",
         images: [
           { src: "/img/case-studies/puneri-paltan-branding/grid-Img5.webp", alt: "Puneri Paltan Branding 8" }
         ]
@@ -238,6 +256,7 @@ export const caseStudiesBrandingData = {
         footer:
           "Each post invited users to share their stories, tag their friends, and celebrate their 'OG Kumar Resort moments.'",
         layout: "grid-3",
+        aspect: "aspect-[445/628]",
         images: [
           { src: "/img/case-studies/kumar-resorts/grid-img1.webp" },
           { src: "/img/case-studies/kumar-resorts/grid-img2.webp" },
@@ -254,6 +273,7 @@ export const caseStudiesBrandingData = {
           "Emphasis on 'togetherness' and 'nostalgia reimagined'"
         ],
         layout: "grid-3",
+        aspect: "aspect-[445/628]",
         images: [
           { src: "/img/case-studies/kumar-resorts/grid-img4.webp" },
           { src: "/img/case-studies/kumar-resorts/grid-img5.webp" },
@@ -268,6 +288,7 @@ export const caseStudiesBrandingData = {
         description:
           "Regional influencers and travel creators shared their own 'Kumar memories,' driving organic engagement and rediscovery among audiences who hadn't thought of the resort in years.",
         layout: "grid-2",
+        aspect: "aspect-[4/3]",
         images: [
           { src: "/img/case-studies/kumar-resorts/grid-img13.webp" },
           { src: "/img/case-studies/kumar-resorts/grid-img14.webp" }
@@ -278,6 +299,7 @@ export const caseStudiesBrandingData = {
         description:
           "Content highlighted new rooms, upgraded food experiences, and the revived water park bridging nostalgia with excitement. The message was clear: The magic of the past, reinvented for today.",
         layout: "grid-3",
+        aspect: "aspect-[445/628]",
         images: [
           { src: "/img/case-studies/kumar-resorts/grid-img10.webp" },
           { src: "/img/case-studies/kumar-resorts/grid-img11.webp" },
@@ -356,6 +378,7 @@ export const caseStudiesBrandingData = {
         title: "Countdown Comic Book Series:",
         description:
           "A unique 30-day countdown featuring a comic book series that creatively reinforced the #PannaPaltengePirates theme.",
+        aspect: "aspect-[445/628]",
         cards: [
           {
             src: "/img/case-studies/patna-pirates/3-days-to-go.webp",
@@ -438,6 +461,7 @@ export const caseStudiesBrandingData = {
     creativeGrid: [
       {
         layout: "grid-2",
+        aspect: "aspect-[454/422]",
         images: [
           { src: "/img/puneri-paltan-img1.webp", alt: "ABC of Kabaddi Video 1", videoUrl: "//www.youtube.com/embed/qpqweKQuQFw" },
           { src: "/img/puneri-paltan-img2.webp", alt: "ABC of Kabaddi Video 2", videoUrl: "//www.youtube.com/embed/klaSOXQ1e-o" }
@@ -445,6 +469,7 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-2",
+        aspect: "aspect-[454/422]",
         images: [
           { src: "/img/puneri-paltan-img3.webp", alt: "ABC of Kabaddi Video 3", videoUrl: "//www.youtube.com/embed/z_Ffxuw9znQ" },
           { src: "/img/puneri-paltan-img4.webp", alt: "ABC of Kabaddi Video 4", videoUrl: "//www.youtube.com/embed/wwpa5Bn5LhI" }
@@ -484,6 +509,7 @@ export const caseStudiesBrandingData = {
     creativeGrid: [
       {
         layout: "grid-3",
+        aspect: "aspect-square",
         images: [
           { src: "/img/paltan-sobat-arati-5.webp", alt: "Paltan Sobat Aarti 1" },
           { src: "/img/paltan-sobat-arati-4.webp", alt: "Paltan Sobat Aarti 2" },
@@ -492,6 +518,7 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-3",
+        aspect: "aspect-square",
         images: [
           { src: "/img/paltan-sobat-arati-1.webp", alt: "Paltan Sobat Aarti 4" },
           { src: "/img/pravin_shinde.webp", alt: "Paltan Sobat Aarti Video 1", videoUrl: "//www.youtube.com/embed/OlMXUufMywI" },
@@ -500,6 +527,7 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-3",
+        aspect: "aspect-square",
         images: [
           { src: "/img/lokesh_timbole.webp", alt: "Paltan Sobat Aarti Video 3", videoUrl: "//www.youtube.com/embed/2-AKqYpRkJs" },
           { src: "/img/disha_shinde.webp", alt: "Paltan Sobat Aarti Video 4", videoUrl: "//www.youtube.com/embed/mUHWWeWRA2A" },
@@ -541,6 +569,7 @@ export const caseStudiesBrandingData = {
     creativeGrid: [
       {
         layout: "grid-3",
+        aspect: "aspect-square",
         images: [
           { src: "/img/pp__contest__case__study1.webp", alt: "Instagram AR Filter Case Study 1" },
           { src: "/img/pp__contest__case__study2.webp", alt: "Instagram AR Filter Case Study 2" },
@@ -549,6 +578,7 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-2",
+        aspect: "aspect-square",
         images: [
           { src: "/img/pp__contest__case__study4.webp", alt: "Instagram AR Filter Case Study 4" },
           { src: "/img/pp__contest__case__study5.webp", alt: "Instagram AR Filter Case Study 5" }
@@ -592,6 +622,7 @@ export const caseStudiesBrandingData = {
     creativeGrid: [
       {
         layout: "grid-3",
+        aspect: "aspect-square",
         images: [
           { src: "/img/suhana-11.webp", alt: "#ThanksToSuhana Video Campaign", videoUrl: "/img/swad__ke__sath.mp4" },
           { src: "/img/suhana-2.webp", alt: "#ThanksToSuhana Campaign 2" },
@@ -600,6 +631,7 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-3",
+        aspect: "aspect-square",
         images: [
           { src: "/img/suhana-4.webp", alt: "#ThanksToSuhana Campaign 4" },
           { src: "/img/suhana-5.webp", alt: "#ThanksToSuhana Campaign 5" },
@@ -608,6 +640,7 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-3",
+        aspect: "aspect-square",
         images: [
           { src: "/img/suhana-7.webp", alt: "#ThanksToSuhana Campaign 7" },
           { src: "/img/suhana-8.webp", alt: "#ThanksToSuhana Campaign 8" },
@@ -652,6 +685,7 @@ export const caseStudiesBrandingData = {
     creativeGrid: [
       {
         layout: "grid-3",
+        aspect: "aspect-square",
         images: [
           { src: "/img/goldee-1.webp", alt: "Best digital campaign - Goldiee Masale IPL" },
           { src: "/img/goldee-2.webp", alt: "IPL case study - Goldiee Masale" },
@@ -660,6 +694,7 @@ export const caseStudiesBrandingData = {
       },
       {
         layout: "grid-3",
+        aspect: "aspect-square",
         images: [
           { src: "/img/goldee-4.webp", alt: "Social Media case study - Goldiee Masale" },
           { src: "/img/goldee-5.webp", alt: "Social media marketing campaign - Goldiee Masale" },
@@ -998,5 +1033,30 @@ export const otherCaseStudies = [
     image: "/img/pp__contest__case__study.webp"
   }
 ];
+
+export const creativeAssetAspects = Object.values(caseStudiesBrandingData).reduce(
+  (acc, cs) => {
+    const collect = (rows = []) => {
+      for (const row of rows) {
+        if (!row) continue;
+        for (const img of row.images || []) {
+          const aspect = img?.aspect || row.aspect;
+          if (img?.src && aspect) acc[img.src] = aspect;
+        }
+      }
+    };
+    collect(cs.creativeGrid);
+    collect(cs.executionSections);
+    const countdown = cs.sustainedStrategy?.countdownSeries;
+    if (countdown?.cards) {
+      for (const card of countdown.cards) {
+        const aspect = card?.aspect || countdown.aspect;
+        if (card?.src && aspect) acc[card.src] = aspect;
+      }
+    }
+    return acc;
+  },
+  {}
+);
 
 export default caseStudiesBrandingData;

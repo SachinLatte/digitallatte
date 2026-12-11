@@ -32,9 +32,9 @@ export default function HomeHeroVideoSection() {
           type="button"
           onClick={() => setIsVideoModalOpen(true)}
           aria-label="Watch agency showreel video"
-          className="inline-flex items-center gap-2.5 px-8 w1101:px-6 py-3.5 w1367:px-6 w1280:px-4 w1367:py-3 w1101:py-3 text-[13px] font-semibold tracking-[2px] uppercase rounded-full bg-[#16110f] text-white hover:bg-[#e07f2a] hover:border-[#e07f2a] border border-[#16110f] transition duration-300 shadow-sm hover:shadow-md cursor-pointer"
+          className="group inline-flex items-center gap-2.5 px-8 w1101:px-6 py-3.5 w1367:px-6 w1280:px-4 w1367:py-3 w1101:py-3 text-[13px] font-semibold tracking-[2px] uppercase rounded-full bg-[#16110f] text-white hover:bg-[#e07f2a] hover:border-[#e07f2a] border border-[#16110f] transition duration-300 shadow-sm hover:shadow-md cursor-pointer"
         >
-          <FaPlay className="text-xs text-[#e07f2a] group-hover:text-white" />
+          <FaPlay className="text-xs text-[#e07f2a] group-hover:text-white transition-colors duration-300" />
           <span>Watch Video</span>
         </button>
       </div>
@@ -53,10 +53,10 @@ export default function HomeHeroVideoSection() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-3 bg-[#16110f] border-b border-white/10 text-white">
-              <span className="font-sans text-sm font-semibold tracking-wider uppercase text-neutral-300">
+            <div className="flex items-center justify-end px-6 py-3 bg-[#16110f] border-b border-white/10 text-white">
+              {/* <span className="font-sans text-sm font-semibold tracking-wider uppercase text-neutral-300">
                 Digital Latte Showreel
-              </span>
+              </span> */}
               <button
                 type="button"
                 onClick={() => setIsVideoModalOpen(false)}
