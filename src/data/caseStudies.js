@@ -51,6 +51,31 @@ export const caseStudies = [
   }
 ];
 
+export const homeFeaturedCaseStudies = [
+  {
+    index: "01",
+    slug: "digital-marketing-case-study-kaziranga-university-branding",
+    href: "/case-studies/digital-marketing-case-study-kaziranga-university-branding",
+    title: "It all starts at Kaziranga University",
+    category: "Branding & Digital Strategy",
+    description:
+      "Kaziranga University, a prestigious educational institution nestled in the heart of Assam, India, has established itself as a hub of innovation and academic excellence in higher education.",
+    image: `${basePath}/img/case-studies/kaziranga-university/kaziranga-case-study-thumb.webp`,
+    alt: "Kaziranga University Digital Marketing and Branding Case Study by Digital Latte",
+  },
+  {
+    index: "02",
+    slug: "digital-marketing-case-study-tim-hortons-branding",
+    href: "/case-studies/digital-marketing-case-study-tim-hortons-branding",
+    title: "Tim Hortons",
+    category: "Brand Launch & Visual Identity",
+    description:
+      "Tim Hortons®, a global iconic coffee and donut brand with over 5,100 restaurants worldwide entered the Indian market in August 2022.",
+    image: `${basePath}/img/case-studies/tim-hortons/tim-hortons-case-study-thumb.webp`,
+    alt: "Tim Hortons India Visual Identity, Storefront Branding and Design Case Study",
+  },
+];
+
 export const leftColumnProjects = [
   {
     slug: "digital-marketing-case-study-tim-hortons-branding",

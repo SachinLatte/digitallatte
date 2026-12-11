@@ -4,12 +4,12 @@ import Image from "next/image";
 import SectionHeading from "./components/ui/SectionHeading";
 import StatsCounter from "./components/home/StatsCounter";
 import ContactSection from "./components/common/ContactSection";
-import TruncateText from "./components/ui/TruncateText";
 import services from "../data/services";
 import { BsArrowRight } from "react-icons/bs";
-import { caseStudies } from "../data/caseStudies";
+import { homeFeaturedCaseStudies } from "../data/caseStudies";
 import { clients } from "../data/clientele";
 import HomeTopBrands from "./components/home/HomeTopBrands";
+import HomeCaseStudies from "./components/home/HomeCaseStudies";
 import HomeHeroVideoSection, { HomeCoffeeCupVideo, HomeExpertiseVideo } from "./components/home/HomeHeroVideoSection";
 
 
@@ -206,111 +206,7 @@ export default function Home() {
       {/* 4.5 Stats Counter Section */}
       <StatsCounter />
       {/* 5. Case Studies Section */}
-      <section className="w-full py-28 w1367:py-20 w769:py-12 bg-[#ececec] text-[#16110f] font-sans">
-        <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] mx-auto ">
-          {/* Mobile-only Heading */}
-          <h2 className="block md:hidden w1367:text-[34px] text-[45px] font-light uppercase tracking-[4px] leading-tight text-[#16110f] mb-8 text-left">
-            <span className="font-extrabold">case</span> studies
-          </h2>
-
-          <div className="flex flex-col md:flex-row md:justify-between items-start gap-12 lg:gap-60 w-full">
-
-            {/* Left Column (Kaziranga University) */}
-            <div className="w-full md:w-[46%] flex flex-col order-2 md:order-1">
-              <div className="relative overflow-hidden rounded-2xl mb-8 group shadow-md bg-black">
-                <Link
-                  href="/case-studies/digital-marketing-case-study-kaziranga-university-branding"
-                  className="block relative w-full overflow-hidden aspect-[598/800]"
-                  style={{ aspectRatio: "660 / 800" }}
-                >
-                  <Image
-                    src={`${basePath}/img/case-studies/kaziranga-university/kaziranga-case-study-thumb.webp`}
-                    alt="Kaziranga University Digital Marketing and Branding Case Study by Digital Latte"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition duration-500 group-hover:scale-105 group-hover:grayscale"
-                  />
-                  {/* Text Overlay */}
-                  <div className="absolute inset-0 p-8 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/50 to-transparent transition-opacity duration-500 opacity-100 group-hover:opacity-0 pointer-events-none z-10">
-                    <h4 className="font-sans text-white text-[22px] font-medium leading-[30px] mb-2 text-left capitalize">
-                      It all starts at Kaziranga University
-                    </h4>
-                    <p className="font-sans text-neutral-300 text-[15px] leading-[26px] text-left mb-4 font-light">
-                      <TruncateText limit={100}>Kaziranga University, a prestigious educational institution nestled in the heart of Assam, India, has established itself as a hub of innovation, and academic excellence in higher education.</TruncateText>
-                    </p>
-                    <span className="text-[#ff9000] text-[14px] font-semibold underline text-left uppercase tracking-wider">
-                      Read More
-                    </span>
-                  </div>
-                </Link>
-              </div>
-
-              {/* Note and Button at bottom of Left Column (Desktop) */}
-              <div className="hidden md:flex flex-col items-end w-full mt-2">
-                <h3 className="font-sans text-[17px] text-[#16110f] text-right font-medium tracking-wide">
-                  Check out more digital marketing case studies
-                </h3>
-                <Link
-                  href="/case-studies"
-                  className="inline-block mt-4 px-8 py-3 bg-[#16110f] hover:bg-[#ff9000] rounded-full text-xs font-sans font-bold uppercase tracking-[1.5px] text-white transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer"
-                >
-                  View More
-                </Link>
-              </div>
-
-              {/* Mobile only note and button (Positioned after Kaziranga University) */}
-              <div className="flex md:hidden flex-col items-start w-full mt-2">
-                <h3 className="font-sans text-[15px] text-[#16110f] text-left font-medium tracking-wide">
-                  Check out more digital marketing case studies
-                </h3>
-                <Link
-                  href="/case-studies"
-                  className="inline-block mt-3 px-6 py-2.5 bg-[#16110f] hover:bg-[#ff9000] rounded-full text-xs font-sans font-bold uppercase tracking-[1.5px] text-white transition-all duration-300"
-                >
-                  View More
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Column (Tim Hortons) */}
-            <div className="w-full md:w-[46%] flex flex-col order-1 md:order-2">
-              {/* Desktop-only Heading */}
-              <h2 className="hidden md:block w1367:text-[34px] text-[45px] font-light uppercase tracking-[4px] leading-tight text-[#16110f] mb-8 mt-[100px] text-left">
-                <span className="font-extrabold">case</span> studies
-              </h2>
-
-              <div className="relative overflow-hidden rounded-2xl group shadow-md bg-black mt-[20px]">
-                <Link
-                  href="/case-studies/digital-marketing-case-study-tim-hortons-branding"
-                  className="block relative w-full overflow-hidden aspect-[598/800]"
-                  style={{ aspectRatio: "660 / 800" }}
-                >
-                  <Image
-                    src={`${basePath}/img/case-studies/tim-hortons/tim-hortons-case-study-thumb.webp`}
-                    alt="Tim Hortons India Visual Identity, Storefront Branding and Design Case Study"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition duration-500 group-hover:scale-105 group-hover:grayscale"
-                  />
-                  {/* Text Overlay */}
-                  <div className="absolute inset-0 p-8 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/50 to-transparent transition-opacity duration-500 opacity-100 group-hover:opacity-0 pointer-events-none z-10">
-                    <h4 className="font-sans text-white text-[22px] font-medium leading-[30px] mb-2 text-left capitalize">
-                      Tim Hortons
-                    </h4>
-                    <p className="font-sans text-neutral-300 text-[15px] leading-[26px] text-left mb-4 font-light">
-                      <TruncateText limit={100}>Tim Hortons®, a global iconic coffee and donut brand with over 5,100 restaurants worldwide entered the Indian market in August 2022.</TruncateText>
-                    </p>
-                    <span className="text-[#ff9000] text-[14px] font-semibold underline text-left uppercase tracking-wider">
-                      Read More
-                    </span>
-                  </div>
-                </Link>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
+      <HomeCaseStudies items={homeFeaturedCaseStudies} />
 
       {/* 6. Dynamic Contact Section */}
       <ContactSection
