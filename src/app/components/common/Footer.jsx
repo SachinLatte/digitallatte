@@ -6,7 +6,7 @@ import { DEFAULT_SITE_NAVIGATION } from "../../../data/defaultNavigation";
 
 export default function Footer({
   className = "",
-  logoImage = "/img/logo.webp",
+  logoImage = "/img/logo.svg",
   navigationConfig = DEFAULT_SITE_NAVIGATION,
 }) {
   const year = new Date().getFullYear();

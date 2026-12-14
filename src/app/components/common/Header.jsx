@@ -11,7 +11,7 @@ import { FaCaretDown } from "react-icons/fa";
 
 export default function Header({
   lightMobileMenu = false,
-  logoImage = "/img/logo.webp",
+  logoImage = "/img/logo.svg",
   navLinksConfig = DEFAULT_SITE_NAVIGATION.headerLinks,
   megaMenuGroups = DEFAULT_SITE_NAVIGATION.megaMenuGroups,
 }) {
@@ -202,7 +202,7 @@ export default function Header({
               }`}
             />
             <Image
-              src={getAssetPath("/img/white-logo.webp")}
+              src={getAssetPath("/img/white-logo.svg")}
               alt=""
               aria-hidden="true"
               width={175}
@@ -269,7 +269,7 @@ export default function Header({
                       </Link>
                       {linkGroups.length > 0 && (
                         <FaCaretDown
-                          className={`text-xs ml-[-3px] transition-transform duration-300 ${isDesktopHovered ? "rotate-180" : ""} ${isActive ? "text-[#e07f2a]" : "text-white"}`}
+                          className={`text-xs ml-[-3px] transition-all duration-300 ${isDesktopHovered ? "rotate-180" : ""} ${isActive || isDesktopHovered ? "text-[#e07f2a]" : "text-white"}`}
                         />
                       )}
                     </div>

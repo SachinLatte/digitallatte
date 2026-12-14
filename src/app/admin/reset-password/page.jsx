@@ -81,7 +81,7 @@ function ResetPasswordForm() {
         <div className="flex justify-center mb-4">
           <div className="p-3 bg-[#120e0d] border border-white/10 rounded-2xl shadow-xl shadow-[#ff7b00]/10 flex items-center justify-center">
             <Image
-              src={getAssetPath("/img/logo.webp")}
+              src={getAssetPath("/img/white-logo.svg")}
               alt="Digital Latte Logo"
               width={52}
               height={52}

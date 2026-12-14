@@ -149,7 +149,7 @@ export default function AdminLayout({ children }) {
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-full border-2 border-white bg-[#121212] p-1 flex items-center justify-center overflow-hidden">
             <Image
-              src={getAssetPath("/img/logo.png")}
+              src={getAssetPath("/img/white-logo.svg")}
               alt="Digital Latte"
               width={28}
               height={28}
@@ -189,7 +189,7 @@ export default function AdminLayout({ children }) {
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full border-2 border-white bg-[#121212] p-1 flex items-center justify-center overflow-hidden shrink-0">
               <Image
-                src={getAssetPath("/img/logo.png")}
+                src={getAssetPath("/img/white-logo.svg")}
                 alt="Digital Latte"
                 width={32}
                 height={32}

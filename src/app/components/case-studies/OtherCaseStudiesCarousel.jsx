@@ -84,7 +84,7 @@ export default function OtherCaseStudiesCarousel({ currentSlug = "" }) {
               <SwiperSlide key={index}>
                 <Link
                   href={item.slug}
-                  className="group relative block w-full h-[360px] sm:h-[380px] md:h-[400px] rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 bg-neutral-100"
+                  className="group relative block w-full aspect-[598/800] rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 bg-neutral-100"
                 >
                   {/* Thumbnail Image */}
                   <Image
