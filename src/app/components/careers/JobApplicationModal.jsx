@@ -2,6 +2,7 @@
 
 import { careerAttachments, getCareerAttachmentError, submitCareerApplication } from "../../../utils/careerApplication";
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useRouter, usePathname } from "next/navigation";
 import { FaXmark, FaRegUser, FaPhone, FaRegEnvelope, FaBriefcase, FaRegCommentDots } from "react-icons/fa6";
@@ -54,7 +55,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
     };
   }, [isOpen]);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === "undefined") return null;
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -185,18 +186,18 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
     router.push("/thank-you");
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-[fadeIn_0.2s_ease-out]">
+  return createPortal(
+    <div className="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-[fadeIn_0.2s_ease-out]">
       {/* Modal Container */}
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Job application"
-        className="bg-white text-[#16110f] rounded-2xl w-full max-w-lg shadow-2xl relative flex flex-col max-h-[90vh] animate-[scaleIn_0.25s_ease-out]"
+        className="bg-white text-[#16110f] rounded-2xl w-full max-w-2xl shadow-2xl relative flex flex-col max-h-[90vh] animate-[scaleIn_0.25s_ease-out]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-100">
+        <div className="flex items-center justify-end px-6 py-4 border-b border-neutral-100">
           <button
             onClick={onClose}
             disabled={isSubmitting}
@@ -211,7 +212,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
         <form method="post" noValidate onSubmit={handleSubmit} aria-busy={isSubmitting} className="flex-1 overflow-y-auto p-6 space-y-6 font-sans">
           {/* Name Field */}
           <div className="relative">
-            <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-1.5 select-none">
+            <label className="text-sm font-semibold text-[#505050] uppercase tracking-wider block mb-1.5 select-none">
               Full Name*
             </label>
             <div className="relative">
@@ -227,7 +228,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
                 value={formData.name}
                 onChange={handleNameChange}
                 placeholder="John Doe"
-                className={`w-full bg-neutral-50 hover:bg-neutral-100/50 focus:bg-white text-sm pl-11 pr-4 py-3 rounded-xl border ${errors.name ? 'border-red-500 focus:ring-red-200' : 'border-neutral-200 focus:ring-[#ff9000]/20'} outline-none focus:ring-4 focus:border-[#ff9000] transition duration-200`}
+                className={`w-full bg-neutral-50 hover:bg-neutral-100/50 focus:bg-white text-sm pl-11 pr-4 py-3 rounded-xl border ${errors.name ? 'border-red-500 focus:ring-red-200' : 'border-[#898989] focus:ring-[#ff9000]/20'} outline-none focus:ring-4 focus:border-[#ff9000] transition duration-200`}
               />
             </div>
             {errors.name && <span id="JobApplicationModal-name-error" role="alert" className="text-red-500 text-xs mt-1 block font-libre">{errors.name}</span>}
@@ -237,7 +238,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Mobile Field */}
             <div>
-              <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-1.5 select-none">
+              <label className="text-sm font-semibold text-[#505050] uppercase tracking-wider block mb-1.5 select-none">
                 Mobile Number*
               </label>
               <div className="relative">
@@ -254,7 +255,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
                   value={formData.mobile}
                   onChange={handleMobileChange}
                   placeholder="9876543210"
-                  className={`w-full bg-neutral-50 hover:bg-neutral-100/50 focus:bg-white text-sm pl-11 pr-4 py-3 rounded-xl border ${errors.mobile ? 'border-red-500 focus:ring-red-200' : 'border-neutral-200 focus:ring-[#ff9000]/20'} outline-none focus:ring-4 focus:border-[#ff9000] transition duration-200`}
+                  className={`w-full bg-neutral-50 hover:bg-neutral-100/50 focus:bg-white text-sm pl-11 pr-4 py-3 rounded-xl border ${errors.mobile ? 'border-red-500 focus:ring-red-200' : 'border-[#898989] focus:ring-[#ff9000]/20'} outline-none focus:ring-4 focus:border-[#ff9000] transition duration-200`}
                 />
               </div>
               {errors.mobile && <span id="JobApplicationModal-mobile-error" role="alert" className="text-red-500 text-xs mt-1 block font-libre">{errors.mobile}</span>}
@@ -262,7 +263,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
 
             {/* Email Field */}
             <div>
-              <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-1.5 select-none">
+              <label className="text-sm font-semibold text-[#505050] uppercase tracking-wider block mb-1.5 select-none">
                 Email Address*
               </label>
               <div className="relative">
@@ -278,7 +279,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
                   value={formData.email}
                   onChange={handleInputChange}
                   placeholder="john@example.com"
-                  className={`w-full bg-neutral-50 hover:bg-neutral-100/50 focus:bg-white text-sm pl-11 pr-4 py-3 rounded-xl border ${errors.email ? 'border-red-500 focus:ring-red-200' : 'border-neutral-200 focus:ring-[#ff9000]/20'} outline-none focus:ring-4 focus:border-[#ff9000] transition duration-200`}
+                  className={`w-full bg-neutral-50 hover:bg-neutral-100/50 focus:bg-white text-sm pl-11 pr-4 py-3 rounded-xl border ${errors.email ? 'border-red-500 focus:ring-red-200' : 'border-[#898989] focus:ring-[#ff9000]/20'} outline-none focus:ring-4 focus:border-[#ff9000] transition duration-200`}
                 />
               </div>
               {errors.email && <span id="JobApplicationModal-email-error" role="alert" className="text-red-500 text-xs mt-1 block font-libre">{errors.email}</span>}
@@ -287,7 +288,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
 
           {/* Position Selector */}
           <div>
-            <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-1.5 select-none">
+            <label className="text-sm font-semibold text-[#505050] uppercase tracking-wider block mb-1.5 select-none">
               Select Position*
             </label>
             <div className="relative">
@@ -301,7 +302,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
                 aria-describedby={errors.openingId ? "JobApplicationModal-openingId-error" : undefined}
                 value={formData.openingId}
                 onChange={handleInputChange}
-                className={`w-full bg-neutral-50 hover:bg-neutral-100/50 focus:bg-white text-sm pl-11 pr-4 py-3 rounded-xl border ${errors.openingId ? 'border-red-500 focus:ring-red-200' : 'border-neutral-200 focus:ring-[#ff9000]/20'} outline-none focus:ring-4 focus:border-[#ff9000] appearance-none transition duration-200 cursor-pointer`}
+                className={`w-full bg-neutral-50 hover:bg-neutral-100/50 focus:bg-white text-sm pl-11 pr-4 py-3 rounded-xl border ${errors.openingId ? 'border-red-500 focus:ring-red-200' : 'border-[#898989] focus:ring-[#ff9000]/20'} outline-none focus:ring-4 focus:border-[#ff9000] appearance-none transition duration-200 cursor-pointer`}
               >
                 <option value="">-- Choose Position --</option>
                 {allOpenings.map((op) => (
@@ -319,7 +320,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Photo Attachment */}
             <div>
-              <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-1.5 select-none">
+              <label className="text-sm font-semibold text-[#505050] uppercase tracking-wider block mb-1.5 select-none">
                 Photo Attachment*
               </label>
               <div className="relative focus-within:ring-2 focus-within:ring-[#ff9000] rounded-xl">
@@ -335,7 +336,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
                 />
                 <label
                   htmlFor="photo-upload"
-                  className={`flex flex-col items-center justify-center w-full min-h-[100px] border-2 border-dashed rounded-xl cursor-pointer p-4 text-center transition hover:bg-neutral-50 ${errors.photo ? 'border-red-400 bg-red-50/20' : 'border-neutral-200 bg-neutral-50/40'}`}
+                  className={`flex flex-col items-center justify-center w-full min-h-[100px] border-2 border-dashed rounded-xl cursor-pointer p-4 text-center transition hover:bg-neutral-50 ${errors.photo ? 'border-red-400 bg-red-50/20' : 'border-[#898989] bg-neutral-50/40'}`}
                 >
                   {photoPreview ? (
                     <div className="flex flex-col items-center gap-1.5 w-full">
@@ -365,7 +366,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
 
             {/* Resume Attachment */}
             <div>
-              <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-1.5 select-none">
+              <label className="text-sm font-semibold text-[#505050] uppercase tracking-wider block mb-1.5 select-none">
                 Resume Attachment*
               </label>
               <div className="relative focus-within:ring-2 focus-within:ring-[#ff9000] rounded-xl">
@@ -381,7 +382,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
                 />
                 <label
                   htmlFor="resume-upload"
-                  className={`flex flex-col items-center justify-center w-full min-h-[100px] border-2 border-dashed rounded-xl cursor-pointer p-4 text-center transition hover:bg-neutral-50 ${errors.resume ? 'border-red-400 bg-red-50/20' : 'border-neutral-200 bg-neutral-50/40'}`}
+                  className={`flex flex-col items-center justify-center w-full min-h-[100px] border-2 border-dashed rounded-xl cursor-pointer p-4 text-center transition hover:bg-neutral-50 ${errors.resume ? 'border-red-400 bg-red-50/20' : 'border-[#898989] bg-neutral-50/40'}`}
                 >
                   {formData.resume ? (
                     <div className="flex flex-col items-center gap-1.5 w-full">
@@ -405,7 +406,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
 
           {/* Message Field */}
           <div>
-            <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-1.5 select-none">
+            <label className="text-sm font-semibold text-[#505050] uppercase tracking-wider block mb-1.5 select-none">
               Your Message*
             </label>
             <div className="relative">
@@ -422,7 +423,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
                 value={formData.message}
                 onChange={handleInputChange}
                 placeholder="Why do you want to join us?"
-                className={`w-full bg-neutral-50 hover:bg-neutral-100/50 focus:bg-white text-sm pl-11 pr-4 py-3 rounded-xl border ${errors.message ? 'border-red-500 focus:ring-red-200' : 'border-neutral-200 focus:ring-[#ff9000]/20'} outline-none focus:ring-4 focus:border-[#ff9000] resize-none transition duration-200`}
+                className={`w-full bg-neutral-50 hover:bg-neutral-100/50 focus:bg-white text-sm pl-11 pr-4 py-3 rounded-xl border ${errors.message ? 'border-red-500 focus:ring-red-200' : 'border-[#898989] focus:ring-[#ff9000]/20'} outline-none focus:ring-4 focus:border-[#ff9000] resize-none transition duration-200`}
               />
             </div>
             {errors.message && <span id="JobApplicationModal-message-error" role="alert" className="text-red-500 text-xs mt-1 block font-libre">{errors.message}</span>}
@@ -454,6 +455,7 @@ export default function JobApplicationModal({ isOpen, onClose, job, allOpenings 
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

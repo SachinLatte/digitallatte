@@ -42,16 +42,22 @@ const recentWorkWebsites = [
     link: "https://mpleaguet20.com/",
   },
   {
-    title: "Puneri Paltan Website",
-    alt: "Puneri Paltan Pro Kabaddi League official team website screenshot",
-    image: "/img/development/website/puneri-paltan-website.webp",
-    link: "https://www.puneripaltan.com/",
+    title: "Sigma Byte Website",
+    alt: "Sigma Byte corporate website screenshot",
+    image: "/img/development/website/sigma-byte-website.webp",
+    link: "https://www.sigma-byte.com/",
   },
   {
-    title: "Reves Travels Website",
-    alt: "Rêves Travels international and domestic holiday packages website screenshot",
-    image: "/img/development/website/reves-travels-website.webp",
-    link: "https://www.revestravels.com/",
+    title: "Cradle of Life Website",
+    alt: "Cradle of Life website screenshot",
+    image: "/img/development/website/cradleoflife-website.webp",
+    link: "https://cradleoflife.org.in/",
+  },
+  {
+    title: "Sambhv Website",
+    alt: "Sambhv corporate website screenshot",
+    image: "/img/development/website/sambhv-website.webp",
+    link: "https://www.sambhv.com/",
   },
 ];
 

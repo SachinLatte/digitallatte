@@ -22,6 +22,7 @@ export default function Header({
   const [hoverTimeout, setHoverTimeout] = useState(null);
   const [grayscale, setGrayscale] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isOverDarkSection, setIsOverDarkSection] = useState(false);
 
   const pathname = usePathname();
 
@@ -94,6 +95,58 @@ export default function Header({
   }, [menuOpen]);
 
 
+  // Detect whether the section behind the logo is dark
+  useEffect(() => {
+    let rafId = null;
+
+    const checkLogoBackground = () => {
+      rafId = null;
+      const logoEl = document.querySelector(".logo-container");
+      const rect = logoEl?.getBoundingClientRect();
+      const x = rect && rect.width > 0 ? rect.left + rect.width / 2 : 72;
+      const y = rect && rect.height > 0 ? rect.top + rect.height / 2 : 42;
+
+      const elements = document.elementsFromPoint(x, y);
+      let dark = false;
+
+      for (const el of elements) {
+        if (el.closest("header")) continue;
+        const style = window.getComputedStyle(el);
+        const bg = style.backgroundColor;
+        const match = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+        if (match) {
+          const alpha = match[4] !== undefined ? parseFloat(match[4]) : 1;
+          if (alpha > 0.1) {
+            const luminance = 0.299 * +match[1] + 0.587 * +match[2] + 0.114 * +match[3];
+            dark = luminance < 128;
+            break;
+          }
+        }
+        if (style.backgroundImage && style.backgroundImage !== "none") {
+          dark = style.color === "rgb(255, 255, 255)" || el.classList.contains("text-white");
+          break;
+        }
+      }
+
+      setIsOverDarkSection(dark);
+    };
+
+    const onScrollOrResize = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(checkLogoBackground);
+      }
+    };
+
+    checkLogoBackground();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+    };
+  }, [pathname]);
+
   // Apply Grayscale Filter to HTML Root
   useEffect(() => {
     if (grayscale) {
@@ -129,7 +182,7 @@ export default function Header({
       >
         {/* Logo (left) */}
         <div
-          className={`flex-shrink-0 flex items-center h-full pl-2 md:pl-6 pt-2 w1101:pt-2 md:pt-[45px] transition-opacity duration-200 ${
+          className={`hidden md:flex flex-shrink-0 items-center h-full pl-2 md:pl-6 pt-2 w1101:pt-2 md:pt-[45px] transition-opacity duration-200 ${
             menuOpen ? "opacity-0 pointer-events-none delay-[350ms]" : "opacity-100 pointer-events-auto delay-[100ms]"
           }`}
         >
@@ -144,7 +197,20 @@ export default function Header({
               width={175}
               height={125}
               priority
-              className="h-full w-auto object-contain block"
+              className={`h-full w-auto object-contain block ${
+                isOverDarkSection ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <Image
+              src={getAssetPath("/img/white-logo.webp")}
+              alt=""
+              aria-hidden="true"
+              width={175}
+              height={125}
+              priority
+              className={`absolute inset-0 h-full w-auto object-contain block ${
+                isOverDarkSection ? "opacity-100" : "opacity-0"
+              }`}
             />
           </Link>
         </div>
@@ -327,34 +393,36 @@ export default function Header({
         </div>
 
         {/* Floating Menu Toggle Button */}
-        <button
-          type="button"
-          aria-label="Toggle Navigation Menu"
-          className="relative z-[10000] pointer-events-auto w-[46px] h-[46px] md:w-[55px] md:h-[69px] mr-2 md:mr-6 flex flex-col justify-center items-center cursor-pointer select-none bg-transparent hover:bg-transparent border-none p-0 focus:outline-none"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {/* Top Bar */}
-          <span
-            className={`
-              block w-[26px] md:w-[40px] h-[2.5px] md:h-[3px] rounded-full absolute transition-all duration-[300ms] ease-in-out
-              ${menuOpen
-                ? "bg-white rotate-45 translate-y-0"
-                : `${hamburgerColor} -translate-y-[4px] md:-translate-y-[6px]`
-              }
-            `}
-          />
-          {/* Bottom Bar */}
-          <span
-            className={`
-              block w-[26px] md:w-[40px] h-[2.5px] md:h-[3px] rounded-full absolute transition-all duration-[300ms] ease-in-out
-              ${menuOpen
-                ? "bg-white -rotate-45 translate-y-0"
-                : `${hamburgerColor} translate-y-[4px] md:translate-y-[6px]`
-              }
-            `}
-          />
-        </button>
       </header>
+      <button
+        type="button"
+        aria-label="Toggle Navigation Menu"
+        className={`fixed top-0 right-0 z-[10000] pointer-events-auto w-[46px] h-[55px] md:w-[55px] md:h-[69px] mr-2 md:mr-6 flex flex-col justify-center items-center cursor-pointer select-none bg-transparent hover:bg-transparent border-none p-0 focus:outline-none ${
+          menuOpen ? "" : "mix-blend-difference"
+        }`}
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        {/* Top Bar */}
+        <span
+          className={`
+            block w-[26px] md:w-[40px] h-[2.5px] md:h-[3px] rounded-full absolute transition-all duration-[300ms] ease-in-out bg-white
+            ${menuOpen
+              ? "rotate-45 translate-y-0"
+              : "-translate-y-[4px] md:-translate-y-[6px]"
+            }
+          `}
+        />
+        {/* Bottom Bar */}
+        <span
+          className={`
+            block w-[26px] md:w-[40px] h-[2.5px] md:h-[3px] rounded-full absolute transition-all duration-[300ms] ease-in-out bg-white
+            ${menuOpen
+              ? "-rotate-45 translate-y-0"
+              : "translate-y-[4px] md:translate-y-[6px]"
+            }
+          `}
+        />
+      </button>
     </>
   );
 }

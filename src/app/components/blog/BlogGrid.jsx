@@ -102,7 +102,7 @@ export default function BlogGrid({ posts, pageParam }) {
                 >
                   <Link href={`${listingPath}${encodeURIComponent(post.slug)}`} prefetch={false} className="flex flex-col h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a85000]">
                     {/* Image Section */}
-                    <div className="relative w-full aspect-[16/10] bg-neutral-50 overflow-hidden">
+                    <div className="relative w-full aspect-square bg-neutral-50 overflow-hidden">
                       <Image
                         src={getAssetPath(post.image || "/img/og-img.png")}
                         alt={post.title}
@@ -115,7 +115,7 @@ export default function BlogGrid({ posts, pageParam }) {
                     {/* Details Section (.details with overlapping .blog-date) */}
                     <div className="relative pt-[90px] px-[25px] pb-[25px] w769:pt-[75px] flex-grow flex flex-col justify-between">
                       {/* Overlapping Date Badge (.blog-date: 100x100, top: -50px, left: 25px) */}
-                      <div className="absolute -top-[50px] left-[25px] bg-[#ff9000] w-[100px] h-[100px] w769:w-[90px] w769:h-[90px] pt-[10px] w769:pt-[6px] text-center text-white select-none z-10">
+                      <div className="absolute -top-[50px] left-[25px] bg-[#ff9000] border border-transparent group-hover:border-white transition-colors duration-500 w-[100px] h-[100px] w769:w-[90px] w769:h-[90px] pt-[10px] w769:pt-[6px] text-center text-white select-none z-10">
                         <span className="block text-[45px] w769:text-[40px] font-sans font-black leading-[50px] m-0 text-white">
                           {post.day}
                         </span>
