@@ -6,7 +6,7 @@ import { DEFAULT_SITE_NAVIGATION } from "../../../data/defaultNavigation";
 
 export default function Footer({
   className = "",
-  logoImage = "/img/logo.svg",
+  logoImage = "/img/footer-logo-loop.webp",
   navigationConfig = DEFAULT_SITE_NAVIGATION,
 }) {
   const year = new Date().getFullYear();
@@ -25,7 +25,7 @@ export default function Footer({
       <footer
         className={`w-full bg-white text-[#181414] py-8 px-24 w1101:px-13 w769:px-10 ${className}`}
       >
-        <div className="max-w-[1700px] mx-auto flex flex-col md:flex-row items-center gap-30 w1601:gap-10 justify-between">
+        <div className="max-w-[1700px] mx-auto flex flex-col md:flex-row items-center gap-30 w1601:gap-10 w769:gap-5 justify-between">
           {/* Footer Logo */}
           <div className="footer_logo flex-shrink-0">
             <Link href="/">
@@ -34,14 +34,14 @@ export default function Footer({
                 alt="Digital Latte Logo"
                 width={175}
                 height={125}
-                className="w-[175px] h-[125px] object-contain"
+                className="w-[195px] h-[125px] object-contain"
               />
             </Link>
           </div>
 
           {/* Footer Nav links */}
           <div className="w-full md:w-auto">
-            <ul className="flex flex-col sm:flex-row flex-wrap justify-start items-center gap-13 w1536:gap-10">
+            <ul className="flex flex-col sm:flex-row flex-wrap justify-start items-center gap-9 w1536:gap-7 w769:gap-3">
               {footerLinks.map((link) => (
                 <li key={link.id || link.name}>
                   <Link

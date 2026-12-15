@@ -1,7 +1,7 @@
 "use client";
 
 import { getAssetPath } from "../../../utils/assetPath";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -11,7 +11,7 @@ import { FaCaretDown } from "react-icons/fa";
 
 export default function Header({
   lightMobileMenu = false,
-  logoImage = "/img/logo.svg",
+  logoImage = "/img/logo.webp",
   navLinksConfig = DEFAULT_SITE_NAVIGATION.headerLinks,
   megaMenuGroups = DEFAULT_SITE_NAVIGATION.megaMenuGroups,
 }) {
@@ -23,6 +23,8 @@ export default function Header({
   const [grayscale, setGrayscale] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isOverDarkSection, setIsOverDarkSection] = useState(false);
+  const [logoAnimKey, setLogoAnimKey] = useState(0);
+  const wasScrolledDownRef = useRef(false);
 
   const pathname = usePathname();
 
@@ -94,6 +96,22 @@ export default function Header({
     };
   }, [menuOpen]);
 
+
+  // Replay animated SVG logo when scrolling back to top (pathname change is handled via key)
+
+  useEffect(() => {
+    const onScrollTopCheck = () => {
+      if (window.scrollY > 40) {
+        wasScrolledDownRef.current = true;
+      } else if (wasScrolledDownRef.current && window.scrollY <= 10) {
+        wasScrolledDownRef.current = false;
+        setLogoAnimKey((k) => k + 1);
+      }
+    };
+
+    window.addEventListener("scroll", onScrollTopCheck, { passive: true });
+    return () => window.removeEventListener("scroll", onScrollTopCheck);
+  }, []);
 
   // Detect whether the section behind the logo is dark
   useEffect(() => {
@@ -182,35 +200,36 @@ export default function Header({
       >
         {/* Logo (left) */}
         <div
-          className={`hidden md:flex flex-shrink-0 items-center h-full pl-2 md:pl-6 pt-2 w1101:pt-2 md:pt-[45px] transition-opacity duration-200 ${
-            menuOpen ? "opacity-0 pointer-events-none delay-[350ms]" : "opacity-100 pointer-events-auto delay-[100ms]"
-          }`}
+          className={`hidden md:flex flex-shrink-0 items-center h-full pl-2 md:pl-6 pt-2 md:pt-[45px] w1470:pt-[32px] w1281:pt-[22px] w1101:pt-[10px] transition-opacity duration-200 ${menuOpen ? "opacity-0 pointer-events-none delay-[350ms]" : "opacity-100 pointer-events-auto delay-[100ms]"
+            }`}
         >
           <Link
             href="/"
             onClick={closeMenu}
-            className="logo-container relative overflow-hidden h-[36px] sm:h-[42px] md:h-[72px] w1101:h-[42px] w-auto block"
+            className="logo-container relative overflow-hidden h-[36px] sm:h-[42px] md:h-[90px] w1470:h-[76px] w1281:h-[64px] w1101:h-[50px] w-auto block"
           >
             <Image
-              src={getAssetPath(logoImage)}
+              key={`logo-${pathname}-${logoAnimKey}`}
+              src={`${getAssetPath(logoImage)}?anim=${encodeURIComponent(pathname)}-${logoAnimKey}`}
               alt="Digital Latte Logo"
               width={175}
               height={125}
               priority
-              className={`h-full w-auto object-contain block ${
-                isOverDarkSection ? "opacity-0" : "opacity-100"
-              }`}
+              unoptimized
+              className={`h-full w-auto object-contain block ${isOverDarkSection ? "opacity-0" : "opacity-100"
+                }`}
             />
             <Image
-              src={getAssetPath("/img/white-logo.svg")}
+              key={`white-logo-${pathname}-${logoAnimKey}`}
+              src={`${getAssetPath("/img/white-logo.webp")}?anim=${encodeURIComponent(pathname)}-${logoAnimKey}`}
               alt=""
               aria-hidden="true"
               width={175}
               height={125}
               priority
-              className={`absolute inset-0 h-full w-auto object-contain block ${
-                isOverDarkSection ? "opacity-100" : "opacity-0"
-              }`}
+              unoptimized
+              className={`absolute inset-0 h-full w-auto object-contain block ${isOverDarkSection ? "opacity-100" : "opacity-0"
+                }`}
             />
           </Link>
         </div>
@@ -397,9 +416,8 @@ export default function Header({
       <button
         type="button"
         aria-label="Toggle Navigation Menu"
-        className={`fixed top-0 right-0 z-[10000] pointer-events-auto w-[46px] h-[55px] md:w-[55px] md:h-[69px] mr-2 md:mr-6 flex flex-col justify-center items-center cursor-pointer select-none bg-transparent hover:bg-transparent border-none p-0 focus:outline-none ${
-          menuOpen ? "" : "mix-blend-difference"
-        }`}
+        className={`fixed top-0 right-0 z-[10000] pointer-events-auto w-[46px] h-[55px] md:w-[55px] md:h-[69px] mr-2 md:mr-6 flex flex-col justify-center items-center cursor-pointer select-none bg-transparent hover:bg-transparent border-none p-0 focus:outline-none ${menuOpen ? "" : "mix-blend-difference"
+          }`}
         onClick={() => setMenuOpen(!menuOpen)}
       >
         {/* Top Bar */}

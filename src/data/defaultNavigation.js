@@ -40,8 +40,8 @@ export const DEFAULT_FOOTER_LINKS = [
   { id: "footer-digital", name: "Digital Marketing Services", href: "/our-expertise/digital-services", visible: true, newTab: false },
   { id: "footer-design", name: "Design Services", href: "/our-expertise/design-services", visible: true, newTab: false },
   { id: "footer-web", name: "Web Development Services", href: "/our-expertise/web-development-services", visible: true, newTab: false },
-  { id: "footer-ai", name: "AI Excellence", href: "/our-expertise/ai-excellence", visible: true, newTab: false },
-  { id: "footer-prod", name: "Production", href: "/our-expertise/production-services", visible: true, newTab: false },
+  { id: "footer-ai", name: "AI Excellence Services", href: "/our-expertise/ai-excellence", visible: true, newTab: false },
+  { id: "footer-prod", name: "Production Services", href: "/our-expertise/production-services", visible: true, newTab: false },
 ];
 
 export const DEFAULT_LEGAL_LINKS = [
