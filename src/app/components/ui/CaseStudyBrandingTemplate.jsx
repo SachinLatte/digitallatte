@@ -182,9 +182,15 @@ export default function CaseStudyBrandingTemplate({
             {/* Story Narrative on Left */}
             <div className={`${(storyVideoUrl || brandInfoImg) ? "lg:col-span-7" : "lg:col-span-12"} flex flex-col justify-center`}>
               <div className="mb-6">
-                <h1 className="font-sans font-bold text-[34px] w1281:text-[30px] w769:text-[24px] text-[#181414] uppercase tracking-wide leading-tight mb-2">
-                  {storyTitle || title || client}
-                </h1>
+                {heroType === "classic" ? (
+                  <h2 className="font-sans font-bold text-[34px] w1281:text-[30px] w769:text-[24px] text-[#181414] uppercase tracking-wide leading-tight mb-2">
+                    {storyTitle || title || client}
+                  </h2>
+                ) : (
+                  <h1 className="font-sans font-bold text-[34px] w1281:text-[30px] w769:text-[24px] text-[#181414]  tracking-wide leading-tight mb-2">
+                    {storyTitle || title || client}
+                  </h1>
+                )}
                 {services && (
                   <p className="font-sans font-medium text-[17px] text-[#ff9000] tracking-wide">
                     {services}
@@ -300,21 +306,18 @@ export default function CaseStudyBrandingTemplate({
         </section>
       )}
 
-      {/* 5. The Challenge (Card style) */}
+      {/* 5. The Challenge */}
       {challenge && (
         <section className="w-full pb-14 bg-white">
           <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto">
-            <div className="p-8 sm:p-10 rounded-2xl bg-neutral-50 border border-neutral-100 space-y-4">
-              <h2 className="font-sans font-bold text-[24px] sm:text-[28px] text-[#181414] uppercase">
+            <div className="bg-[#f2f2f2] p-8 sm:p-10 rounded-xl space-y-4">
+              <h2 className="font-sans font-bold text-[24px] sm:text-[28px] text-[#181414]">
                 The Challenge
               </h2>
               {challenge.points && (
-                <div className="space-y-2 text-[#181414] font-medium text-[16px] sm:text-[17px]">
+                <div className="space-y-2 text-[#181414] font-semibold text-[15px] sm:text-[16px]">
                   {challenge.points.map((pt, pIdx) => (
-                    <p key={pIdx} className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-[#ff9000]" />
-                      {pt}
-                    </p>
+                    <p key={pIdx}>{pt}</p>
                   ))}
                 </div>
               )}
@@ -336,7 +339,7 @@ export default function CaseStudyBrandingTemplate({
               <div className="lg:col-span-7 space-y-6 text-[#181414]">
                 {insightAndIdea.insightPoints && (
                   <div>
-                    <h2 className="font-sans font-bold text-[24px] sm:text-[28px] text-[#181414] uppercase mb-3">
+                    <h2 className="font-sans font-bold text-[24px] sm:text-[28px] text-[#181414] mb-3">
                       The Insight
                     </h2>
                     {insightAndIdea.insightPoints.map((ip, ipIdx) => (
@@ -349,7 +352,7 @@ export default function CaseStudyBrandingTemplate({
 
                 {insightAndIdea.ideaPoints && (
                   <div>
-                    <h2 className="font-sans font-bold text-[24px] sm:text-[28px] text-[#181414] uppercase mb-3">
+                    <h2 className="font-sans font-bold text-[24px] sm:text-[28px] text-[#181414]  mb-3">
                       The Idea: <span className="text-[#ff9000]">{insightAndIdea.ideaTitle || "#ReliveYourMemories"}</span>
                     </h2>
                     {insightAndIdea.ideaPoints.map((idp, idpIdx) => (
@@ -556,68 +559,95 @@ export default function CaseStudyBrandingTemplate({
       {/* 9. Campaign Execution Subsections */}
       {executionSections && executionSections.length > 0 && (
         <section className="w-full pb-14 bg-white">
-          <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto space-y-12">
-            <h2 className="font-sans font-bold text-[28px] sm:text-[34px] text-[#181414] uppercase">
-              Campaign Execution
-            </h2>
+          <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto">
+            <div className="bg-[#f2f2f2] p-8 sm:p-10 rounded-xl space-y-12">
+              <h2 className="font-sans font-bold text-[28px] sm:text-[34px] text-[#181414]">
+                Campaign Execution
+              </h2>
 
-            {executionSections.map((sec, sIdx) => (
-              <div key={sIdx} className="space-y-4">
-                <h3 className="font-sans font-bold text-[20px] text-[#ff9000]">
-                  {sec.title}
-                </h3>
-                {sec.description && (
-                  <p className="text-[#181414] text-[15px] sm:text-[16px] leading-relaxed">
-                    {sec.description}
-                  </p>
-                )}
-                {sec.list && (
-                  <ul className="list-disc pl-6 space-y-1.5 text-[#181414] text-[15px] sm:text-[16px]">
-                    {sec.list.map((li, lIdx) => (
-                      <li key={lIdx}>{li}</li>
-                    ))}
-                  </ul>
-                )}
-                {sec.footer && (
-                  <p className="text-[#181414] text-[15px] sm:text-[16px] leading-relaxed">
-                    {sec.footer}
-                  </p>
-                )}
+              {executionSections.map((sec, sIdx) => (
+                <div key={sIdx} className="space-y-4">
+                  <h3 className="font-sans font-bold text-[20px] text-[#ff9000]">
+                    {sec.title}
+                  </h3>
+                  {sec.description && (
+                    <p className="text-[#181414] text-[15px] sm:text-[16px] leading-relaxed">
+                      {sec.description}
+                    </p>
+                  )}
+                  {sec.list && (
+                    <ul className="list-disc pl-6 space-y-1.5 text-[#181414] text-[15px] sm:text-[16px]">
+                      {sec.list.map((li, lIdx) => (
+                        <li key={lIdx}>{li}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {sec.footer && (
+                    <p className="text-[#181414] text-[15px] sm:text-[16px] leading-relaxed">
+                      {sec.footer}
+                    </p>
+                  )}
 
-                {/* Sub-grid images with uniform rounded-xl corners */}
-                {sec.images && (
-                  <div
-                    className={`grid gap-6 pt-4 ${
-                      sec.layout === "grid-2"
+                  {/* Sub-grid images with uniform rounded-xl corners */}
+                  {sec.images && (
+                    <div
+                      className={`grid gap-6 pt-4 ${sec.layout === "grid-2"
                         ? "grid-cols-1 sm:grid-cols-2"
                         : "grid-cols-1 sm:grid-cols-3"
-                    }`}
-                  >
-                    {sec.images.map((img, iIdx) => (
-                      <div
-                        key={iIdx}
-                        onClick={() => img.video && setActiveVideo(img.video)}
-                        className={`relative ${resolveGridAspect(
+                        }`}
+                    >
+                      {sec.images.map((img, iIdx) => {
+                        const cardContent = (
+                          <>
+                            <Image
+                              src={getAssetPath(img.src)}
+                              alt={`${sec.title} Asset ${iIdx + 1}`}
+                              fill
+                              sizes="(max-width: 640px) 100vw, 33vw"
+                              className="object-cover group-hover:scale-105 transition-transform duration-500 rounded-xl"
+                            />
+                            {(img.video || img.href) && (
+                              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center rounded-xl">
+                                <div className="w-14 h-14 rounded-full flex items-center justify-center transform group-hover:scale-110 transition-transform duration-300">
+                                  <FaPlay className="text-[#ff9000] text-[18px] ml-1" />
+                                </div>
+                              </div>
+                            )}
+                          </>
+                        );
+
+                        const cardClass = `relative block ${resolveGridAspect(
                           img,
                           sec.aspect,
                           sec.layout || "grid-3"
-                        )} rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group ${
-                          img.video ? "cursor-pointer" : ""
-                        }`}
-                      >
-                        <Image
-                          src={getAssetPath(img.src)}
-                          alt={`${sec.title} Asset ${iIdx + 1}`}
-                          fill
-                          sizes="(max-width: 640px) 100vw, 33vw"
-                          className="object-cover group-hover:scale-105 transition-transform duration-500 rounded-xl"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
+                        )} rounded-xl overflow-hidden  transition-all duration-300 group ${img.video || img.href ? "cursor-pointer" : ""
+                          }`;
+
+                        return img.href ? (
+                          <a
+                            key={iIdx}
+                            href={img.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={cardClass}
+                          >
+                            {cardContent}
+                          </a>
+                        ) : (
+                          <div
+                            key={iIdx}
+                            onClick={() => img.video && setActiveVideo(img.video)}
+                            className={cardClass}
+                          >
+                            {cardContent}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       )}
@@ -627,8 +657,8 @@ export default function CaseStudyBrandingTemplate({
         <section className="w-full pb-14 bg-white">
           <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto space-y-10">
             {impact && (
-              <div className="p-8 sm:p-10 rounded-2xl bg-neutral-50 border border-neutral-100 space-y-4">
-                <h2 className="font-sans font-bold text-[26px] sm:text-[30px] text-[#181414] uppercase">
+              <div className="bg-[#f2f2f2] p-8 sm:p-10 rounded-xl space-y-4">
+                <h2 className="font-sans font-bold text-[26px] sm:text-[30px] text-[#181414]">
                   The Impact
                 </h2>
                 {impact.intro && (
@@ -647,8 +677,8 @@ export default function CaseStudyBrandingTemplate({
             )}
 
             {takeaway && (
-              <div className="space-y-4">
-                <h2 className="font-sans font-bold text-[26px] sm:text-[30px] text-[#181414] uppercase">
+              <div className="bg-[#f2f2f2] p-8 sm:p-10 rounded-xl space-y-4">
+                <h2 className="font-sans font-bold text-[26px] sm:text-[30px] text-[#181414]">
                   The Takeaway
                 </h2>
                 <p className="text-[#181414] text-[15px] sm:text-[16px] leading-[1.85] text-justify">
@@ -658,13 +688,41 @@ export default function CaseStudyBrandingTemplate({
             )}
 
             {performanceIntro && (
-              <div className="space-y-4 pt-4">
-                <h2 className="font-sans font-bold text-[26px] sm:text-[30px] text-[#181414] uppercase">
-                  Campaign Performance
-                </h2>
-                <p className="text-[#181414] text-[15px] sm:text-[16px] leading-[1.85] text-justify">
-                  {performanceIntro}
-                </p>
+              <div className="bg-[#f2f2f2] p-8 sm:p-10 rounded-xl space-y-6">
+                <div className="space-y-4">
+                  <h2 className="font-sans font-bold text-[26px] sm:text-[30px] text-[#181414]">
+                    Campaign Performance
+                  </h2>
+                  <p className="text-[#181414] text-[15px] sm:text-[16px] leading-[1.85] text-justify">
+                    {performanceIntro}
+                  </p>
+                </div>
+
+                {stats && stats.length > 0 && (
+                  <div ref={counterSectionRef} className="pt-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8 sm:gap-12 text-left">
+                      {stats.map((stat, sIdx) => (
+                        <div key={sIdx} className="flex flex-col items-start">
+                          <div className="flex items-baseline font-sans font-bold text-[40px] sm:text-[48px] text-[#ff9000] leading-none">
+                            <AnimatedCounter
+                              end={stat.number}
+                              duration={1800}
+                              isVisible={isCounterInView}
+                            />
+                            {stat.suffix && (
+                              <span className="ml-0.5 text-[24px] sm:text-[28px] font-bold text-[#ff9000] leading-none select-none">
+                                {stat.suffix}
+                              </span>
+                            )}
+                          </div>
+                          <span className="font-sans font-medium text-[15px] text-[#181414] mt-2">
+                            {stat.label}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -683,11 +741,10 @@ export default function CaseStudyBrandingTemplate({
       )}
 
       {/* 12. Objective, Approach & Clean Animated Metrics Section */}
-      {(objective || (approach && approach.length > 0) || (stats && stats.length > 0)) && (
+      {(objective || (approach && approach.length > 0) || (!performanceIntro && stats && stats.length > 0)) && (
         <section
-          className={`w-full pt-16 md:pt-20 bg-white ${
-            creativeGrid && creativeGrid.length > 0 ? "pb-0" : "pb-16 md:pb-20"
-          }`}
+          className={`w-full pt-16 md:pt-20 bg-white ${creativeGrid && creativeGrid.length > 0 ? "pb-0" : "pb-16 md:pb-20"
+            }`}
         >
           <div className="w-[75%] w1470:w-[80%] w1281:w-[85%] w1101:w-[90%] w769:w-[92%] mx-auto space-y-10">
             {objective && (
@@ -715,7 +772,7 @@ export default function CaseStudyBrandingTemplate({
             )}
 
             {/* Metric Animated Counters (Directly on white background with aligned '+' and viewport re-trigger) */}
-            {stats && stats.length > 0 && (
+            {!performanceIntro && stats && stats.length > 0 && (
               <div ref={counterSectionRef} className="pt-4 pb-4">
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8 sm:gap-12 text-left">
                   {stats.map((stat, sIdx) => (
@@ -762,9 +819,8 @@ export default function CaseStudyBrandingTemplate({
                         img,
                         row.aspect,
                         layoutKey
-                      )} rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 bg-neutral-50 group ${
-                        img.videoUrl ? "cursor-pointer" : ""
-                      }`}
+                      )} rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 bg-neutral-50 group ${img.videoUrl ? "cursor-pointer" : ""
+                        }`}
                     >
                       <Image
                         src={getAssetPath(img.src)}
@@ -812,8 +868,8 @@ export default function CaseStudyBrandingTemplate({
                   activeVideo.startsWith("//")
                     ? `https:${activeVideo}?autoplay=1`
                     : activeVideo.includes("autoplay=1")
-                    ? activeVideo
-                    : `${activeVideo}${activeVideo.includes("?") ? "&" : "?"}autoplay=1`
+                      ? activeVideo
+                      : `${activeVideo}${activeVideo.includes("?") ? "&" : "?"}autoplay=1`
                 }
                 className="w-full h-full"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

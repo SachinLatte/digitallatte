@@ -301,8 +301,8 @@ export const caseStudiesBrandingData = {
         layout: "grid-3",
         aspect: "aspect-[445/628]",
         images: [
-          { src: "/img/case-studies/kumar-resorts/grid-img10.webp" },
-          { src: "/img/case-studies/kumar-resorts/grid-img11.webp" },
+          { src: "/img/case-studies/kumar-resorts/grid-img10.webp", href: "https://www.instagram.com/kumarresortbyturtlelonavala/reel/DP1XiLYjrBw/?hl=en" },
+          { src: "/img/case-studies/kumar-resorts/grid-img11.webp", href: "https://www.instagram.com/kumarresortbyturtlelonavala/reel/DLPx-Yfq5TH/?hl=en" },
           { src: "/img/case-studies/kumar-resorts/grid-img12.webp" }
         ]
       }

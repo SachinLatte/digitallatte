@@ -30,8 +30,7 @@ export function constructMetadata({
     description ||
     "Digital Latte is a full-service Creative Digital Marketing Agency in Mumbai, India. Get the best digital experts to boost your social media & digital presence.";
 
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-  const isStaging = basePath.includes("test_link") || process.env.NEXT_PUBLIC_IS_STAGING === "true";
+  const isStaging = process.env.NEXT_PUBLIC_IS_STAGING === "true";
   const shouldNoIndex = noIndex || isStaging;
 
   return {
@@ -127,4 +126,22 @@ export const websiteSchema = {
     target: `${SITE_URL}/digital-marketing-blog?search={search_term_string}`,
     "query-input": "required name=search_term_string",
   },
+};
+
+export const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: SITE_NAME,
+  url: SITE_URL,
+  image: DEFAULT_OG_IMAGE,
+  telephone: "+91-9920314755",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Andheri West",
+    addressLocality: "Mumbai",
+    addressRegion: "Maharashtra",
+    postalCode: "400053",
+    addressCountry: "IN",
+  },
+  sameAs: organizationSchema.sameAs,
 };

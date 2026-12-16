@@ -176,7 +176,9 @@ export async function getCaseStudyBySlug(slug) {
     }).lean();
 
     if (study) {
+      const staticFallback = caseStudiesBrandingData[study.slug] || {};
       return {
+        ...staticFallback,
         ...study,
         _id: study._id.toString(),
       };
@@ -186,11 +188,12 @@ export async function getCaseStudyBySlug(slug) {
   }
 
   // Fallback
-  return (
-    global._fallbackCaseStudies.find(
-      (cs) => cs.slug === slug || cs._id === slug
-    ) || null
+  const fallbackMatch = global._fallbackCaseStudies.find(
+    (cs) => cs.slug === slug || cs._id === slug
   );
+  if (!fallbackMatch) return null;
+  const staticFallback = caseStudiesBrandingData[fallbackMatch.slug] || {};
+  return { ...staticFallback, ...fallbackMatch };
 }
 
 export async function createCaseStudy(data) {

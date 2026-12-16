@@ -4,7 +4,7 @@ import "./globals.css";
 import "./breadcrumbs.css";
 import AppLayoutShell from "./components/common/AppLayoutShell";
 import JsonLd from "./components/seo/JsonLd";
-import { organizationSchema, websiteSchema } from "../utils/seo";
+import { organizationSchema, websiteSchema, localBusinessSchema } from "../utils/seo";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -75,6 +75,7 @@ export default function RootLayout({ children }) {
         {/* Global Schemas */}
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
+        <JsonLd data={localBusinessSchema} />
 
         {/* Google Tag Manager (Script) */}
         <Script
@@ -113,7 +114,7 @@ export default function RootLayout({ children }) {
         {/* Meta / Facebook Pixel */}
         <Script
           id="meta-pixel"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               !function(f,b,e,v,n,t,s)
@@ -133,7 +134,7 @@ export default function RootLayout({ children }) {
         {/* LinkedIn Insight Tag */}
         <Script
           id="linkedin-insight"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               _linkedin_partner_id = "338083";

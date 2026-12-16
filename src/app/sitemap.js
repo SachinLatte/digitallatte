@@ -2,9 +2,13 @@ import { blogPosts } from "@/data/blog";
 import { caseStudiesBrandingData } from "@/data/caseStudiesBrandingData";
 import { openings } from "@/data/careers";
 import services from "@/data/services";
+import { getBlogs } from "@/lib/blogs";
+import { getCaseStudies } from "@/lib/caseStudies";
 import { SITE_URL } from "@/utils/seo";
 
-export default function sitemap() {
+export const revalidate = 3600;
+
+export default async function sitemap() {
   const now = new Date();
 
   // 1. Static Core Pages
@@ -104,16 +108,41 @@ export default function sitemap() {
     });
   });
 
-  // 4. Case Study routes
-  const caseStudyRoutes = Object.keys(caseStudiesBrandingData).map((slug) => ({
+  // 4. Case Study routes (MongoDB + static fallback)
+  let caseStudySlugs = Object.keys(caseStudiesBrandingData);
+  try {
+    const { data: dbCaseStudies } = await getCaseStudies({ status: "published" });
+    if (Array.isArray(dbCaseStudies) && dbCaseStudies.length > 0) {
+      caseStudySlugs = Array.from(new Set([...caseStudySlugs, ...dbCaseStudies.map((cs) => cs.slug).filter(Boolean)]));
+    }
+  } catch {
+    // Fallback to static caseStudiesBrandingData
+  }
+
+  const caseStudyRoutes = caseStudySlugs.map((slug) => ({
     url: `${SITE_URL}/case-studies/${slug}`,
     lastModified: now,
     changeFrequency: "monthly",
     priority: 0.75,
   }));
 
-  // 5. Blog routes
-  const blogRoutes = blogPosts.map((post) => ({
+  // 5. Blog routes (MongoDB + static fallback)
+  let allBlogs = blogPosts;
+  try {
+    const { data: dbBlogs } = await getBlogs({ status: "published" });
+    if (Array.isArray(dbBlogs) && dbBlogs.length > 0) {
+      const seen = new Set();
+      allBlogs = [...dbBlogs, ...blogPosts].filter((post) => {
+        if (!post?.slug || seen.has(post.slug)) return false;
+        seen.add(post.slug);
+        return true;
+      });
+    }
+  } catch {
+    // Fallback to static blogPosts
+  }
+
+  const blogRoutes = allBlogs.map((post) => ({
     url: `${SITE_URL}/digital-marketing-blog/${post.slug}`,
     lastModified: post.date ? new Date(post.date) : now,
     changeFrequency: "monthly",
