@@ -102,7 +102,7 @@ export default function LogoGrid() {
         {visibleClients.map((client) => (
           <div
             key={client.id}
-            className="bg-[#ddd] flex items-center justify-center p-6 w1367:p-5 w769:p-4 h-[230px] w1470:h-[200px] w1367:h-[160px] w1025:h-[140px] w769:h-[120px] w501:h-[110px] min-w-0 min-h-0 border border-transparent hover:shadow-xl transition duration-300 relative group overflow-hidden"
+            className="bg-[#ddd] flex items-center justify-center p-6 w1367:p-5 w769:p-4 h-[230px] w1470:h-[200px] w1367:h-[160px] w1025:h-[140px] w769:h-[120px] w501:h-[110px] min-w-0 min-h-0 border border-transparent relative group overflow-hidden"
           >
             {/* Brand Logo */}
             <Image

@@ -45,36 +45,31 @@ export default function HomeHeroVideoSection() {
           role="dialog"
           aria-modal="true"
           aria-label="Agency Showreel Video"
-          className="fixed inset-0 z-[100000] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[100000] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           onClick={() => setIsVideoModalOpen(false)}
         >
           <div
-            className="relative w-full max-w-4xl bg-black rounded-2xl overflow-hidden shadow-2xl border border-white/10"
+            className="relative w-full max-w-5xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header */}
-            <div className="flex items-center justify-end px-6 py-3 bg-[#16110f] border-b border-white/10 text-white">
-              {/* <span className="font-sans text-sm font-semibold tracking-wider uppercase text-neutral-300">
-                Digital Latte Showreel
-              </span> */}
-              <button
-                type="button"
-                onClick={() => setIsVideoModalOpen(false)}
-                aria-label="Close video player"
-                className="p-2 text-neutral-400 hover:text-white transition-colors cursor-pointer rounded-lg hover:bg-white/10"
-              >
-                <FaTimes className="w-5 h-5" />
-              </button>
-            </div>
+            {/* Floating Modern Close Button */}
+            <button
+              type="button"
+              onClick={() => setIsVideoModalOpen(false)}
+              aria-label="Close video player"
+              className="absolute -top-12 right-0 w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-[#e07f2a] text-white backdrop-blur-md border border-white/15 transition-colors duration-200 cursor-pointer"
+            >
+              <FaTimes className="w-4 h-4" />
+            </button>
 
-            {/* Video Player Embed with Full Playback Controls */}
-            <div className="relative w-full aspect-video bg-black">
+            {/* Cinema Video Frame */}
+            <div className="relative w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.65)] ring-1 ring-white/15">
               <iframe
                 src="https://www.youtube-nocookie.com/embed/n6bNxvVKXkE?autoplay=1&rel=0&modestbranding=1&controls=1"
                 title="Digital Latte Showreel Video"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
-                className="w-full h-full object-cover"
+                className="w-full h-full"
               />
             </div>
           </div>

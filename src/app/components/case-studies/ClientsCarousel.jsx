@@ -74,15 +74,17 @@ export default function ClientsCarousel({ title = "OUR CLIENTS" }) {
           className="w-full flex items-center justify-center pointer-events-none"
         >
           {clients.map((client, index) => (
-            <SwiperSlide key={client.name || index} className="flex justify-center items-center h-[90px] w501:h-[70px]">
-              <Image
-                src={getAssetPath(client.logo)}
-                alt={`${client.name} Logo`}
-                width={160}
-                height={60}
-                className="max-h-[60px] max-w-[160px] w-auto h-auto object-contain select-none transition-transform duration-300"
-                style={{ width: "auto", height: "auto" }}
-              />
+            <SwiperSlide key={client.name || index}>
+              <div className="flex justify-center items-center h-[120px] w769:h-[90px] w-full">
+                <Image
+                  src={getAssetPath(client.logo)}
+                  alt={`${client.name} Logo`}
+                  width={220}
+                  height={110}
+                  className="max-h-[80px] max-w-[180px] w769:max-h-[75px] w769:max-w-[150px] w-auto h-auto object-contain select-none transition-transform duration-300"
+                  style={{ width: "auto", height: "auto" }}
+                />
+              </div>
             </SwiperSlide>
           ))}
         </Swiper>

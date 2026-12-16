@@ -23,7 +23,9 @@ export default function Header({
   const [grayscale, setGrayscale] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isOverDarkSection, setIsOverDarkSection] = useState(false);
-  const [logoAnimKey, setLogoAnimKey] = useState(0);
+  const [logoSrc, setLogoSrc] = useState(() => getAssetPath(logoImage));
+  const svgBlobRef = useRef(null);
+  const activeBlobUrlRef = useRef(null);
   const wasScrolledDownRef = useRef(false);
 
   const pathname = usePathname();
@@ -97,20 +99,56 @@ export default function Header({
   }, [menuOpen]);
 
 
-  // Replay animated SVG logo when scrolling back to top (pathname change is handled via key)
-
+  // Replay animated SVG logo from in-memory Blob on route change or scroll-to-top (zero network flash)
   useEffect(() => {
+    let cancelled = false;
+    const baseLogoUrl = getAssetPath(logoImage);
+
+    const triggerBlobReplay = () => {
+      if (!svgBlobRef.current || cancelled) return;
+      const nextUrl = URL.createObjectURL(svgBlobRef.current);
+      if (activeBlobUrlRef.current) {
+        URL.revokeObjectURL(activeBlobUrlRef.current);
+      }
+      activeBlobUrlRef.current = nextUrl;
+      setLogoSrc(nextUrl);
+    };
+
+    if (!svgBlobRef.current) {
+      fetch(baseLogoUrl)
+        .then((res) => (res.ok ? res.blob() : null))
+        .then((blob) => {
+          if (blob && !cancelled) {
+            svgBlobRef.current = blob;
+          }
+        })
+        .catch(() => {});
+    } else {
+      triggerBlobReplay();
+    }
+
     const onScrollTopCheck = () => {
       if (window.scrollY > 40) {
         wasScrolledDownRef.current = true;
       } else if (wasScrolledDownRef.current && window.scrollY <= 10) {
         wasScrolledDownRef.current = false;
-        setLogoAnimKey((k) => k + 1);
+        triggerBlobReplay();
       }
     };
 
     window.addEventListener("scroll", onScrollTopCheck, { passive: true });
-    return () => window.removeEventListener("scroll", onScrollTopCheck);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("scroll", onScrollTopCheck);
+    };
+  }, [pathname, logoImage]);
+
+  useEffect(() => {
+    return () => {
+      if (activeBlobUrlRef.current) {
+        URL.revokeObjectURL(activeBlobUrlRef.current);
+      }
+    };
   }, []);
 
   // Detect whether the section behind the logo is dark
@@ -209,8 +247,7 @@ export default function Header({
             className="logo-container relative overflow-hidden h-[36px] sm:h-[42px] md:h-[90px] w1470:h-[76px] w1281:h-[64px] w1101:h-[50px] w-auto block"
           >
             <Image
-              key={`logo-${pathname}-${logoAnimKey}`}
-              src={`${getAssetPath(logoImage)}?anim=${encodeURIComponent(pathname)}-${logoAnimKey}`}
+              src={logoSrc}
               alt="Digital Latte Logo"
               width={175}
               height={125}
@@ -220,8 +257,7 @@ export default function Header({
                 }`}
             />
             <Image
-              key={`white-logo-${pathname}-${logoAnimKey}`}
-              src={`${getAssetPath("/img/white-logo.webp")}?anim=${encodeURIComponent(pathname)}-${logoAnimKey}`}
+              src={getAssetPath("/img/white-logo.webp")}
               alt=""
               aria-hidden="true"
               width={175}
