@@ -2,7 +2,7 @@ import { blogPosts } from "@/data/blog";
 import { caseStudiesBrandingData } from "@/data/caseStudiesBrandingData";
 import { openings } from "@/data/careers";
 import services from "@/data/services";
-import { getBlogs } from "@/lib/blogs";
+import { getBlogPosts } from "@/lib/blogs";
 import { getCaseStudies } from "@/lib/caseStudies";
 import { SITE_URL } from "@/utils/seo";
 
@@ -129,7 +129,7 @@ export default async function sitemap() {
   // 5. Blog routes (MongoDB + static fallback)
   let allBlogs = blogPosts;
   try {
-    const { data: dbBlogs } = await getBlogs({ status: "published" });
+    const { data: dbBlogs } = await getBlogPosts({ status: "published" });
     if (Array.isArray(dbBlogs) && dbBlogs.length > 0) {
       const seen = new Set();
       allBlogs = [...dbBlogs, ...blogPosts].filter((post) => {
