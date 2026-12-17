@@ -106,18 +106,30 @@ export default function FaqPage() {
       </section>
 
       {/* 3. Master Accordion Section */}
-      <ProductionFaq
-        items={masterFaqs}
-        title="Frequently Asked Questions"
-        id="master-faq"
-        namePrefix="master-faq"
-        sectionBgClass="bg-[#f5f5f5]"
-        headingClassName="mb-10 text-center font-sans text-[36px] font-medium leading-tight text-[#181414] w1281:text-[32px] w769:text-[26px]"
-        cardRadiusClass="rounded-[10px]"
-        cardClosedClassName="border-transparent bg-[#e6e6e6] hover:bg-[#dedede]"
-        buttonClassName="px-5 py-[18px] text-[1rem] font-semibold"
-        chevronClassName="text-[#ff9000]"
-      />
+      <div className="relative overflow-hidden bg-[#f5f5f5]">
+        <Image
+          src={`${basePath}/img/elements-02.png`}
+          alt=""
+          width={460}
+          height={460}
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute left-5 -bottom-16 w-[320px] h-[320px] md:w-[460px] md:h-[460px] object-contain opacity-[0.30]"
+        />
+        <div className="relative z-10">
+          <ProductionFaq
+            items={masterFaqs}
+            title="Frequently Asked Questions"
+            id="master-faq"
+            namePrefix="master-faq"
+            sectionBgClass="bg-transparent"
+            headingClassName="mb-10 text-center font-sans text-[36px] font-medium leading-tight text-[#181414] w1281:text-[32px] w769:text-[26px]"
+            cardRadiusClass="rounded-[10px]"
+            cardClosedClassName="border-transparent bg-[#e6e6e6] hover:bg-[#dedede]"
+            buttonClassName="px-5 py-[18px] text-[1rem] font-semibold"
+            chevronClassName="text-[#ff9000]"
+          />
+        </div>
+      </div>
 
       {/* 4. Contact CTA */}
       <ContactSection
